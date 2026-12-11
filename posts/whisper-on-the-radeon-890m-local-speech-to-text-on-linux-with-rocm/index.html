@@ -11,7 +11,11 @@
   <link rel="stylesheet" href="../article-style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
 </head>
-<body>
+<body data-esc="../">
+  <div class="bar top">
+    <span><a href="../../"><span class="pink">M64.IO</span></a> :: <a href="../">BLOG</a></span>
+    <a href="../">◂ POSTS</a>
+  </div>
   <div class="container">
     <aside class="sidebar">
       <nav class="table-of-contents">
@@ -182,5 +186,10 @@ python App.py
 
     document.querySelectorAll('h2[id]').forEach(h => observer.observe(h));
   </script>
+  <div class="bar bottom">
+    <span><span class="key">ESC</span> POSTS</span>
+    <span>READY.<span class="cursor"></span></span>
+  </div>
+  <script src="../../diskmag.js"></script>
 </body>
 </html>

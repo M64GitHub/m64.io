@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DUET: Impulse Tracker and SID-Wizard on one grid. Two real trackers, one clock, one save button. Zig, terminal and SDL3.">
+  <meta property="og:title" content="DUET: Impulse Tracker and SID-Wizard on one grid">
+  <meta property="og:description" content="Two real trackers, one clock, one save button. Sample channels and SID voices in one pattern.">
+  <meta property="og:image" content="https://m64.io/duet/img/duet-pattern@2x.png">
+  <meta property="og:type" content="website">
+  <title>m64.io: DUET</title>
+  <link rel="preload" href="../fonts/C64_Pro_Mono-STYLE.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../diskmag.css">
+</head>
+<body data-esc="../trackers/">
+  <div class="bar top">
+    <span><a href="../"><span class="pink">M64.IO</span></a> :: <a href="../trackers/">04 TRACKERS</a> :: DUET</span>
+    <a href="../trackers/">◂ BACK</a>
+  </div>
+
+  <main>
+    <div class="split">
+      <section class="side" style="flex-basis:498px">
+        <div class="stack" style="gap:8px">
+          <p class="kicker">PROJECT 04.01</p>
+          <h1 class="c">DUET</h1>
+        </div>
+        <p class="lead">IMPULSE TRACKER AND SID-WIZARD ON ONE GRID.</p>
+        <p>Two real trackers, one clock, one save button. Sample channels and SID voices stand side by side in one pattern, and a C64 chip and a sample player can share a reverb.</p>
+        <div class="chips">
+          <span class="chip amber">v0.1.0-alpha</span>
+          <span class="chip">Zig 0.15</span>
+          <span class="chip">terminal + SDL3</span>
+          <span class="chip dim">repo private</span>
+        </div>
+        <div class="btns"><a class="btn play" href="../duet-player/">[ WEB PLAYER ]</a></div>
+      </section>
+
+      <figure class="main" id="view" style="flex-basis:630px">
+        <div class="player"><div class="head"><span class="bright" data-f="name">PATTERN // EDIT</span><span class="dim" data-f="n">1/6</span></div></div>
+        <img src="img/duet-pattern.png" srcset="img/duet-pattern@2x.png 2x" width="1260" height="702" alt="PATTERN // EDIT" style="outline:1px solid var(--line);outline-offset:-1px">
+        <figcaption>Co-play: four IT channels and three SID-Wizard tracks on one grid, playhead running.</figcaption>
+      </figure>
+    </div>
+
+    <div class="split">
+      <section class="side stack" style="flex-basis:498px">
+        <h2 class="c"><span class="addr">$10</span> WHAT'S INSIDE</h2>
+        <div class="gutter terms">
+          <div><span class="n">00</span><span class="k">TWO TRACKERS</span><span>.it from ITTECH.TXT; .swm with SID-Wizard 1.97's own player logic</span></div>
+          <div><span class="n">01</span><span class="k">CO-PLAY</span><span>SID voices as columns beside sample channels, on the IT clock</span></div>
+          <div><span class="n">02</span><span class="k amber">reSID</span><span>up to four chips as pattern columns, each a 6581 or an 8580</span></div>
+          <div><span class="n">03</span><span class="k">DUST + DUSK</span><span>a SID synth with table programs; wavetables over your own samples</span></div>
+          <div><span class="n">04</span><span class="k">CONSOLE</span><span>a strip per channel, 3-band EQ, four send effects, a master chain</span></div>
+          <div><span class="n">05</span><span class="k">OWN FORMATS</span><span>files open in the original programs, byte for byte</span></div>
+          <div><span class="n">06</span><span class="k">TWO FACES</span><span>60 fps in kitty, or an SDL3 window, screen for screen</span></div>
+          <div><span class="n">07</span><span class="k blue">libduet</span><span>a Zig module and C ABI; the same engine plays in the browser</span></div>
+        </div>
+      </section>
+
+      <section class="main stack" style="flex-basis:630px">
+        <h2 class="c"><span class="addr">$20</span> SCREENS</h2>
+        <div class="gallery" data-view="#view">
+          <button type="button" aria-current="true" data-name="PATTERN // EDIT" data-src="img/duet-pattern.png" data-src2="img/duet-pattern@2x.png" data-cap="Co-play: four IT channels and three SID-Wizard tracks on one grid, playhead running."><img src="img/duet-pattern.png" alt="Show PATTERN // EDIT" width="1260" height="702"></button>
+          <button type="button" data-name="THE MIXER" data-src="img/duet-mixer.png" data-src2="img/duet-mixer@2x.png" data-cap="The master console: a strip per channel, the IT sum, master and dynamics."><img src="img/duet-mixer.png" alt="Show THE MIXER" width="1260" height="702"></button>
+          <button type="button" data-name="DUST // FM" data-src="img/duet-fm-osc.png" data-src2="img/duet-fm-osc@2x.png" data-cap="DUST, the SID synth: four FM operators beside the chip, with the scope band below."><img src="img/duet-fm-osc.png" alt="Show DUST // FM" width="1260" height="702"></button>
+          <button type="button" data-name="WAV SHEET" data-src="img/duet-wav-sheet.png" data-src2="img/duet-wav-sheet@2x.png" data-cap="WAV sheet: render a patch as one wav of notes a semitone apart, for a sampler or DAW."><img src="img/duet-wav-sheet.png" alt="Show WAV SHEET" width="1260" height="702"></button>
+          <button type="button" data-name="VISUALIZER" data-src="img/duet-viz.png" data-src2="img/duet-viz@2x.png" data-cap="The visualizer: VU bars, spectrum, scope and plasma, switched with the arrow keys."><img src="img/duet-viz.png" alt="Show VISUALIZER" width="1260" height="702"></button>
+          <button type="button" data-name="PCM SAMPLE" data-src="img/duet-sample.png" data-src2="img/duet-sample@2x.png" data-cap="The sample editor: an 8-bit snare, 5200 frames, with loop, sustain and vibrato."><img src="img/duet-sample.png" alt="Show PCM SAMPLE" width="1260" height="702"></button>
+        </div>
+        <p class="kicker">CLICK A SCREEN TO LOAD IT ABOVE</p>
+      </section>
+    </div>
+  </main>
+
+  <div class="bar bottom">
+    <span><span class="key">ESC</span> BACK</span>
+    <span>PROJECT 1 OF 3</span>
+  </div>
+  <script src="../diskmag.js"></script>
+</body>
+</html>

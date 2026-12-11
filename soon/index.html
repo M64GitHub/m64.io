@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>m64.io: coming soon</title>
+  <link rel="preload" href="../fonts/C64_Pro_Mono-STYLE.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../diskmag.css">
+</head>
+<body data-esc="../gfx/">
+  <div class="bar top">
+    <span><a href="../"><span class="pink">M64.IO</span></a> :: <a href="../gfx/">03 GFX+MOVY</a></span>
+    <a href="../gfx/">◂ BACK</a>
+  </div>
+
+  <main>
+<pre class="c" style="font-size:16px;line-height:24px;color:var(--dim)">LOAD"<span id="file">FILE</span>",8
+
+SEARCHING FOR <span id="file2">FILE</span>
+<span class="bright">?FILE NOT FOUND  ERROR</span>
+READY.
+
+<span class="amber">COMING SOON.</span>
+<span class="cursor"></span></pre>
+  </main>
+
+  <div class="bar bottom">
+    <span><span class="key">ESC</span> BACK</span>
+    <span>0 FILES</span>
+  </div>
+  <script>
+    (function () {
+      var n = (location.hash.slice(1) || 'file').replace(/[^a-z0-9-]/gi, '').toUpperCase().slice(0, 16) || 'FILE';
+      document.getElementById('file').textContent = n;
+      document.getElementById('file2').textContent = n;
+      document.title = 'm64.io: ' + n + ' coming soon';
+    })();
+  </script>
+  <script src="../diskmag.js"></script>
+</body>
+</html>

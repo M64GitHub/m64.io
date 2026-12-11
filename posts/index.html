@@ -8,77 +8,48 @@
   <meta property="og:title" content="m64's blog">
   <meta property="og:description" content="Technical deep-dives — Zig, low-level systems, terminal graphics, C64.">
   <meta property="og:image" content="https://m64.io/m64logo-600.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css">
+  <link rel="preload" href="../fonts/C64_Pro_Mono-STYLE.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../diskmag.css">
+  <style>
+    .posts { border: 1px solid var(--line); }
+    .posts a { display: grid; grid-template-columns: 104px 1fr; gap: 16px; padding: 16px 16px; color: var(--ink); border-top: 1px solid var(--dots); }
+    .posts a:first-child { border-top: 0; }
+    .posts .n { color: var(--dim); }
+    .posts .t { display: flex; flex-direction: column; gap: 4px; }
+    .posts .name { font-size: 16px; line-height: 24px; color: var(--bright); text-transform: uppercase; }
+    .posts .tg { color: var(--amber); font-size: 13px; line-height: 20px; }
+    .posts a:hover, .posts a:focus-visible { background: var(--cursor); }
+    .posts a:hover span, .posts a:focus-visible span { color: var(--cursor-ink); }
+    @media (max-width: 560px) { .posts a { grid-template-columns: 1fr; gap: 4px; } }
+  </style>
 </head>
-<body>
-  <div class="bg-grid" aria-hidden="true"></div>
-  <div class="bg-scan" aria-hidden="true"></div>
-  <div class="bg-vignette" aria-hidden="true"></div>
+<body data-esc="../">
+  <div class="bar top">
+    <span><a href="../"><span class="pink">M64.IO</span></a> :: BLOG</span>
+    <a href="../">◂ MENU</a>
+  </div>
 
-  <header class="topbar">
-    <a class="brand" href="../index.html">m64</a>
-    <nav class="nav">
-      <a href="../index.html">// home</a>
-      <a href="../projects.html">// projects</a>
-      <a href="../music/">// music</a>
-      <a href="index.html" class="active">// blog</a>
-      <a href="../chiptune-wiki/">// wiki</a>
-    </nav>
-  </header>
-
-  <main class="page">
-    <section class="section">
-      <h2 class="shead">blog</h2>
-      <p>zig <span class="mg">·</span> code <span class="mg">·</span> pixels <span class="mg">·</span> sound —
-        technical deep-dives, told as a narrative of discovery.</p>
-    </section>
-
-    <section class="section">
-
-      <a class="post-row" href="glow-for-free/">
-        <span class="pdate">08 / 2026</span>
-        <div class="ptitle">Glow for Free</div>
-        <div class="pdesc">movy doesn't really draw glow — it draws light and is bad at forgetting. The one persistent buffer behind the bloom and the trails.</div>
-        <div class="ptags"><span class="tag">#zig</span> <span class="tag">#movy</span> <span class="tag">#rendering</span></div>
-      </a>
-
-      <a class="post-row" href="movycat/when-simple-isnt-seeking-and-pausing/">
-        <span class="pdate">12 / 2025</span>
-        <div class="ptitle">movycat — When Simple Isn't: Seeking and Pausing</div>
-        <div class="pdesc">Time travel is not a constant-time operation. Landing between keyframes, flushing the codec, and rebasing the clock.</div>
-        <div class="ptags"><span class="tag">#zig</span> <span class="tag">#video</span> <span class="tag">#codecs</span></div>
-      </a>
-
-      <a class="post-row" href="movycat/real-time-video-from-decode-to-display/">
-        <span class="pdate">12 / 2025</span>
-        <div class="ptitle">movycat — Real-Time Video: From Decode to Display</div>
-        <div class="pdesc">Full-motion video in a text terminal — a ring buffer, an audio clock, and the pipeline that keeps them in sync.</div>
-        <div class="ptags"><span class="tag">#zig</span> <span class="tag">#video</span> <span class="tag">#movycat</span></div>
-      </a>
-
-      <a class="post-row" href="whisper-on-the-radeon-890m-local-speech-to-text-on-linux-with-rocm/">
-        <span class="pdate">12 / 2025</span>
-        <div class="ptitle">Whisper on the Radeon 890M: Local Speech-to-Text with ROCm</div>
-        <div class="pdesc">ROCm finally supports Strix Point — and I had the perfect use case: replacing Wispr Flow with 500 lines of Python.</div>
-        <div class="ptags"><span class="tag">#rocm</span> <span class="tag">#whisper</span> <span class="tag">#linux</span></div>
-      </a>
-
-      <a class="post-row" href="when-optimized-code-runs-slower/">
-        <span class="pdate">11 / 2025</span>
-        <div class="ptitle">When “Optimized” Code Runs Slower</div>
-        <div class="pdesc">What a terminal renderer taught me about branch prediction, CPU pipelines, and the beauty of being wrong.</div>
-        <div class="ptags"><span class="tag">#zig</span> <span class="tag">#performance</span> <span class="tag">#branch-prediction</span></div>
-      </a>
-
+  <main>
+    <section class="main stack" style="max-width:880px;gap:24px">
+      <div class="stack" style="gap:8px">
+        <p class="kicker">ZIG · CODE · PIXELS · SOUND</p>
+        <h1 class="c">BLOG</h1>
+      </div>
+      <p>Technical deep-dives, told as a narrative of discovery.</p>
+      <nav class="posts" aria-label="Posts">
+          <a href="glow-for-free/"><span class="n">08/2026</span><span class="t"><span class="c name">Glow for Free</span><span class="d">movy doesn't really draw glow — it draws light and is bad at forgetting. The one persistent buffer behind the bloom and the trails.</span><span class="tg">#zig #movy #rendering</span></span></a>
+          <a href="movycat/when-simple-isnt-seeking-and-pausing/"><span class="n">12/2025</span><span class="t"><span class="c name">movycat — When Simple Isn't: Seeking and Pausing</span><span class="d">Time travel is not a constant-time operation. Landing between keyframes, flushing the codec, and rebasing the clock.</span><span class="tg">#zig #video #codecs</span></span></a>
+          <a href="movycat/real-time-video-from-decode-to-display/"><span class="n">12/2025</span><span class="t"><span class="c name">movycat — Real-Time Video: From Decode to Display</span><span class="d">Full-motion video in a text terminal — a ring buffer, an audio clock, and the pipeline that keeps them in sync.</span><span class="tg">#zig #video #movycat</span></span></a>
+          <a href="whisper-on-the-radeon-890m-local-speech-to-text-on-linux-with-rocm/"><span class="n">12/2025</span><span class="t"><span class="c name">Whisper on the Radeon 890M: Local Speech-to-Text with ROCm</span><span class="d">ROCm finally supports Strix Point — and I had the perfect use case: replacing Wispr Flow with 500 lines of Python.</span><span class="tg">#rocm #whisper #linux</span></span></a>
+          <a href="when-optimized-code-runs-slower/"><span class="n">11/2025</span><span class="t"><span class="c name">When “Optimized” Code Runs Slower</span><span class="d">What a terminal renderer taught me about branch prediction, CPU pipelines, and the beauty of being wrong.</span><span class="tg">#zig #performance #branch-prediction</span></span></a>
+      </nav>
     </section>
   </main>
 
-  <footer class="site">
-    <p>m64 / Mario Schallner · Vienna</p>
-    <p>Made with <span class="heart">&lt;3</span> and Zig</p>
-  </footer>
+  <div class="bar bottom">
+    <span><span class="key">ESC</span> MENU</span>
+    <span>5 FILES</span>
+  </div>
+  <script src="../diskmag.js"></script>
 </body>
 </html>

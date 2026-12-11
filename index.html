@@ -3,169 +3,72 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="m64 — systems programmer in Vienna. Creative computing, close to the metal: Zig, terminal graphics, C64 emulation, a demo that placed at Assembly, chip-music tools and a chiptune wiki.">
-  <meta property="og:title" content="m64">
-  <meta property="og:description" content="Creative computing, close to the metal. Zig, terminal graphics, emulators, chip music.">
+  <meta name="description" content="m64: music, demos and tracker tools from Vienna. Tracks on the M8, LSDj and SID-Wizard, the terminal demo PIXEL LOVE, the DUET tracker, and terminal graphics in Zig.">
+  <meta property="og:title" content="m64.io: diskmag, issue 01">
+  <meta property="og:description" content="Music, demos and tracker tools from Vienna.">
   <meta property="og:image" content="https://m64.io/m64logo-600.png">
   <meta property="og:type" content="website">
-  <title>m64 — creative computing, close to the metal</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <title>m64.io: diskmag</title>
+  <link rel="preload" href="fonts/C64_Pro_Mono-STYLE.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="diskmag.css">
 </head>
 <body>
-  <div class="bg-grid" aria-hidden="true"></div>
-  <div class="bg-scan" aria-hidden="true"></div>
-  <div class="bg-vignette" aria-hidden="true"></div>
+  <div class="bar top">
+    <span><span class="pink">M64.IO</span> :: DISKMAG :: ISSUE 01</span>
+    <span class="wide-only">DEC 2026 <span class="amber">[DISK 1/1]</span></span>
+  </div>
 
-  <header class="topbar">
-    <a class="brand" href="index.html">m64</a>
-    <nav class="nav">
-      <a href="index.html" class="active">// home</a>
-      <a href="projects.html">// projects</a>
-      <a href="music/">// music</a>
-      <a href="posts/">// blog</a>
-      <a href="chiptune-wiki/">// wiki</a>
-    </nav>
-  </header>
+  <main>
+    <div class="split">
+      <div class="main" style="flex-basis:736px">
+        <img class="logo px" src="m64logo-600.png" alt="m64" width="480" height="180">
+        <div class="raster" aria-hidden="true">
+          <i style="background:#030A1A"></i><i style="background:#0D2042"></i><i style="background:#2E5A94"></i><i style="background:#56A8FF"></i><i style="background:#96E0FF"></i><i style="background:#56A8FF"></i><i style="background:#2E5A94"></i><i style="background:#0D2042"></i>
+        </div>
+        <p class="kicker" style="margin:16px 0 24px">MUSIC, DEMOS AND TRACKER TOOLS FROM VIENNA</p>
 
-  <main class="page">
-    <section class="hero">
-      <div class="logo"><img src="m64logo-600.png" alt="m64"></div>
-      <div class="tagline">creative computing<span class="sep">·</span>close to the metal</div>
-    </section>
-
-    <section class="intro">
-      <div class="profile"><img src="m64.png" alt="m64"></div>
-      <h1 class="title">Hi, I'm <span class="hl">m64</span>.</h1>
-      <p class="bio">
-        I love pixels. Started pushing them around on a C64 in assembly. Never stopped loving
-        the low level. Now I write systems code in <span class="hl">Zig</span> — low-level
-        networking, emulators, terminal graphics, the occasional game. When not coding, I'm
-        soldering ESP32s or making chiptunes in trackers — on Game Boys, on the C64 with
-        SID-Wizard (and now <span class="hl">DUET</span>), and on an M8.
-      </p>
-    </section>
-
-    <section class="section">
-      <h2 class="shead">init</h2>
-      <p>
-        Systems programmer in Vienna. C64 assembly <span class="arrow">→</span> Intel assembly
-        <span class="arrow">→</span> C/C++ <span class="arrow">→</span> <span class="hl">Zig</span>.
-        I love building unusual systems at the intersection of <span class="hl">low-level engineering</span>
-        and <span class="mg">creative computing</span>.
-      </p>
-    </section>
-
-    <section class="section">
-      <h2 class="shead">main_loop</h2>
-      <p style="margin-bottom:20px">
-        Most of what I make lives in the terminal — and a lot of it runs on
-        <span class="am">movy</span>, an engine that renders glowing neon at 60fps in a text terminal.
-      </p>
-      <div class="grid">
-        <a class="card a-cyan" href="projects.html">
-          <div class="pname">movy</div>
-          <div class="pone">Terminal pixel-graphics engine for 60fps neon animations and games (Zig). The foundation everything else runs on.</div>
-          <div class="meta"><span class="badge public">v0.3.0</span> <span class="tag">#zig #engine</span></div>
-        </a>
-        <a class="card a-magenta" href="pxlv/">
-          <div class="pname">PIXEL LOVE</div>
-          <div class="pone">A terminal demo prompted into existence — 177×98 pixels at 60fps for exactly five minutes, every line of demo code written by Claude Code, on movy. 4th place at Assembly 2026.</div>
-          <div class="meta"><span class="badge done">4th · assembly 2026</span> <span class="tag">#demoscene #movy</span></div>
-        </a>
-        <a class="card a-amber" href="projects.html">
-          <div class="pname">movycat</div>
-          <div class="pone">Full-motion video player for the terminal, in true RGB. Real-time decode → sync → display.</div>
-          <div class="meta"><span class="badge public">public</span> <span class="tag">#video</span></div>
-        </a>
-        <a class="card a-green" href="projects.html">
-          <div class="pname">zigreSID</div>
-          <div class="pone">Authentic MOS 6581/8580 SID emulation in Zig — play real C64 <code>.sid</code> music, render WAV, mix SFX.</div>
-          <div class="meta"><span class="badge public">v0.5.0</span> <span class="tag">#sid #c64</span></div>
-        </a>
-        <a class="card a-blue" href="projects.html">
-          <div class="pname">zig64</div>
-          <div class="pone">A cycle-accurate Commodore 64 MOS 6510 CPU core in Zig. As close to the metal as it gets.</div>
-          <div class="meta"><span class="badge public">v0.5.0</span> <span class="tag">#c64 #6510</span></div>
-        </a>
-        <a class="card a-magenta" href="projects.html">
-          <div class="pname">1ST-SHOT</div>
-          <div class="pone">A terminal bullet-hell and the first movy game — 24-bit sprites, 71 FPS, authentic C64 SID music.</div>
-          <div class="meta"><span class="badge public">public</span> <span class="tag">#game #movy</span></div>
-        </a>
+        <nav class="menu" aria-label="Chapters">
+          <div class="hdr"><span>ROW</span><span>CHAPTER</span><span>CONTENTS</span></div>
+          <a href="music/"><span class="n">01</span><span class="name">MUSIC ........</span><span class="d">M8 · LSDj · SID-Wizard tracks</span></a>
+          <a href="pxlv/"><span class="n">02</span><span class="name">DEMOS ........</span><span class="d">PIXEL LOVE · 4th at Assembly 2026</span></a>
+          <a href="gfx/"><span class="n">03</span><span class="name">GFX+MOVY .....</span><span class="d">movy · 1ST-SHOT · pixels at 60 fps</span></a>
+          <a href="trackers/"><span class="n">04</span><span class="name">TRACKERS .....</span><span class="d">DUET · qartz · lsdj-album</span></a>
+          <a href="knowledge/"><span class="n">05</span><span class="name">KNOWLEDGE ....</span><span class="d">0 3 7 lab · Chiptune Wiki</span></a>
+          <a href="code/"><span class="n">06</span><span class="name">CODE .........</span><span class="d">zig64 · zigreSID · movycat</span></a>
+          <a href="about/"><span class="n">07</span><span class="name">ABOUT ........</span><span class="d">who is m64</span></a>
+          <a href="links/"><span class="n">08</span><span class="name">LINKS ........</span><span class="d">youtube · x · github · blog</span></a>
+        </nav>
       </div>
-      <p style="margin-top:22px"><a class="btn" href="projects.html">see all projects →</a></p>
-    </section>
 
-    <section class="section">
-      <h2 class="shead">sound</h2>
-      <p style="margin-bottom:20px">
-        The sound side: chiptune, trackers, the <span class="hl">SID</span>. I make music in trackers, so I
-        built one. Plus a theory lab that speaks tracker, a wiki on how chip music is done, and a flasher
-        for the Game Boy carts <span class="am">LSDj</span> lives on.
-      </p>
-      <div class="grid">
-        <a class="card a-violet" href="chiptune-wiki/">
-          <div class="pname">Chiptune Wiki</div>
-          <div class="pone">How chip music is made — SID, Game Boy and PC trackers: techniques, tools, theory in tracker terms, formats, history, people. An LLM wiki: sources in, cross-linked pages out.</div>
-          <div class="meta"><span class="badge live">476 pages</span> <span class="tag">#chiptune #trackers</span></div>
-        </a>
-        <a class="card a-amber" href="037-lab/">
-          <div class="pname">0 3 7 lab</div>
-          <div class="pone">Is <code>0 3 7</code> the right chord on every note of the scale? No. Music theory in semitones, for tracker people — one file, in the browser, pastes straight into your tracker.</div>
-          <div class="meta"><span class="badge live">live</span> <span class="tag">#theory #webaudio</span></div>
-        </a>
-        <a class="card a-cyan" href="duet-player/">
-          <div class="pname">DUET</div>
-          <div class="pone">Impulse Tracker and SID-Wizard on one grid — two real trackers, one clock, one save button (Zig). The repo's private for now — hear it in the web player.</div>
-          <div class="meta"><span class="badge soon">v0.1.0-alpha</span> <span class="badge live">web player</span> <span class="tag">#tracker #sid</span></div>
-        </a>
-        <a class="card a-green" href="qartz/">
-          <div class="pname">qartz</div>
-          <div class="pone">Flash EMS 64M USB Game Boy carts from the terminal — get LSDj onto the cart, back up your songs, every write verified. A 60fps neon pixel-art TUI on movy (Zig).</div>
-          <div class="meta"><span class="badge public">v0.1.0</span> <span class="badge live">macOS</span> <span class="tag">#gameboy #lsdj</span></div>
-        </a>
+      <div class="side" style="flex-basis:400px">
+        <section class="stack" style="gap:8px">
+<pre class="c amber" aria-hidden="true">╭──────────────────╮
+│ <span class="bright">NEW ON DISK</span>      │
+╰──────────────────╯</pre>
+          <a href="music/#krampustanzz" style="display:block;background:none"><img src="music/img/krampustanzz.jpg" alt="KRAMPUSTANZZ video still" width="1280" height="720" class="frame"></a>
+          <div class="c bright" style="font-size:24px;line-height:32px;margin-top:8px">KRAMPUSTANZZ</div>
+          <div>LSDj<span class="dim"> · Game Boy · 200 BPM · 15:24</span></div>
+          <div class="btns" style="margin-top:8px">
+            <a class="btn" href="music/#krampustanzz">[ PLAY ]</a>
+            <a class="c" href="music/" style="font-size:16px;line-height:40px;padding:0 16px;color:var(--dim)">ALL TRACKS ▸</a>
+          </div>
+        </section>
+        <section class="idcard">
+          <img class="px" src="m64.png" alt="m64 portrait" width="988" height="998">
+          <div style="display:flex;flex-direction:column">
+            <span class="c bright" style="font-size:16px;line-height:24px">M64</span>
+            <span class="dim">BASIC → 6502 → x86 → Zig</span>
+            <span class="dim">now: <span class="mint">M8</span> · LSDj · <span class="amber">SID</span></span>
+          </div>
+        </section>
       </div>
-    </section>
-
-    <section class="section">
-      <h2 class="shead">music</h2>
-      <p style="margin-bottom:20px">
-        Soundtracks and chip music — what my demos and games run on. First release:
-        <span class="mg">Pixel Surge</span>, the PIXEL LOVE soundtrack. The <span class="hl">GR1D</span>
-        and <span class="mg">PHAZE</span> soundtracks follow with the games.
-      </p>
-      <div id="home-albums" class="album-grid" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))"></div>
-      <p style="margin-top:22px"><a class="btn mg" href="music/">browse the music →</a></p>
-    </section>
-
-    <section class="section">
-      <h2 class="shead">i/o</h2>
-      <p>
-        Electronics background — I like to play around with ESP32, STM32, and similar. Bridging
-        circuits, code, sound, and pixels.
-      </p>
-    </section>
-
-    <section class="section">
-      <h2 class="shead">exit</h2>
-      <nav class="links">
-        <a href="posts/">[blog]</a>
-        <a href="https://github.com/M64GitHub">[github]</a>
-        <a href="https://x.com/M4Ri064">[x]</a>
-        <a href="mailto:m64.overdrive@gmail.com">[email]</a>
-      </nav>
-    </section>
+    </div>
   </main>
 
-  <footer class="site">
-    <p>m64 / Mario Schallner · Vienna</p>
-    <p>Made with <span class="heart">&lt;3</span> and Zig</p>
-  </footer>
-  <script src="music/music-data.js"></script>
-  <script src="music/player.js"></script>
-  <script>M64.renderIndex('home-albums', { base: 'music/', captions: false });</script>
+  <div class="bar bottom">
+    <span><span class="key">↑↓</span> SELECT <span class="wide-only">  <span class="key">RETURN</span> LOAD   <span class="key">1-8</span> JUMP</span></span>
+    <span>READY.<span class="cursor"></span></span>
+  </div>
+  <script src="diskmag.js"></script>
 </body>
 </html>

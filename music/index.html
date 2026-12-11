@@ -3,56 +3,63 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css">
-  <title>m64 — music</title>
-  <meta name="description" content="Soundtracks and chip music by m64 — starting with Pixel Surge, the soundtrack of PIXEL LOVE (4th place, Assembly 2026).">
-  <meta property="og:title" content="m64 — music">
-  <meta property="og:description" content="Soundtracks and chip music. First release: Pixel Surge, the PIXEL LOVE soundtrack.">
-  <meta property="og:image" content="https://m64.io/m64logo-600.png">
+  <meta name="description" content="m64's tracks: LSDj on the Game Boy, the Dirtywave M8 and SID-Wizard on the C64, each with its tracker video.">
+  <meta property="og:title" content="m64.io: 01 music">
+  <meta property="og:description" content="Tracks on LSDj, the M8 and SID-Wizard, with their tracker videos.">
+  <meta property="og:image" content="https://m64.io/music/img/krampustanzz.jpg">
   <meta property="og:type" content="website">
+  <title>m64.io: music</title>
+  <link rel="preload" href="../fonts/C64_Pro_Mono-STYLE.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../diskmag.css">
 </head>
-<body>
-  <div class="bg-grid" aria-hidden="true"></div>
-  <div class="bg-scan" aria-hidden="true"></div>
-  <div class="bg-vignette" aria-hidden="true"></div>
+<body data-esc="../">
+  <div class="bar top">
+    <span><a href="../"><span class="pink">M64.IO</span></a> :: 01 MUSIC</span>
+    <a href="../">◂ MENU</a>
+  </div>
 
-  <header class="topbar">
-    <a class="brand" href="../index.html">m64</a>
-    <nav class="nav">
-      <a href="../index.html">// home</a>
-      <a href="../projects.html">// projects</a>
-      <a href="index.html" class="active">// music</a>
-      <a href="../posts/">// blog</a>
-      <a href="../chiptune-wiki/">// wiki</a>
-    </nav>
-  </header>
+  <main>
+    <div class="split">
+      <section class="side" aria-label="Disk directory" style="flex:0 1 480px">
+        <div class="dir" data-player="#player">
+<div class="dim">LOAD"$",8
 
-  <main class="page wide">
-    <section class="section">
-      <h2 class="shead">music</h2>
-      <p style="max-width:640px">
-        Soundtracks and chip music — what my demos and games run on. First release: the
-        soundtrack of <span class="mg">PIXEL LOVE</span>, the terminal demo that placed 4th at
-        Assembly 2026. The <span class="hl">GR1D</span> and <span class="mg">PHAZE</span> soundtracks
-        follow with the games.
-      </p>
-    </section>
+SEARCHING FOR $
+LOADING
+READY.
+</div>
+<div class="pad" style="margin-top:24px">0 <span class="rev">"M64 TRACKS      "<span class="id"> 26 2A</span></span></div><button type="button" data-id="krampustanzz" data-name="KRAMPUSTANZZ" data-type="LSDJ" data-tc="" data-len="15:24" data-yt="tiy9hQfzbgo" data-poster="img/krampustanzz.jpg" data-gear="LSDj on a Game Boy (SameBoy)" data-bpm="200 BPM" data-note="live-act finale"><span class="b">15</span><span>"KRAMPUSTANZZ"</span><span class="b">LSDJ</span></button><button type="button" data-id="c64-acid-7" data-name="C64 ACID 7" data-type="M8" data-tc="mint" data-len="11:58" data-yt="F3H2cR93ZOk" data-poster="img/c64-acid-7.jpg" data-gear="Dirtywave M8" data-bpm="140 → 150 BPM" data-note="acid, in C64 colours"><span class="b">12</span><span>"C64 ACID 7"</span><span class="mint">M8</span></button><button type="button" data-id="krampz-intr07" data-name="KRAMPZ INTR07" data-type="M8" data-tc="mint" data-len="10:56" data-yt="Rh5wqKOSgjo" data-poster="img/krampz-intr07.jpg" data-gear="Dirtywave M8" data-bpm="120 BPM" data-note="live-act intro"><span class="b">11</span><span>"KRAMPZ INTR07"</span><span class="mint">M8</span></button><button type="button" data-id="club64" data-name="CLUB64" data-type="SID&lt;" data-tc="amber" data-len="--:--" data-yt="RbZfUTfxZQk" data-poster="img/club64.jpg" data-gear="SID-Wizard on the C64" data-bpm="--" data-note="my first SID tune, 2014 · a new render is coming"><span class="b">0</span><span>"CLUB64"</span><span class="amber">SID&lt;</span></button>
+<div class="pad">626 BLOCKS FREE.
+READY.
+<span class="cursor"></span></div>
+        </div>
+        <div class="small dim" style="border-top:1px solid var(--dots);padding-top:16px;margin-top:16px">
+          blocks = minutes · type = the machine it was tracked on<br>
+          <span class="amber">SID&lt;</span> = locked: a new render is on the way
+        </div>
+      </section>
 
-    <section class="section">
-      <div id="albums" class="album-grid"></div>
-    </section>
+      <section class="main player" id="player" aria-label="Player" style="flex-basis:656px">
+        <div class="head"><span><span class="pink">▶ LOADED </span><span class="bright" data-f="name"></span></span><span data-f="type"></span></div>
+        <div class="screen"></div>
+        <div class="transport">
+          <span>TIME <span class="bright" data-f="len"></span></span>
+          <span class="grow"></span>
+          <a data-f="yt" href="#" class="dim">youtube ↗</a>
+        </div>
+        <div class="gutter" style="margin-top:16px">
+          <div><span class="n">00</span><span class="k">TRACKER</span><span data-f="gear"></span></div>
+          <div><span class="n">01</span><span class="k">TEMPO</span><span data-f="bpm"></span></div>
+          <div><span class="n">02</span><span class="k">NOTE</span><span data-f="note"></span></div>
+        </div>
+      </section>
+    </div>
   </main>
 
-  <footer class="site">
-    <p>m64 / Mario Schallner · Vienna</p>
-    <p>Made with <span class="heart">&lt;3</span> and Zig</p>
-  </footer>
-
-  <script src="music-data.js"></script>
-  <script src="player.js"></script>
-  <script>M64.renderIndex('albums');</script>
+  <div class="bar bottom">
+    <span><span class="key">CLICK</span> A FILE <span class="wide-only">  <span class="key">ESC</span> MENU</span></span>
+    <span>4 FILES</span>
+  </div>
+  <script src="../diskmag.js"></script>
 </body>
 </html>
