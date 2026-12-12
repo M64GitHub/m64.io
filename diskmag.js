@@ -233,7 +233,7 @@
   // S or the STARS switch in the bottom bar turns it on and off (kept per visitor);
   // it starts off when the system asks for reduced motion.
   (function () {
-    var DEFAULT_ON = false;       // true: the site starts with stars, false: without
+    var DEFAULT_ON = true;        // true: the site starts with stars, false: without
     var FLASH_EVERY_PAGE = false; // false: the switch flashes once per visit, true: on every page
     var KEY = 'm64-stars', on, saved = null;
     try { saved = localStorage.getItem(KEY); } catch (e) {}
