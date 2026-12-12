@@ -40,7 +40,23 @@ body {
 }
 /* starfield (diskmag.js): fixed behind everything, above the page background */
 canvas.stars { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
-.starsw { margin-right: 32px; }
+.starsw { margin-right: 32px; padding: 0 8px; }
+.starsw.flash { animation: starflash 1.6s steps(1, end); }
+@keyframes starflash {
+  0%   { background: #000;    color: var(--dim); }
+  8%   { background: #0D2042; color: var(--ink); }
+  16%  { background: #2E5A94; color: var(--bright); }
+  24%  { background: #56A8FF; color: var(--cursor-ink); }
+  32%  { background: #96E0FF; color: var(--cursor-ink); }
+  40%  { background: #ECF6FF; color: var(--cursor-ink); }
+  60%  { background: #96E0FF; color: var(--cursor-ink); }
+  68%  { background: #56A8FF; color: var(--cursor-ink); }
+  76%  { background: #2E5A94; color: var(--bright); }
+  84%  { background: #0D2042; color: var(--ink); }
+  92%  { background: #000;    color: var(--dim); }
+  100% { background: transparent; }
+}
+.starsw.flash .key { color: inherit; }
 @media (max-width: 600px) { .starsw { margin-right: 16px; } }
 img { display: block; max-width: 100%; height: auto; }
 .px { image-rendering: pixelated; }

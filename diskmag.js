@@ -233,11 +233,13 @@
   // S or the STARS switch in the bottom bar turns it on and off (kept per visitor);
   // it starts off when the system asks for reduced motion.
   (function () {
-    var KEY = 'm64-stars', on;
-    try { on = localStorage.getItem(KEY); } catch (e) {}
-    on = on === null || on === undefined
-      ? !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)
-      : on === '1';
+    var DEFAULT_ON = true;        // flip to false: the site starts without stars
+    var FLASH_EVERY_PAGE = false; // false: the switch flashes once per visit, true: on every page
+    var KEY = 'm64-stars', on, saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) {}
+    on = saved === null
+      ? DEFAULT_ON && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)
+      : saved === '1';
     var cv = document.createElement('canvas'), g = cv.getContext('2d');
     cv.className = 'stars'; cv.setAttribute('aria-hidden', 'true');
     document.body.prepend(cv);
@@ -270,9 +272,9 @@
     var sw = document.createElement('a');
     sw.href = '#'; sw.className = 'starsw';
     sw.title = 'starfield on/off (key S)';
-    function set(v) {
+    function set(v, keep) {
       on = v;
-      try { localStorage.setItem(KEY, on ? '1' : '0'); } catch (e) {}
+      if (!keep) try { localStorage.setItem(KEY, on ? '1' : '0'); } catch (e) {}
       cv.hidden = !on;
       sw.innerHTML = '<span class="key">S</span> STARS ' + (on ? 'ON' : 'OFF');
       cancelAnimationFrame(raf); last = 0;
@@ -290,6 +292,11 @@
     resize();
     // still frame for screenshots: ?stars=still draws once without animating
     if (/[?&]stars=still/.test(location.search)) { on = true; cv.hidden = false; frame(0); cancelAnimationFrame(raf); addEventListener('resize', function () { frame(0); cancelAnimationFrame(raf); }); sw.innerHTML = '<span class="key">S</span> STARS ON'; return; }
-    set(on);
+    set(on, true);              // the default is not stored, so flipping DEFAULT_ON reaches everyone who never chose
+    // flash the switch once, a colour bar black > blue > cyan > white and back, so visitors see it exists
+    var seen = false;
+    try { seen = !FLASH_EVERY_PAGE && sessionStorage.getItem('m64-stars-flash') === '1'; sessionStorage.setItem('m64-stars-flash', '1'); } catch (e) {}
+    if (!seen && saved === null) setTimeout(function () { sw.classList.add('flash'); }, 700);
+    sw.addEventListener('animationend', function () { sw.classList.remove('flash'); });
   })();
 })();
