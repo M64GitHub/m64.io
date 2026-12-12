@@ -82,6 +82,8 @@ code { color: var(--bright); }
 .bar.bottom { border-top: 1px solid var(--line); margin-top: auto; }
 .bar a { color: var(--dim); }
 .bar a:hover { color: var(--cursor-ink); }
+/* links that hold pink text (M64.IO) invert to a pink bar */
+.bar a:has(.pink):hover, .bar a:has(.pink):focus-visible { background: var(--pink); }
 .bar a:hover .pink, .bar a:focus-visible .pink { color: var(--cursor-ink); }
 .bar .key { color: var(--ink); }
 .cursor { display: inline-block; width: 1ch; background: var(--ink); animation: blink 1s steps(1) infinite; }
