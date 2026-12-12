@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>m64.io: LAB // SCROLLER</title>
+  <link rel="preload" href="../../fonts/C64_Pro_Mono-STYLE.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../../diskmag.css">
+  <style>
+    html, body { height: 100%; overflow: hidden; }
+    #site { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; opacity: 0; pointer-events: none; transition: opacity .3s; }
+    body.site #site { opacity: 1; }
+    #fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    body:not(.site) { background: var(--void); }
+    .panel { position: fixed; top: 16px; right: 16px; width: 320px; max-height: calc(100% - 32px); overflow-y: auto; background: rgba(3, 10, 26, .94); border: 1px solid var(--line); padding: 16px; display: flex; flex-direction: column; gap: 12px; z-index: 2; font-size: 13px; line-height: 20px; }
+    .panel.hide { display: none; }
+    .panel h2 { margin: 0; font-family: var(--c64); -webkit-font-smoothing: none; font-size: 16px; line-height: 24px; color: var(--bright); font-weight: normal; }
+    .panel h3 { margin: 8px 0 0; font-family: var(--c64); -webkit-font-smoothing: none; font-size: 8px; line-height: 16px; color: var(--amber); font-weight: normal; letter-spacing: 1px; }
+    .panel label { display: grid; grid-template-columns: 96px 1fr 40px; gap: 8px; align-items: center; color: var(--dim); }
+    .panel label output { color: var(--ink); text-align: right; font-variant-numeric: tabular-nums; }
+    .panel input[type=range] { accent-color: var(--pink); width: 100%; }
+    .panel select, .panel input[type=text] { background: var(--void); color: var(--ink); border: 1px solid var(--line); font: inherit; padding: 4px 8px; width: 100%; box-sizing: border-box; }
+    .panel .row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .panel button { all: unset; cursor: pointer; font-family: var(--c64); -webkit-font-smoothing: none; font-size: 8px; line-height: 24px; padding: 0 8px; border: 1px solid var(--line); color: var(--ink); }
+    .panel button:hover, .panel button.on { background: var(--cursor); color: var(--cursor-ink); border-color: var(--cursor); }
+    .panel .hint { color: var(--dim); font-size: 12px; }
+    .keys { position: fixed; left: 16px; bottom: 16px; z-index: 2; color: var(--dim); font-size: 12px; }
+    .keys b { color: var(--ink); font-weight: normal; }
+  </style>
+</head>
+<body>
+  <iframe id="site" src="../../" title="m64.io home, behind the effect" tabindex="-1"></iframe>
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <div class="panel" id="panel">
+    <h2>LAB // SCROLLER</h2>
+    <div class="row" id="presets"></div>
+    <label style="grid-template-columns:96px 1fr">TEXT <input type="text" id="text"></label>
+
+    <h3>SCROLLER</h3>
+    <div class="row"><button type="button" data-t="scroller">SCROLLER</button><button type="button" data-t="site">SITE BEHIND</button><button type="button" data-t="paused">PAUSE</button></div>
+    <div id="sliders"></div>
+
+    <h3>STARFIELD</h3>
+    <label style="grid-template-columns:96px 1fr">MODE <select id="stars"><option value="off">off</option><option value="parallax">parallax (C64 classic)</option><option value="warp">warp (3D)</option></select></label>
+    <div id="sliders2"></div>
+
+    <div class="row" style="margin-top:8px"><button type="button" id="copy">COPY SETTINGS</button><button type="button" id="reset">RESET</button></div>
+    <p class="hint" id="copied">Found a look you like? COPY SETTINGS and paste it to Claude.</p>
+  </div>
+  <div class="keys"><b>S</b> scroller · <b>F</b> stars · <b>B</b> site behind · <b>SPACE</b> pause · <b>H</b> hide panel</div>
+
+<script>
+(function () {
+  'use strict';
+  // ---------------------------------------------------------------- settings
+  var DEFAULTS = {
+    text: 'M64.IO       PHAZE IS OUT       MUSIC  DEMOS  GAMES       GREETINGS TO THE SCENE       ',
+    scroller: true, site: false, paused: false,
+    speed: 90,      // screen px per second
+    px: 12,         // size of one font pixel on screen
+    fill: 0.72,     // square size inside its cell
+    y: 0.32,        // vertical position, 0 top .. 1 bottom
+    wave: 26,       // bend amplitude (px)
+    waveLen: 1.6,   // waves across the screen
+    waveSpeed: 0.8,
+    roll: 0,        // ribbon twist around the X axis
+    curve: 0.9,     // cylinder: how far the ends bend away
+    fade: 0.22,     // edge fade width (fraction of screen)
+    dust: 18,       // particles scatter as they fade (px)
+    shimmer: 0.55,  // grey to white wave strength
+    shimmerLen: 2.2,
+    lo: 52,         // darkest grey
+    snap: 0,        // snap to a coarse pixel grid
+    stars: 'parallax', starCount: 140, starSpeed: 40, starPx: 3
+  };
+  var SLIDERS = [
+    ['speed', 'SPEED', 0, 300, 1], ['px', 'PIXEL', 3, 20, 1], ['fill', 'FILL', 0.3, 1, 0.01], ['y', 'HEIGHT', 0.05, 0.95, 0.01],
+    ['wave', 'BEND', 0, 120, 1], ['waveLen', 'BEND WAVES', 0, 5, 0.05], ['waveSpeed', 'BEND SPEED', -3, 3, 0.05],
+    ['roll', 'RIBBON', 0, 3, 0.02], ['curve', 'CYLINDER', 0, 1.5, 0.01],
+    ['fade', 'EDGE FADE', 0, 0.5, 0.01], ['dust', 'DUST', 0, 80, 1],
+    ['shimmer', 'SHIMMER', 0, 1, 0.01], ['shimmerLen', 'SHIM WAVES', 0, 8, 0.1], ['lo', 'DARK GREY', 0, 200, 1],
+    ['snap', 'GRID SNAP', 0, 12, 1]
+  ];
+  var SLIDERS2 = [['starCount', 'STARS', 0, 600, 1], ['starSpeed', 'STAR SPEED', 0, 300, 1], ['starPx', 'STAR PIXEL', 1, 8, 1]];
+  var PRESETS = {
+    CALM: {},
+    DEMO: { wave: 60, waveLen: 1.2, waveSpeed: 1.4, roll: 0, curve: 0.5, shimmer: 0.8, dust: 30, px: 10 },
+    RIBBON: { wave: 20, roll: 1.1, curve: 0.3, shimmer: 0.4, px: 10, speed: 110 },
+    CYLINDER: { wave: 0, roll: 0, curve: 1.35, fade: 0.12, shimmer: 0.3, px: 12 },
+    BLOCKY: { px: 14, fill: 0.92, snap: 7, wave: 28, curve: 0.4, dust: 0, shimmer: 0.6 },
+    DUST: { dust: 70, fade: 0.38, wave: 18, curve: 0.6, fill: 0.55, px: 8 }
+  };
+  var KEY = 'm64-scroller-lab';
+  var S = Object.assign({}, DEFAULTS);
+  try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches && !localStorage.getItem(KEY)) S.paused = true;
+  var qp = new URLSearchParams(location.search);
+  if (qp.get('preset') && PRESETS[qp.get('preset')]) S = Object.assign({}, DEFAULTS, PRESETS[qp.get('preset')]);
+  if (qp.get('site')) S.site = true;
+  var save = function () { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+  // ---------------------------------------------------------------- canvas
+  var cv = document.getElementById('fx'), g = cv.getContext('2d');
+  var W = 0, H = 0, DPR = 1;
+  var resize = function () {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+    g.setTransform(DPR, 0, 0, DPR, 0, 0);
+    initStars();
+  };
+
+  // ---------------------------------------------------------------- glyphs -> particles
+  // The text is drawn once in the C64 font at 8 px; every lit font pixel becomes a particle.
+  var parts = [], textCols = 1;
+  var hash = function (i) { var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+  var build = function () {
+    var t = S.text || ' ';
+    var oc = document.createElement('canvas');
+    oc.width = t.length * 8; oc.height = 8;
+    var o = oc.getContext('2d');
+    o.fillStyle = '#fff'; o.font = '8px C64'; o.textBaseline = 'top';
+    o.fillText(t, 0, 0);
+    var d = o.getImageData(0, 0, oc.width, 8).data;
+    parts = [];
+    for (var x = 0; x < oc.width; x++) for (var y = 0; y < 8; y++) {
+      if (d[(y * oc.width + x) * 4 + 3] > 110) {
+        var i = parts.length;
+        parts.push({ gx: x, gy: y, r1: hash(i) * 2 - 1, r2: hash(i + 999) * 2 - 1, r3: hash(i + 4242) });
+      }
+    }
+    textCols = oc.width;
+  };
+
+  // ---------------------------------------------------------------- stars
+  var stars = [];
+  function initStars() {
+    stars = [];
+    for (var i = 0; i < 600; i++) stars.push({ x: Math.random() * W, y: Math.random() * H, z: Math.random(), l: i % 3, px: 0, py: 0, wz: Math.random() });
+  }
+  var drawStars = function (dt) {
+    var n = Math.min(S.starCount, stars.length), p = S.starPx;
+    if (S.stars === 'parallax') {
+      for (var i = 0; i < n; i++) {
+        var s = stars[i], k = [0.25, 0.55, 1][s.l];
+        if (!S.paused) { s.x -= S.starSpeed * k * dt; if (s.x < -p) { s.x += W + p * 2; s.y = Math.random() * H; } }
+        var c = [70, 140, 230][s.l];
+        g.fillStyle = 'rgb(' + c + ',' + c + ',' + Math.min(255, c + 12) + ')';
+        g.fillRect(Math.round(s.x / p) * p, Math.round(s.y / p) * p, p, p);
+      }
+    } else if (S.stars === 'warp') {
+      var cx = W / 2, cy = H / 2;
+      for (var j = 0; j < n; j++) {
+        var w = stars[j];
+        if (!S.paused) { w.wz -= S.starSpeed / 400 * dt; if (w.wz <= 0.02) { w.wz = 1; w.x = Math.random() * W; w.y = Math.random() * H; } }
+        var sx = cx + (w.x - cx) / w.wz, sy = cy + (w.y - cy) / w.wz;
+        if (sx < 0 || sx > W || sy < 0 || sy > H) { w.wz = 1; continue; }
+        var b = Math.round(255 * (1 - w.wz)), sz = Math.max(1, Math.round(p * (1.2 - w.wz)));
+        g.fillStyle = 'rgb(' + b + ',' + b + ',' + b + ')';
+        g.fillRect(Math.round(sx / p) * p, Math.round(sy / p) * p, sz, sz);
+      }
+    }
+  };
+
+  // ---------------------------------------------------------------- scroller
+  var scroll = 0, time = 0;
+  var smooth = function (e0, e1, x) { var t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
+  var drawScroller = function (dt) {
+    if (!S.paused) { scroll += S.speed * dt; time += dt; }
+    var cell = S.px, span = textCols * cell + W;          // one loop: text + one screen of empty
+    var off = scroll % span;
+    var baseY = H * S.y, half = 4 * cell;
+    var lo = S.lo, hi = 236;
+    var R = W / 2, focal = W * 0.9;
+    var sz0 = cell * S.fill;
+    var snap = S.snap;
+    for (var i = 0; i < parts.length; i++) {
+      var q = parts[i];
+      var x0 = W + q.gx * cell - off;
+      if (x0 < -cell * 2) x0 += span;
+      if (x0 > W + cell * 2) continue;
+      var nx = x0 / W;                                      // 0 left .. 1 right
+      var edge = smooth(0, S.fade, nx) * smooth(0, S.fade, 1 - nx);
+      if (S.fade === 0) edge = 1;
+      if (edge <= 0.002) continue;
+      var t = nx * 2 - 1;                                   // -1 .. 1 across the screen
+      // local 3D position of the pixel
+      var lx = x0 - W / 2, ly = (q.gy - 3.5) * cell, lz = 0;
+      // ribbon: twist around the X axis, travelling with the text
+      if (S.roll) { var a = S.roll * (t * 2.2 + time * 0.9); var c = Math.cos(a), s = Math.sin(a); var y2 = ly * c; lz = ly * s; ly = y2; }
+      // bend: a sine wave along the line
+      ly += S.wave * Math.sin(t * Math.PI * S.waveLen + time * S.waveSpeed * 2);
+      // cylinder: ends curve away into depth
+      if (S.curve > 0.001) { var Rc = R / S.curve, ang = lx / Rc; lz += Rc * (1 - Math.cos(ang)); lx = Rc * Math.sin(ang); }
+      // dust: pixels drift off as they fade at the edges
+      var dust = S.dust * (1 - edge);
+      lx += q.r1 * dust * 1.4; ly += q.r2 * dust - dust * dust * 0.02 * q.r3 * 10;
+      var pz = focal / (focal + lz);
+      var sx = W / 2 + lx * pz, sy = baseY + ly * pz, sz = sz0 * pz;
+      if (snap) { sx = Math.round(sx / snap) * snap; sy = Math.round(sy / snap) * snap; }
+      // brightness: a slow grey-to-white wave, darker with depth
+      var sh = 0.5 + 0.5 * Math.sin(t * Math.PI * S.shimmerLen - time * 1.7 + q.gy * 0.25);
+      var b = 1 - S.shimmer * (1 - sh);
+      b *= Math.min(1, 0.35 + 0.65 * pz);
+      var v = Math.round(lo + (hi - lo) * b);
+      g.globalAlpha = edge;
+      g.fillStyle = 'rgb(' + v + ',' + v + ',' + Math.min(255, v + 10) + ')';
+      g.fillRect(sx - sz / 2, sy - sz / 2, sz, sz);
+    }
+    g.globalAlpha = 1;
+  };
+
+  // ---------------------------------------------------------------- loop
+  var last = 0;
+  var frame = function (ms) {
+    requestAnimationFrame(frame);
+    var dt = last ? Math.min(0.05, (ms - last) / 1000) : 0; last = ms;
+    g.clearRect(0, 0, W, H);
+    if (S.stars !== 'off') drawStars(dt);
+    if (S.scroller) drawScroller(dt);
+  };
+
+  // ---------------------------------------------------------------- panel
+  var mk = function (host, list) {
+    var el = document.getElementById(host);
+    list.forEach(function (d) {
+      var l = document.createElement('label');
+      l.innerHTML = d[1] + ' <input type="range" min="' + d[2] + '" max="' + d[3] + '" step="' + d[4] + '" data-k="' + d[0] + '"><output></output>';
+      el.appendChild(l);
+    });
+  };
+  mk('sliders', SLIDERS); mk('sliders2', SLIDERS2);
+  var sync = function () {
+    document.querySelectorAll('input[data-k]').forEach(function (r) { r.value = S[r.dataset.k]; r.nextElementSibling.textContent = (+S[r.dataset.k]).toFixed(r.step < 1 ? 2 : 0); });
+    document.querySelectorAll('button[data-t]').forEach(function (b) { b.classList.toggle('on', !!S[b.dataset.t]); });
+    document.getElementById('stars').value = S.stars;
+    document.getElementById('text').value = S.text;
+    document.body.classList.toggle('site', S.site);
+  };
+  document.querySelectorAll('input[data-k]').forEach(function (r) {
+    r.addEventListener('input', function () { S[r.dataset.k] = +r.value; r.nextElementSibling.textContent = (+r.value).toFixed(r.step < 1 ? 2 : 0); save(); });
+  });
+  var toggle = function (k) { S[k] = !S[k]; save(); sync(); };
+  document.querySelectorAll('button[data-t]').forEach(function (b) { b.addEventListener('click', function () { toggle(b.dataset.t); }); });
+  document.getElementById('stars').addEventListener('change', function (e) { S.stars = e.target.value; save(); });
+  document.getElementById('text').addEventListener('input', function (e) { S.text = e.target.value.toUpperCase(); build(); save(); });
+  var pr = document.getElementById('presets');
+  Object.keys(PRESETS).forEach(function (n) {
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = n;
+    b.addEventListener('click', function () {
+      var keep = { text: S.text, site: S.site, scroller: true, paused: false, stars: S.stars };
+      S = Object.assign({}, DEFAULTS, PRESETS[n], keep); save(); sync();
+    });
+    pr.appendChild(b);
+  });
+  document.getElementById('reset').addEventListener('click', function () { S = Object.assign({}, DEFAULTS); save(); sync(); build(); });
+  document.getElementById('copy').addEventListener('click', function () {
+    var out = JSON.stringify(S);
+    (navigator.clipboard ? navigator.clipboard.writeText(out) : Promise.reject()).then(
+      function () { document.getElementById('copied').textContent = 'Copied. Paste it to Claude.'; },
+      function () { document.getElementById('copied').textContent = out; });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+    if (e.code === 'KeyS') toggle('scroller');
+    else if (e.code === 'KeyB') toggle('site');
+    else if (e.code === 'Space') { e.preventDefault(); toggle('paused'); }
+    else if (e.code === 'KeyH') document.getElementById('panel').classList.toggle('hide');
+    else if (e.code === 'KeyF') { var m = ['off', 'parallax', 'warp']; S.stars = m[(m.indexOf(S.stars) + 1) % 3]; save(); sync(); }
+  });
+
+  addEventListener('resize', resize);
+  resize(); sync();
+  var still = new URLSearchParams(location.search).get('t');
+  document.fonts.load('8px C64').then(function () {
+    build();
+    if (still !== null) {            // debug: draw one frame at time t, no animation
+      var T = +still, steps = Math.ceil(T * 60);
+      for (var k = 0; k < steps; k++) { scroll += S.speed / 60; time += 1 / 60; }
+      var drawStill = function () {
+        var p0 = S.paused; S.paused = true; g.clearRect(0, 0, W, H);
+        if (S.stars !== 'off') drawStars(0);
+        if (S.scroller) drawScroller(0);
+        S.paused = p0;
+
+
+      };
+      drawStill();
+      addEventListener('resize', drawStill);
+      return;
+    }
+    requestAnimationFrame(frame);
+  });
+})();
+</script>
+</body>
+</html>
