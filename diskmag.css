@@ -82,6 +82,7 @@ code { color: var(--bright); }
 .bar.bottom { border-top: 1px solid var(--line); margin-top: auto; }
 .bar a { color: var(--dim); }
 .bar a:hover { color: var(--cursor-ink); }
+.bar a:hover .pink, .bar a:focus-visible .pink { color: var(--cursor-ink); }
 .bar .key { color: var(--ink); }
 .cursor { display: inline-block; width: 1ch; background: var(--ink); animation: blink 1s steps(1) infinite; }
 .cursor::after { content: '\00a0'; }
