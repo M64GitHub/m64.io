@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SID-GPT: a 271M-parameter transformer that writes Commodore 64 music, trained on 52,774 HVSC tunes as raw SID register frames, with inference in pure Zig. Listen to its generations and watch the Zigtoberfest 2026 talk.">
+  <meta property="og:title" content="SID-GPT: a transformer that writes C64 music">
+  <meta property="og:description" content="Trained on 8.23 billion tokens of SID register states. Inference in one static Zig binary. Nobody typed a note.">
+  <meta property="og:image" content="https://m64.io/sidgpt/img/talk.jpg">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>m64.io: SID-GPT</title>
+  <link rel="preload" href="../fonts/C64_Pro_Mono-STYLE.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../diskmag.css">
+  <style>
+    .regs { margin: 0; font-family: var(--mono); font-size: 12px; line-height: 20px; color: var(--ink); white-space: pre; overflow-x: auto; }
+    .regs-head { font-family: var(--mono); font-size: 12px; line-height: 20px; color: var(--dim); white-space: pre; overflow-x: auto; margin: 0; }
+    .deck { flex-direction: column; gap: 16px; }
+    .big { font-family: var(--c64); -webkit-font-smoothing: none; font-size: 24px; line-height: 32px; color: var(--bright); }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+    .stats > div { background: var(--panel); padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+    @media (max-width: 900px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+  </style>
+</head>
+<body data-esc="../ai/">
+  <div class="bar top">
+    <span><a href="../"><span class="pink">M64.IO</span></a> :: <a href="../ai/">06 AI</a> :: SID-GPT</span>
+    <a href="../ai/">◂ BACK</a>
+  </div>
+
+  <main>
+    <div class="split">
+      <section class="main player" aria-label="Talk" style="flex-basis:656px">
+        <div class="head"><span><span class="pink">▶ TALK </span><span class="bright">ZIGTOBERFEST 2026</span></span><span class="dim">MUNICH</span></div>
+        <div class="screen" data-yt="ItefUyotVX8" data-poster="img/talk.jpg" data-title="SID-GPT: AI-Generated Commodore 64 Music with a Pure Zig Transformer Engine"></div>
+        <div class="transport"><span>AI-generated C64 music with a pure Zig transformer engine</span><span class="grow"></span><a href="https://www.youtube.com/watch?v=ItefUyotVX8" class="dim">youtube ↗</a></div>
+      </section>
+
+      <section class="side" style="flex-basis:480px">
+        <div class="stack" style="gap:8px">
+          <p class="kicker">PROJECT 06.01</p>
+          <h1 class="c">SID-GPT</h1>
+        </div>
+        <p class="lead">A TRANSFORMER THAT WRITES C64 MUSIC.</p>
+        <p>I heard Suno make real music from a text prompt and asked myself: <span class="bright">how can that even work?</span> And could it work for the C64? A C64 tune isn't audio. It is the state of one chip, 25 bytes, 50 times a second. That sounded computable, without a datacenter.</p>
+        <div class="chips">
+          <span class="chip amber">271M parameters</span>
+          <span class="chip">inference in Zig</span>
+          <span class="chip">trained in PyTorch</span>
+          <span class="chip">repo private</span>
+        </div>
+        <div class="btns">
+          <a class="btn play" href="#listen">[ LISTEN ]</a>
+          <a class="btn" href="https://github.com/M64GitHub/llama.cpp-sidgpt">[ LLAMA.CPP FORK ]</a>
+        </div>
+      </section>
+    </div>
+
+    <section class="stack" id="listen">
+      <h2 class="c"><span class="addr">$10</span> LISTEN</h2>
+      <p>Four generations, rendered through the same SID emulator the training data came from. What you hear is the model's: no human wrote these notes.</p>
+    </section>
+    <div class="split" style="margin-top:-24px">
+      <section class="side" aria-label="Generations" style="flex:0 1 420px">
+        <div class="dir" data-aplayer="#aplayer"><div class="wide"><div class="pad">0 <span class="rev">"SID-GPT GENS    "<span class="id"> 32 K</span></span></div><button type="button" data-id="the-hook" data-src="audio/the-hook.mp3" data-name="THE HOOK" data-len="1:01" data-n="1" data-album="SID-GPT — generations" data-artist="SID-GPT" data-note="the 32k model, checkpoint 10,500 · seed 42 · temperature 1.00" data-credit="prompt: 4 s cut from an earlier SID-GPT generation. A kick every 48 frames, never once late; the filter cutoff moves 1,841 times" data-type="SID" data-tc="amber" data-hex="04B0  0C 07 50 06 41 08 89 31 1C 10 15 21 00 C8 63 38 00 00 16 00 88 00 98 82 3F
+04B1  0C 07 B0 06 41 08 89 1F 15 70 15 21 00 C8 63 38 00 00 16 00 88 00 96 82 3F
+04B2  0C 07 10 07 41 08 89 86 23 D0 15 21 00 C8 63 38 00 00 16 00 88 00 94 82 3F
+04B3  86 03 00 05 41 08 89 31 1C 30 16 21 00 C8 18 0E 00 08 11 00 A8 00 92 82 3F
+04B4  86 FA 70 05 81 08 89 1F 15 90 16 21 00 C8 00 34 00 08 81 00 A8 00 90 82 3F
+04B5  86 03 E0 05 41 08 89 86 23 F0 16 21 00 C8 00 0A 00 08 41 00 A8 00 8E 82 3F
+04B6  86 03 50 06 41 08 89 31 1C 50 17 21 00 C8 00 08 00 08 40 00 A8 00 8C 82 3F
+04B7  86 03 B0 06 41 08 89 1F 15 B0 17 21 00 C8 00 06 00 08 40 00 A8 00 8A 82 3F
+04B8  86 03 10 07 41 08 89 86 23 10 18 21 00 C8 00 04 00 08 40 00 A8 00 88 82 3F
+04B9  86 03 70 07 41 08 89 31 1C 70 18 21 00 C8 00 05 00 08 40 00 A8 00 86 82 3F"><span class="b">1</span><span>"THE HOOK"</span><span class="amber">SID</span></button><button type="button" data-id="no-prompt" data-src="audio/no-prompt.mp3" data-name="NO PROMPT" data-len="0:54" data-n="2" data-album="SID-GPT — generations" data-artist="SID-GPT" data-note="the 8k model, checkpoint 11,000 · seed 42 · temperature 1.00 · top-k 50 · top-p 0.95" data-credit="no prompt at all: one SEP frame, one forced FRAME token, then 2,700 frames of its own. Nobody typed a note" data-type="SID" data-tc="amber" data-hex="04B0  00 FF 00 04 81 0F F6 00 FF 00 08 81 0F F6 31 1C 00 08 41 00 78 00 04 F2 6F
+04B1  00 0C 6F 04 11 0F F6 00 06 3F 08 41 0F F6 21 1D 1F 08 21 00 78 00 0B F2 6F
+04B2  00 09 DE 04 11 0F F6 00 09 7E 08 11 0F F6 11 1E 3E 08 21 00 78 00 12 F2 6F
+04B3  00 08 4D 05 11 0F F6 00 08 BD 08 11 0F F6 A5 1F 5D 08 21 00 78 00 19 F2 6F
+04B4  00 07 BC 05 11 0F F6 00 07 FC 08 11 0F F6 A5 1F 7C 08 21 00 78 00 20 F2 6F
+04B5  00 06 2B 06 11 0F F6 00 06 3B 09 11 0F F6 A5 1F 9B 08 21 00 78 00 27 F2 6F
+04B6  00 05 9A 06 11 0F F6 00 05 7A 09 11 0F F6 A5 1F BA 08 21 00 78 00 21 F2 6F
+04B7  00 04 09 07 11 0F F6 00 04 B9 09 11 0F F6 A5 1F D9 08 21 00 78 00 1B F2 6F
+04B8  00 03 78 07 11 0F F6 00 03 F8 09 11 0F F6 A5 1F F8 08 21 00 78 00 15 F2 6F
+04B9  00 02 E7 07 10 00 00 00 02 37 0A 10 00 00 A5 1F 17 09 21 00 78 00 0F F2 6F"><span class="b">1</span><span>"NO PROMPT"</span><span class="amber">SID</span></button><button type="button" data-id="cool-085" data-src="audio/cool-085.mp3" data-name="COOL 0.85" data-len="1:00" data-n="3" data-album="SID-GPT — generations" data-artist="SID-GPT" data-note="the 32k model on llama.cpp · seed 42 · temperature 0.85" data-credit="the hook&#x27;s prompt, a cooler temperature: the likely bytes win" data-type="SID" data-tc="amber" data-hex=""><span class="b">1</span><span>"COOL 0.85"</span><span class="amber">SID</span></button><button type="button" data-id="vice-095" data-src="audio/vice-095.mp3" data-name="VICE 0.95" data-len="1:00" data-n="4" data-album="SID-GPT — generations" data-artist="SID-GPT" data-note="the 32k model on llama.cpp · seed 46666709 · temperature 0.95 · top-k 50 · top-p 0.95" data-credit="the same prompt, a new seed: the seed picks which of the pieces the model could write you get" data-type="SID" data-tc="amber" data-hex="04B0  0C 07 50 06 41 08 89 86 23 10 15 21 00 C8 63 38 00 00 16 00 88 00 98 82 3F
+04B1  0C 07 B0 06 41 08 89 31 1C 70 15 21 00 C8 63 38 00 00 16 00 88 00 96 82 3F
+04B2  0C 07 10 07 41 08 89 3E 2A D0 15 21 00 C8 63 38 00 00 16 00 88 00 94 82 3F
+04B3  86 03 00 05 41 08 89 86 23 30 16 21 00 C8 18 0E 00 08 11 00 A8 00 92 82 3F
+04B4  86 FA 70 05 81 08 89 31 1C 90 16 21 00 C8 00 34 00 08 81 00 A8 00 90 82 3F
+04B5  86 03 E0 05 41 08 89 3E 2A F0 16 21 00 C8 00 0A 00 08 41 00 A8 00 8E 82 3F
+04B6  86 03 50 06 40 08 89 86 23 50 17 21 00 C8 00 08 00 08 40 00 A8 00 8C 82 3F
+04B7  86 03 B0 06 40 08 89 31 1C B0 17 21 00 C8 00 06 00 08 40 00 A8 00 8A 82 3F
+04B8  86 03 10 07 40 08 89 3E 2A 10 18 21 00 C8 00 04 00 08 40 00 A8 00 88 82 3F
+04B9  86 03 00 05 41 08 89 86 23 70 18 21 00 C8 00 05 00 08 40 00 A8 00 86 82 3F"><span class="b">1</span><span>"VICE 0.95"</span><span class="amber">SID</span></button>
+</div><div class="pad">660 BLOCKS FREE.</div><div class="pad">READY.
+<span class="cursor"></span></div></div>
+      </section>
+      <section class="main player" id="aplayer" aria-label="Audio player" style="flex-basis:716px">
+        <div class="head"><span><span class="pink" data-f="state">▶ LOADED </span><span class="bright" data-f="name">THE HOOK</span></span><span data-f="type" class="amber">SID</span></div>
+        <div class="deck">
+<pre class="regs-head" aria-hidden="true">      VOICE 1              VOICE 2              VOICE 3              FILTER+VOL
+FRAME FL FH PL PH CT AD SR FL FH PL PH CT AD SR FL FH PL PH CT AD SR CL CH RF MV</pre>
+<pre class="regs" data-f="hex" aria-label="SID register frames from this generation">04B0  0C 07 50 06 41 08 89 31 1C 10 15 21 00 C8 63 38 00 00 16 00 88 00 98 82 3F
+04B1  0C 07 B0 06 41 08 89 1F 15 70 15 21 00 C8 63 38 00 00 16 00 88 00 96 82 3F
+04B2  0C 07 10 07 41 08 89 86 23 D0 15 21 00 C8 63 38 00 00 16 00 88 00 94 82 3F
+04B3  86 03 00 05 41 08 89 31 1C 30 16 21 00 C8 18 0E 00 08 11 00 A8 00 92 82 3F
+04B4  86 FA 70 05 81 08 89 1F 15 90 16 21 00 C8 00 34 00 08 81 00 A8 00 90 82 3F
+04B5  86 03 E0 05 41 08 89 86 23 F0 16 21 00 C8 00 0A 00 08 41 00 A8 00 8E 82 3F
+04B6  86 03 50 06 41 08 89 31 1C 50 17 21 00 C8 00 08 00 08 40 00 A8 00 8C 82 3F
+04B7  86 03 B0 06 41 08 89 1F 15 B0 17 21 00 C8 00 06 00 08 40 00 A8 00 8A 82 3F
+04B8  86 03 10 07 41 08 89 86 23 10 18 21 00 C8 00 04 00 08 40 00 A8 00 88 82 3F
+04B9  86 03 70 07 41 08 89 31 1C 70 18 21 00 C8 00 05 00 08 40 00 A8 00 86 82 3F</pre>
+          <div class="deck-info">
+            <p class="dim">TRACK <span class="bright" data-f="n">1/4</span> · <span data-f="note"></span></p>
+            <p data-f="credit"></p>
+            <p class="dim">TIME <span class="bright" data-f="pos">0:00</span> / <span data-f="len">1:01</span> · <span data-f="album"></span></p>
+          </div>
+        </div>
+        <div class="seek" role="slider" aria-label="Position" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+        <div class="btns" style="margin-top:16px">
+          <button type="button" class="btn" data-a="prev" aria-label="Previous track">[ ◂◂ ]</button>
+          <button type="button" class="btn play" data-a="play">[ PLAY ]</button>
+          <button type="button" class="btn" data-a="next" aria-label="Next track">[ ▸▸ ]</button>
+        </div>
+        <p class="small dim" style="margin-top:16px">Above: 10 real frames from frame $04B0 of the generation, 1/5 of a second. Each row is all 25 SID registers at one moment.</p>
+        <audio preload="none"></audio>
+      </section>
+    </div>
+
+    <section class="stack">
+      <h2 class="c"><span class="addr">$20</span> HOW IT WORKS</h2>
+<pre class="code">HVSC .sid  →  zigreSID: play() once per frame  →  25 bytes × 50 Hz  →  tokens  →  train  →  generate  →  play</pre>
+      <div class="stats">
+        <div><span class="big">52,774</span><span class="dim">tunes from the HVSC, run frame by frame in an emulator</span></div>
+        <div><span class="big">8.23 B</span><span class="dim">tokens of training data, 16 GB, forty years of music</span></div>
+        <div><span class="big">258</span><span class="dim">words in its language: 256 byte values, SEP and FRAME</span></div>
+        <div><span class="big">25.6 s</span><span class="dim">of music in view: a 32k-token context, 1,280 frames</span></div>
+      </div>
+      <p>It never sees notes, instruments or patterns. It sees the bytes so far and guesses the next one: 26 guesses per frame, 1,300 per second of music. <span class="bright">A language model for a language with 258 words, where every sentence is exactly 26 words long.</span></p>
+    </section>
+
+    <div class="split">
+      <section class="side stack" style="flex-basis:560px">
+        <h2 class="c"><span class="addr">$30</span> THE ROAD</h2>
+        <div class="gutter terms">
+          <div><span class="n">01</span><span class="k">V1</span><span>registers as hex text, one character per token: 0.4 seconds of context. It made sounds, not music, and its frames drifted. But the pipeline worked end to end</span></div>
+          <div><span class="n">02</span><span class="k">V2</span><span>every byte a token, plus SEP and FRAME to hold the structure: half the tokens, twice the music in view</span></div>
+          <div><span class="n">03</span><span class="k pink">00 01</span><span>a model with a good-looking loss that wrote thirteen hundred SEP tokens and not one note. It had learned the song separator perfectly, and never started. The fix was one line: force the first FRAME</span></div>
+          <div><span class="n">04</span><span class="k">STYLE</span><span>no composer tags needed: a language model continues what you give it. Four seconds of a tune in, the model carries on in its mood</span></div>
+        </div>
+      </section>
+      <section class="main stack" style="flex-basis:560px">
+        <h2 class="c"><span class="addr">$40</span> THE ENGINE</h2>
+<pre class="code">x = tok_emb[token] + frame_pos_emb[pos % 26]
+for each of 24 layers:
+    x += attention(rmsnorm(x))
+    x += swiglu_ffn(rmsnorm(x))
+logits = x @ tok_emb'
+token  = sample(logits)</pre>
+        <div class="gutter">
+          <div><span class="n">00</span><span class="k">MODEL</span><span>270.6M parameters, 24 layers, width 1,024; LLaMA-style inside</span></div>
+          <div><span class="n">01</span><span class="k">ZIG</span><span>one static binary reads the weights and writes register bytes; no Python, no GPU</span></div>
+          <div><span class="n">02</span><span class="k">Q8</span><span>quantized weights, 4× smaller and faster</span></div>
+          <div><span class="n">03</span><span class="k">LLAMA.CPP</span><span>a patched fork runs the same models: <a href="https://github.com/M64GitHub/llama.cpp-sidgpt">llama.cpp-sidgpt ↗</a></span></div>
+        </div>
+        <p class="small dim">The model is the boring part. The interesting decisions are all in the data.</p>
+      </section>
+    </div>
+  </main>
+
+  <div class="bar bottom">
+    <span><span class="key">ESC</span> BACK</span>
+    <span>PROJECT 1 OF 5</span>
+  </div>
+  <script src="../diskmag.js"></script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="m64's tracks: LSDj on the Game Boy, the Dirtywave M8 and SID-Wizard on the C64, each with its tracker video.">
+  <meta name="description" content="m64's music. Side A: tracks on LSDj, the M8 and SID-Wizard with their tracker videos. Side B: soundtracks, from the PHAZE OST to PIXEL LOVE.">
   <meta property="og:title" content="m64.io: 01 music">
   <meta property="og:description" content="Tracks on LSDj, the M8 and SID-Wizard, with their tracker videos.">
   <meta property="og:image" content="https://m64.io/music/img/krampustanzz.jpg">
@@ -20,26 +20,35 @@
 
   <main>
     <div class="split">
-      <section class="side" aria-label="Disk directory" style="flex:0 1 480px">
-        <div class="dir" data-player="#player">
-<div class="dim">LOAD"$",8
+      <section class="side" aria-label="Disk directory" style="flex:0 1 528px">
+        <div class="sides" role="tablist" aria-label="Disk side">
+          <button type="button" role="tab" data-side="a" aria-selected="true">A: TRACKS</button>
+          <button type="button" role="tab" data-side="b" aria-selected="false">B: SOUNDTRACKS</button>
+        </div>
+        <div class="dir" data-player="#player" data-aplayer="#aplayer"><div class="dim">LOAD"$",8
 
 SEARCHING FOR $
 LOADING
 READY.
-</div>
-<div class="pad" style="margin-top:24px">0 <span class="rev">"M64 TRACKS      "<span class="id"> 26 2A</span></span></div><button type="button" data-id="krampustanzz" data-name="KRAMPUSTANZZ" data-type="LSDJ" data-tc="" data-len="15:24" data-yt="tiy9hQfzbgo" data-poster="img/krampustanzz.jpg" data-gear="LSDj on a Game Boy (SameBoy)" data-bpm="200 BPM" data-note="live-act finale"><span class="b">15</span><span>"KRAMPUSTANZZ"</span><span class="b">LSDJ</span></button><button type="button" data-id="c64-acid-7" data-name="C64 ACID 7" data-type="M8" data-tc="mint" data-len="11:58" data-yt="F3H2cR93ZOk" data-poster="img/c64-acid-7.jpg" data-gear="Dirtywave M8" data-bpm="140 → 150 BPM" data-note="acid, in C64 colours"><span class="b">12</span><span>"C64 ACID 7"</span><span class="mint">M8</span></button><button type="button" data-id="krampz-intr07" data-name="KRAMPZ INTR07" data-type="M8" data-tc="mint" data-len="10:56" data-yt="Rh5wqKOSgjo" data-poster="img/krampz-intr07.jpg" data-gear="Dirtywave M8" data-bpm="120 BPM" data-note="live-act intro"><span class="b">11</span><span>"KRAMPZ INTR07"</span><span class="mint">M8</span></button><button type="button" data-id="club64" data-name="CLUB64" data-type="SID&lt;" data-tc="amber" data-len="--:--" data-yt="RbZfUTfxZQk" data-poster="img/club64.jpg" data-gear="SID-Wizard on the C64" data-bpm="--" data-note="my first SID tune, 2014 · a new render is coming"><span class="b">0</span><span>"CLUB64"</span><span class="amber">SID&lt;</span></button>
-<div class="pad">626 BLOCKS FREE.
-READY.
+</div><div class="side-a" data-side="a"><div class="pad" style="margin-top:24px">0 <span class="rev">"M64 TRACKS      "<span class="id"> 26 2A</span></span></div><button type="button" data-id="krampustanzz" data-name="KRAMPUSTANZZ" data-type="LSDJ" data-tc="" data-len="15:24" data-yt="tiy9hQfzbgo" data-poster="img/krampustanzz.jpg" data-gear="LSDj on a Game Boy (SameBoy)" data-bpm="200 BPM" data-note="live-act finale"><span class="b">15</span><span>"KRAMPUSTANZZ"</span><span class="b">LSDJ</span></button><button type="button" data-id="c64-acid-7" data-name="C64 ACID 7" data-type="M8" data-tc="mint" data-len="11:58" data-yt="F3H2cR93ZOk" data-poster="img/c64-acid-7.jpg" data-gear="Dirtywave M8" data-bpm="140 → 150 BPM" data-note="acid, in C64 colours"><span class="b">12</span><span>"C64 ACID 7"</span><span class="mint">M8</span></button><button type="button" data-id="krampz-intr07" data-name="KRAMPZ INTR07" data-type="M8" data-tc="mint" data-len="10:56" data-yt="Rh5wqKOSgjo" data-poster="img/krampz-intr07.jpg" data-gear="Dirtywave M8" data-bpm="120 BPM" data-note="live-act intro"><span class="b">11</span><span>"KRAMPZ INTR07"</span><span class="mint">M8</span></button><button type="button" data-id="club64" data-name="CLUB64" data-type="SID&lt;" data-tc="amber" data-len="--:--" data-yt="RbZfUTfxZQk" data-poster="img/club64.jpg" data-gear="SID-Wizard on the C64" data-bpm="--" data-note="my first SID tune, 2014 · a new render is coming"><span class="b">0</span><span>"CLUB64"</span><span class="amber">SID&lt;</span></button>
+<div class="pad">626 BLOCKS FREE.</div>
+</div><div class="side-b wide" data-side="b" hidden><div class="pad" style="margin-top:24px">0 <span class="rev">"PHAZE OST       "<span class="id"> 19 2A</span></span></div><button type="button" data-id="ost-doomware-heartbeat" data-src="phaze/doomware-heartbeat.mp3" data-cover="phaze/covers/doomware-heartbeat.jpg" data-name="Doomware Heartbeat" data-len="2:10" data-n="1" data-album="PHAZE — Original Soundtrack" data-acover="phaze/covers/moonlit-byte-rite.jpg" data-alink="../phaze/" data-note="in the game: the title screen" data-credit="m64 × Suno · © 2026 m64" data-type="PRG" data-tc="amber"><span class="b">2</span><span>"DOOMWARE HEARTBEAT"</span><span class="amber">PRG</span></button><button type="button" data-id="ost-void-sprite-signal" data-src="phaze/void-sprite-signal.mp3" data-cover="phaze/covers/void-sprite-signal.jpg" data-name="Void Sprite Signal" data-len="1:58" data-n="2" data-album="PHAZE — Original Soundtrack" data-acover="phaze/covers/moonlit-byte-rite.jpg" data-alink="../phaze/" data-note="in the game: transit-01" data-credit="m64 × Suno · © 2026 m64" data-type="PRG" data-tc="amber"><span class="b">2</span><span>"VOID SPRITE SIGNAL"</span><span class="amber">PRG</span></button><button type="button" data-id="ost-moonlit-cartridge" data-src="phaze/moonlit-cartridge.mp3" data-cover="phaze/covers/moonlit-cartridge.jpg" data-name="Moonlit Cartridge" data-len="2:00" data-n="3" data-album="PHAZE — Original Soundtrack" data-acover="phaze/covers/moonlit-byte-rite.jpg" data-alink="../phaze/" data-note="in the game: firewall-02" data-credit="m64 × Suno · © 2026 m64" data-type="PRG" data-tc="amber"><span class="b">2</span><span>"MOONLIT CARTRIDGE"</span><span class="amber">PRG</span></button><button type="button" data-id="ost-moonlit-bitruin" data-src="phaze/moonlit-bitruin.mp3" data-cover="phaze/covers/moonlit-bitruin.jpg" data-name="Moonlit Bitruin" data-len="2:38" data-n="4" data-album="PHAZE — Original Soundtrack" data-acover="phaze/covers/moonlit-byte-rite.jpg" data-alink="../phaze/" data-note="in the game: quest-03" data-credit="m64 × Suno · © 2026 m64" data-type="PRG" data-tc="amber"><span class="b">3</span><span>"MOONLIT BITRUIN"</span><span class="amber">PRG</span></button><button type="button" data-id="ost-dwarf-siren-bloom" data-src="phaze/dwarf-siren-bloom.mp3" data-cover="phaze/covers/dwarf-siren-bloom.jpg" data-name="Dwarf-Siren Bloom" data-len="2:36" data-n="5" data-album="PHAZE — Original Soundtrack" data-acover="phaze/covers/moonlit-byte-rite.jpg" data-alink="../phaze/" data-note="in the game: core-04" data-credit="m64 × Suno · © 2026 m64" data-type="PRG" data-tc="amber"><span class="b">3</span><span>"DWARF-SIREN BLOOM"</span><span class="amber">PRG</span></button><button type="button" data-id="ost-bytefall-odyssey" data-src="phaze/bytefall-odyssey.mp3" data-cover="phaze/covers/bytefall-odyssey.jpg" data-name="Bytefall Odyssey" data-len="6:37" data-n="6" data-album="PHAZE — Original Soundtrack" data-acover="phaze/covers/moonlit-byte-rite.jpg" data-alink="../phaze/" data-note="in the game: undernet-05" data-credit="m64 × Suno · © 2026 m64" data-type="PRG" data-tc="amber"><span class="b">7</span><span>"BYTEFALL ODYSSEY"</span><span class="amber">PRG</span></button><button type="button" data-id="ost-bass-bloom-victory" data-src="phaze/bass-bloom-victory.mp3" data-cover="phaze/covers/bass-bloom-victory.jpg" data-name="Bass Bloom Victory" data-len="1:03" data-n="7" data-album="PHAZE — Original Soundtrack" data-acover="phaze/covers/moonlit-byte-rite.jpg" data-alink="../phaze/" data-note="in the game: duality-core" data-credit="m64 × Suno · © 2026 m64" data-type="PRG" data-tc="amber"><span class="b">1</span><span>"BASS BLOOM VICTORY"</span><span class="amber">PRG</span></button><button type="button" data-id="ost-doomware-heartbeat-take-2" data-src="phaze/doomware-heartbeat-take-2.mp3" data-cover="phaze/covers/doomware-heartbeat-take-2.jpg" data-name="Doomware Heartbeat (Take 2)" data-len="1:40" data-n="8" data-album="PHAZE — Original Soundtrack" data-acover="phaze/covers/moonlit-byte-rite.jpg" data-alink="../phaze/" data-note="not in the game" data-credit="m64 × Suno · © 2026 m64" data-type="SEQ" data-tc=""><span class="b">2</span><span>"DOOMWARE HEARTBEAT T2"</span><span class="b">SEQ</span></button><button type="button" data-id="ost-dungeon-flux" data-src="phaze/dungeon-flux.mp3" data-cover="phaze/covers/dungeon-flux.jpg" data-name="Dungeon Flux" data-len="2:09" data-n="9" data-album="PHAZE — Original Soundtrack" data-acover="phaze/covers/moonlit-byte-rite.jpg" data-alink="../phaze/" data-note="not in the game" data-credit="m64 × Suno · © 2026 m64" data-type="SEQ" data-tc=""><span class="b">2</span><span>"DUNGEON FLUX"</span><span class="b">SEQ</span></button><button type="button" data-id="ost-midnight-disk-vault" data-src="phaze/midnight-disk-vault.mp3" data-cover="phaze/covers/midnight-disk-vault.jpg" data-name="Midnight Disk Vault" data-len="5:03" data-n="10" data-album="PHAZE — Original Soundtrack" data-acover="phaze/covers/moonlit-byte-rite.jpg" data-alink="../phaze/" data-note="not in the game" data-credit="m64 × Suno · © 2026 m64" data-type="SEQ" data-tc=""><span class="b">5</span><span>"MIDNIGHT DISK VAULT"</span><span class="b">SEQ</span></button><button type="button" data-id="ost-moonbyte-ruins" data-src="phaze/moonbyte-ruins.mp3" data-cover="phaze/covers/moonbyte-ruins.jpg" data-name="Moonbyte Ruins" data-len="1:18" data-n="11" data-album="PHAZE — Original Soundtrack" data-acover="phaze/covers/moonlit-byte-rite.jpg" data-alink="../phaze/" data-note="not in the game" data-credit="m64 × Suno · © 2026 m64" data-type="SEQ" data-tc=""><span class="b">1</span><span>"MOONBYTE RUINS"</span><span class="b">SEQ</span></button><button type="button" data-id="ost-moonbyte-ruins-take-2" data-src="phaze/moonbyte-ruins-take-2.mp3" data-cover="phaze/covers/moonbyte-ruins-take-2.jpg" data-name="Moonbyte Ruins (Take 2)" data-len="2:03" data-n="12" data-album="PHAZE — Original Soundtrack" data-acover="phaze/covers/moonlit-byte-rite.jpg" data-alink="../phaze/" data-note="not in the game" data-credit="m64 × Suno · © 2026 m64" data-type="SEQ" data-tc=""><span class="b">2</span><span>"MOONBYTE RUINS T2"</span><span class="b">SEQ</span></button><button type="button" data-id="ost-moonlit-bitruin-take-2" data-src="phaze/moonlit-bitruin-take-2.mp3" data-cover="phaze/covers/moonlit-bitruin-take-2.jpg" data-name="Moonlit Bitruin (Take 2)" data-len="2:52" data-n="13" data-album="PHAZE — Original Soundtrack" data-acover="phaze/covers/moonlit-byte-rite.jpg" data-alink="../phaze/" data-note="not in the game" data-credit="m64 × Suno · © 2026 m64" data-type="SEQ" data-tc=""><span class="b">3</span><span>"MOONLIT BITRUIN T2"</span><span class="b">SEQ</span></button><button type="button" data-id="ost-moonlit-byte-rite" data-src="phaze/moonlit-byte-rite.mp3" data-cover="phaze/covers/moonlit-byte-rite.jpg" data-name="Moonlit Byte Rite" data-len="2:04" data-n="14" data-album="PHAZE — Original Soundtrack" data-acover="phaze/covers/moonlit-byte-rite.jpg" data-alink="../phaze/" data-note="not in the game" data-credit="m64 × Suno · © 2026 m64" data-type="SEQ" data-tc=""><span class="b">2</span><span>"MOONLIT BYTE RITE"</span><span class="b">SEQ</span></button><button type="button" data-id="ost-moonlit-byte-rite-take-2" data-src="phaze/moonlit-byte-rite-take-2.mp3" data-cover="phaze/covers/moonlit-byte-rite-take-2.jpg" data-name="Moonlit Byte Rite (Take 2)" data-len="2:13" data-n="15" data-album="PHAZE — Original Soundtrack" data-acover="phaze/covers/moonlit-byte-rite.jpg" data-alink="../phaze/" data-note="not in the game" data-credit="m64 × Suno · © 2026 m64" data-type="SEQ" data-tc=""><span class="b">2</span><span>"MOONLIT BYTE RITE T2"</span><span class="b">SEQ</span></button><button type="button" data-id="ost-moonlit-cartridge-take-2" data-src="phaze/moonlit-cartridge-take-2.mp3" data-cover="phaze/covers/moonlit-cartridge-take-2.jpg" data-name="Moonlit Cartridge (Take 2)" data-len="2:48" data-n="16" data-album="PHAZE — Original Soundtrack" data-acover="phaze/covers/moonlit-byte-rite.jpg" data-alink="../phaze/" data-note="not in the game" data-credit="m64 × Suno · © 2026 m64" data-type="SEQ" data-tc=""><span class="b">3</span><span>"MOONLIT CARTRIDGE T2"</span><span class="b">SEQ</span></button><button type="button" data-id="ost-neon-sub-subwoofer" data-src="phaze/neon-sub-subwoofer.mp3" data-cover="phaze/covers/neon-sub-subwoofer.jpg" data-name="Neon Sub-Subwoofer" data-len="3:00" data-n="17" data-album="PHAZE — Original Soundtrack" data-acover="phaze/covers/moonlit-byte-rite.jpg" data-alink="../phaze/" data-note="not in the game" data-credit="m64 × Suno · © 2026 m64" data-type="SEQ" data-tc=""><span class="b">3</span><span>"NEON SUB-SUBWOOFER"</span><span class="b">SEQ</span></button><button type="button" data-id="ost-silver-solder-sky" data-src="phaze/silver-solder-sky.mp3" data-cover="phaze/covers/silver-solder-sky.jpg" data-name="Silver Solder Sky" data-len="4:04" data-n="18" data-album="PHAZE — Original Soundtrack" data-acover="phaze/covers/moonlit-byte-rite.jpg" data-alink="../phaze/" data-note="not in the game" data-credit="m64 × Suno · © 2026 m64" data-type="SEQ" data-tc=""><span class="b">4</span><span>"SILVER SOLDER SKY"</span><span class="b">SEQ</span></button><button type="button" data-id="ost-void-sprite-signal-take-2" data-src="phaze/void-sprite-signal-take-2.mp3" data-cover="phaze/covers/void-sprite-signal-take-2.jpg" data-name="Void Sprite Signal (Take 2)" data-len="2:29" data-n="19" data-album="PHAZE — Original Soundtrack" data-acover="phaze/covers/moonlit-byte-rite.jpg" data-alink="../phaze/" data-note="not in the game" data-credit="m64 × Suno · © 2026 m64" data-type="SEQ" data-tc=""><span class="b">2</span><span>"VOID SPRITE SIGNAL T2"</span><span class="b">SEQ</span></button>
+<div class="pad" style="margin-top:24px">0 <span class="rev">"PIXEL LOVE OST  "<span class="id"> 01 2A</span></span></div><button type="button" data-id="pixel-surge" data-src="pixel-surge.mp3" data-cover="img/pixel-surge.jpg" data-name="Pixel Surge" data-len="5:00" data-n="1" data-album="PIXEL LOVE — Demo Soundtrack" data-acover="img/pixel-surge.jpg" data-alink="../pxlv/" data-note="in the demo: PIXEL LOVE, every effect locked to it" data-credit="m64 × Suno · cut to exactly 5:00 for the demo" data-type="PRG" data-tc="amber"><span class="b">5</span><span>"PIXEL SURGE"</span><span class="amber">PRG</span></button>
+<div class="pad">608 BLOCKS FREE.</div>
+</div><div class="pad">READY.
 <span class="cursor"></span></div>
         </div>
-        <div class="small dim" style="border-top:1px solid var(--dots);padding-top:16px;margin-top:16px">
+        <div class="small dim legend-a" style="border-top:1px solid var(--dots);padding-top:16px;margin-top:16px">
           blocks = minutes · type = the machine it was tracked on<br>
           <span class="amber">SID&lt;</span> = locked: a new render is on the way
         </div>
+        <div class="small dim legend-b" style="border-top:1px solid var(--dots);padding-top:16px;margin-top:16px" hidden>
+          blocks = minutes · <span class="amber">PRG</span> = plays in the game or demo · SEQ = album only<br>
+          made with Suno · music © 2026 m64
+        </div>
       </section>
 
-      <section class="main player" id="player" aria-label="Player" style="flex-basis:656px">
+      <section class="main player" id="player" aria-label="Video player" style="flex-basis:608px">
         <div class="head"><span><span class="pink">▶ LOADED </span><span class="bright" data-f="name"></span></span><span data-f="type"></span></div>
         <div class="screen"></div>
         <div class="transport">
@@ -53,12 +62,39 @@ READY.
           <div><span class="n">02</span><span class="k">NOTE</span><span data-f="note"></span></div>
         </div>
       </section>
+
+      <section class="main player" id="aplayer" aria-label="Audio player" style="flex-basis:608px" hidden>
+        <div class="head"><span><span class="pink" data-f="state">▶ LOADED </span><span class="bright" data-f="name"></span></span><span data-f="type"></span></div>
+        <div class="deck">
+          <img data-f="cover" src="phaze/covers/moonlit-byte-rite.jpg" alt="" width="360" height="360">
+          <div class="deck-info">
+            <p class="kicker" data-f="album"></p>
+            <p class="c bright" style="font-size:24px;line-height:32px" data-f="title"></p>
+            <p class="dim">TRACK <span class="bright" data-f="n"></span> · <span data-f="note"></span></p>
+            <p class="dim" data-f="credit"></p>
+            <p class="dim">TIME <span class="bright" data-f="pos">0:00</span> / <span data-f="len"></span></p>
+          </div>
+        </div>
+        <div class="seek" role="slider" aria-label="Position" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+        <div class="btns" style="margin-top:16px">
+          <button type="button" class="btn" data-a="prev" aria-label="Previous track">[ ◂◂ ]</button>
+          <button type="button" class="btn play" data-a="play">[ PLAY ]</button>
+          <button type="button" class="btn" data-a="next" aria-label="Next track">[ ▸▸ ]</button>
+          <span class="grow"></span>
+          <a data-f="alink" href="../phaze/" class="dim">the game ↗</a>
+        </div>
+        <div class="album-card">
+          <img data-f="acover" src="phaze/covers/moonlit-byte-rite.jpg" alt="" width="360" height="360">
+          <div><p class="c bright" style="font-size:16px" data-f="album2"></p><p class="small dim" data-f="atracks"></p></div>
+        </div>
+        <audio preload="none"></audio>
+      </section>
     </div>
   </main>
 
   <div class="bar bottom">
     <span><span class="key">CLICK</span> A FILE <span class="wide-only">  <span class="key">ESC</span> MENU</span></span>
-    <span>4 FILES</span>
+    <span data-f="files">4 FILES</span>
   </div>
   <script src="../diskmag.js"></script>
 </body>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="m64: music, demos and tracker tools from Vienna. Tracks on the M8, LSDj and SID-Wizard, the terminal demo PIXEL LOVE, the DUET tracker, and terminal graphics in Zig.">
+  <meta name="description" content="m64: music, demos, games and tracker tools from Vienna. Tracks on the M8, LSDj and SID-Wizard, the terminal demo PIXEL LOVE, the terminal game PHAZE, the DUET tracker, and terminal graphics in Zig.">
   <meta property="og:title" content="m64.io: diskmag, issue 01">
   <meta property="og:description" content="Music, demos and tracker tools from Vienna.">
   <meta property="og:image" content="https://m64.io/m64logo-600.png">
@@ -25,18 +25,19 @@
         <div class="raster" aria-hidden="true">
           <i style="background:#030A1A"></i><i style="background:#0D2042"></i><i style="background:#2E5A94"></i><i style="background:#56A8FF"></i><i style="background:#96E0FF"></i><i style="background:#56A8FF"></i><i style="background:#2E5A94"></i><i style="background:#0D2042"></i>
         </div>
-        <p class="kicker" style="margin:16px 0 24px">MUSIC, DEMOS AND TRACKER TOOLS FROM VIENNA</p>
+        <p class="kicker" style="margin:16px 0 24px">MUSIC, DEMOS, GAMES AND TOOLS FROM VIENNA</p>
 
         <nav class="menu" aria-label="Chapters">
           <div class="hdr"><span>ROW</span><span>CHAPTER</span><span>CONTENTS</span></div>
-          <a href="music/"><span class="n">01</span><span class="name">MUSIC ........</span><span class="d">M8 · LSDj · SID-Wizard tracks</span></a>
+          <a href="music/"><span class="n">01</span><span class="name">MUSIC ........</span><span class="d">M8 · LSDj · SID-Wizard · soundtracks</span></a>
           <a href="pxlv/"><span class="n">02</span><span class="name">DEMOS ........</span><span class="d">PIXEL LOVE · 4th at Assembly 2026</span></a>
-          <a href="gfx/"><span class="n">03</span><span class="name">GFX+MOVY .....</span><span class="d">movy · 1ST-SHOT · pixels at 60 fps</span></a>
-          <a href="trackers/"><span class="n">04</span><span class="name">TRACKERS .....</span><span class="d">DUET · qartz · lsdj-album</span></a>
-          <a href="knowledge/"><span class="n">05</span><span class="name">KNOWLEDGE ....</span><span class="d">0 3 7 lab · Chiptune Wiki</span></a>
-          <a href="code/"><span class="n">06</span><span class="name">CODE .........</span><span class="d">zig64 · zigreSID · movycat</span></a>
-          <a href="about/"><span class="n">07</span><span class="name">ABOUT ........</span><span class="d">who is m64</span></a>
-          <a href="links/"><span class="n">08</span><span class="name">LINKS ........</span><span class="d">youtube · x · github · blog</span></a>
+          <a href="games/"><span class="n">03</span><span class="name">GAMES ........</span><span class="d">PHAZE · GR1D · 1ST-SHOT</span></a>
+          <a href="gfx/"><span class="n">04</span><span class="name">GFX+MOVY .....</span><span class="d">movy · movycat · PLASMAGHOST</span></a>
+          <a href="trackers/"><span class="n">05</span><span class="name">TRACKERS .....</span><span class="d">DUET · qartz · kr8 · lsdj-album</span></a>
+          <a href="ai/"><span class="n">06</span><span class="name">AI ...........</span><span class="d">SID-GPT · REMEMBRA · WireClaw</span></a>
+          <a href="knowledge/"><span class="n">07</span><span class="name">KNOWLEDGE ....</span><span class="d">0 3 7 lab · Chiptune Wiki</span></a>
+          <a href="code/"><span class="n">08</span><span class="name">CODE .........</span><span class="d">zig64 · zigreSID</span></a>
+          <a href="about/"><span class="n">09</span><span class="name">ABOUT ........</span><span class="d">who is m64 · links · blog</span></a>
         </nav>
       </div>
 
@@ -45,12 +46,12 @@
 <pre class="c amber" aria-hidden="true">╭──────────────────╮
 │ <span class="bright">NEW ON DISK</span>      │
 ╰──────────────────╯</pre>
-          <a href="music/#krampustanzz" style="display:block;background:none"><img src="music/img/krampustanzz.jpg" alt="KRAMPUSTANZZ video still" width="1280" height="720" class="frame"></a>
-          <div class="c bright" style="font-size:24px;line-height:32px;margin-top:8px">KRAMPUSTANZZ</div>
-          <div>LSDj<span class="dim"> · Game Boy · 200 BPM · 15:24</span></div>
+          <a href="phaze/" style="display:block;background:none"><img src="phaze/img/phaze-title.png" srcset="phaze/img/phaze-title@2x.jpg 2x" alt="PHAZE title screen" width="1363" height="615" class="frame"></a>
+          <div class="c bright" style="font-size:24px;line-height:32px;margin-top:8px">PHAZE</div>
+          <div>RUN · GUN · FLIP<span class="dim"> · a neon run'n'gun for the terminal</span></div>
           <div class="btns" style="margin-top:8px">
-            <a class="btn" href="music/#krampustanzz">[ PLAY ]</a>
-            <a class="c" href="music/" style="font-size:16px;line-height:40px;padding:0 16px;color:var(--dim)">ALL TRACKS ▸</a>
+            <a class="btn play" href="phaze/">[ LOAD ]</a>
+            <a class="c" href="music/#phaze-ost" style="font-size:16px;line-height:40px;padding:0 16px;color:var(--dim)">OST ▸</a>
           </div>
         </section>
         <section class="idcard">
@@ -66,7 +67,7 @@
   </main>
 
   <div class="bar bottom">
-    <span><span class="key">↑↓</span> SELECT <span class="wide-only">  <span class="key">RETURN</span> LOAD   <span class="key">1-8</span> JUMP</span></span>
+    <span><span class="key">↑↓</span> SELECT <span class="wide-only">  <span class="key">RETURN</span> LOAD   <span class="key">1-9</span> JUMP</span></span>
     <span>READY.<span class="cursor"></span></span>
   </div>
   <script src="diskmag.js"></script>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="movy: a terminal graphics and animation engine in Zig. Layered pixel rendering, glow and CRT effects, half-block pixels, a glyph layer and 60 fps output in a text terminal. The engine under PHAZE, PIXEL LOVE, qartz and kr8.">
+  <meta property="og:title" content="m64.io: MOVY">
+  <meta property="og:description" content="movy: a terminal graphics and animation engine in Zig. Layered pixel rendering, glow and CRT effects, half-block pixels, a glyph layer and 60 fps output in a text terminal. The engine under PHAZE, PIXEL LOVE, qartz and kr8.">
+  <meta property="og:image" content="https://m64.io/movy/img/movy-trailer.jpg">
+  <meta property="og:type" content="website">
+  <title>m64.io: MOVY</title>
+  <link rel="preload" href="../fonts/C64_Pro_Mono-STYLE.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../diskmag.css">
+  <style>
+    .media { display: block; width: 100%; height: auto; outline: 1px solid var(--line); outline-offset: -1px; background: var(--void); }
+    .px { image-rendering: pixelated; }
+  </style>
+</head>
+<body data-esc="../gfx/">
+  <div class="bar top">
+    <span><a href="../"><span class="pink">M64.IO</span></a> :: <a href="../gfx/">04 GFX+MOVY</a> :: MOVY</span>
+    <a href="../gfx/">◂ BACK</a>
+  </div>
+
+  <main>
+    <div class="split">
+      <section class="main player" aria-label="Trailer" style="flex-basis:656px">
+        <div class="head"><span><span class="pink">▶ LIVE </span><span class="bright">MOVY RECORDS ITSELF</span></span><span class="dim">21 S LOOP</span></div>
+        <video class="media" src="img/movy-trailer.mp4" poster="img/movy-trailer.jpg" width="1600" height="534" autoplay muted loop playsinline aria-label="movy trailer: a GlyphLayer decrypting over a neon Frame scene"></video>
+        <div class="transport"><span>a live movy program, exported frame by frame with VideoExport</span></div>
+        <div class="gutter" style="margin-top:16px">
+          <div><span class="n">00</span><span class="k">LAYERS</span><span>alpha blending, z-order, compositing</span></div>
+          <div><span class="n">01</span><span class="k">FRAME</span><span>float framebuffer with persistent glow and a CRT post-fx stack</span></div>
+          <div><span class="n">02</span><span class="k">PIXELS</span><span>half-block characters: double vertical resolution</span></div>
+          <div><span class="n">03</span><span class="k">GLYPHS</span><span>text that lives inside the pixel scene, glow shining through</span></div>
+          <div><span class="n">04</span><span class="k">OUTPUT</span><span>DiffOutput repaints only changed rows: 60 fps even over ssh</span></div>
+          <div><span class="n">05</span><span class="k">INPUT</span><span>keyboard, mouse and the kitty protocol: real key releases</span></div>
+        </div>
+      </section>
+      <section class="side" style="flex-basis:480px">
+        <div class="stack" style="gap:8px">
+          <p class="kicker">PROJECT 04.01</p>
+          <h1 style="margin:8px 0 0"><img src="img/movy-logo.png" alt="MOVY" width="488" height="144" class="px" style="width:244px;height:auto"></h1>
+        </div>
+        <p class="lead">PIXELS AT 60 FPS IN A TEXT TERMINAL.</p>
+        <p>movy began with a simple vision: bring real rendering power to the terminal, and treat text mode as a programmable graphics environment instead of plain text output. Rendering, animation, effects and input are separate subsystems that work together.</p>
+        <div class="chips">
+          <span class="chip amber">v0.4.0</span>
+          <span class="chip">Zig 0.15.2</span>
+          <span class="chip">MIT</span>
+        </div>
+        <div class="btns">
+          <a class="btn play" href="https://github.com/M64GitHub/movy">[ SOURCE ]</a>
+          <a class="btn" href="../gfx/">[ THE TALK ]</a>
+        </div>
+      </section>
+    </div>
+
+    <div class="split">
+      <figure class="main" id="view" style="flex-basis:630px">
+        <div class="player"><div class="head"><span class="bright" data-f="name">GLYPH-DECRYPT</span><span class="dim" data-f="n">1/4</span></div></div>
+        <img src="img/glyph-decrypt.png" width="1206" height="580" alt="GLYPH-DECRYPT" class="media">
+        <figcaption>glyph-decrypt: text on the GlyphLayer scrambling and locking in, while a scanner beam and a color field shine through behind it.</figcaption>
+      </figure>
+      <section class="side stack" style="flex-basis:498px">
+        <h2 class="c"><span class="addr">$10</span> SCREENS</h2>
+        <div class="gallery" data-view="#view" style="grid-template-columns:repeat(2,1fr)">
+          <button type="button" aria-current="true" data-name="GLYPH-DECRYPT" data-src="img/glyph-decrypt.png" data-cap="glyph-decrypt: text on the GlyphLayer scrambling and locking in, while a scanner beam and a color field shine through behind it."><img src="img/glyph-decrypt.png" alt="Show GLYPH-DECRYPT" width="1206" height="580"></button>
+          <button type="button" data-name="FRAME-GAME" data-src="img/frame-game.png" data-cap="frame-game: a neon platformer on the Frame rendering path, glow and bloom for free. Copy it to start your own game."><img src="img/frame-game.png" alt="Show FRAME-GAME" width="720" height="408"></button>
+          <button type="button" data-name="TEXT WINDOW" data-src="img/text-window.png" data-cap="An alien that follows the mouse, a text window over pixel art: UI and sprites on one surface."><img src="img/text-window.png" alt="Show TEXT WINDOW" width="1018" height="636"></button>
+          <button type="button" data-name="BULLET HELL" data-src="img/bullet-hell.jpg" data-cap="A dev snapshot of a game: sprites, explosions and planets, all ANSI characters."><img src="img/bullet-hell.jpg" alt="Show BULLET HELL" width="1280" height="708"></button>
+        </div>
+        <p class="kicker">CLICK A SCREEN TO LOAD IT</p>
+      </section>
+    </div>
+
+    <div class="split">
+      <section class="side stack" style="flex-basis:560px">
+        <h2 class="c"><span class="addr">$20</span> BUILT WITH MOVY</h2>
+        <nav class="menu" aria-label="Built with movy">
+          <div class="hdr"><span>ROW</span><span>PROJECT</span><span>WHAT IT IS</span></div>
+          <a href="../phaze/"><span class="n">00</span><span class="name">PHAZE ........</span><span class="d">the neon run'n'gun</span></a>
+          <a href="../pxlv/"><span class="n">01</span><span class="name">PIXEL LOVE ...</span><span class="d">the Assembly 2026 demo</span></a>
+          <a href="../qartz/"><span class="n">02</span><span class="name">QARTZ ........</span><span class="d">Game Boy cart flasher</span></a>
+          <a href="https://github.com/M64GitHub/kr8"><span class="n">03</span><span class="name">KR8 ..........</span><span class="d">sample browser ↗</span></a>
+          <a href="https://github.com/M64GitHub/1st-shot"><span class="n">04</span><span class="name">1ST-SHOT .....</span><span class="d">bullet-hell with SID music ↗</span></a>
+          <a href="../movycat/"><span class="n">05</span><span class="name">MOVYCAT ......</span><span class="d">video in the terminal</span></a>
+        </nav>
+      </section>
+      <section class="main stack" style="flex-basis:560px">
+        <h2 class="c"><span class="addr">$30</span> TRY IT</h2>
+<pre class="code">git clone https://github.com/M64GitHub/movy
+cd movy
+zig build run-frame-game      <span class="dim"># the neon platformer</span>
+zig build run-glyph-decrypt   <span class="dim"># the GlyphLayer demo</span>
+zig build run-glyph-reel      <span class="dim"># the trailer above</span></pre>
+        <p class="small dim">Building a game? Start with frame-game: a complete, copy-able platformer with sub-pixel physics, tile collision and a follow camera.</p>
+      </section>
+    </div>
+  </main>
+
+  <div class="bar bottom">
+    <span><span class="key">ESC</span> BACK</span>
+    <span>PROJECT 1 OF 3</span>
+  </div>
+  <script src="../diskmag.js"></script>
+</body>
+</html>

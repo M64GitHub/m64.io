@@ -151,6 +151,26 @@ pre.c { font-size: 16px; line-height: 16px; }
 .dir button:hover, .dir button:focus-visible, .dir button[aria-current="true"] { background: var(--cursor); }
 .dir button:hover *, .dir button:focus-visible *, .dir button[aria-current="true"] * { color: var(--cursor-ink) !important; }
 
+/* ---- disk sides + audio deck ---------------------------------------------- */
+[hidden] { display: none !important; }
+.sides { display: flex; gap: 8px; margin-bottom: 24px; flex-wrap: wrap; }
+.sides button {
+  all: unset; cursor: pointer; font-family: var(--c64); -webkit-font-smoothing: none; font-size: 16px; line-height: 32px;
+  padding: 0 12px; color: var(--dim); border: 1px solid var(--line);
+}
+.sides button[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: var(--void); }
+.sides button:hover, .sides button:focus-visible { background: var(--cursor); border-color: var(--cursor); color: var(--cursor-ink); }
+.dir .wide button { grid-template-columns: 48px 1fr 64px; }
+.deck { display: flex; gap: 24px; align-items: flex-start; border: 1px solid var(--line); padding: 16px; }
+.deck > img { width: 240px; flex: none; }
+.deck-info { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.seek { height: 8px; background: var(--row); margin-top: 16px; cursor: pointer; position: relative; }
+.seek i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--pink); }
+.seek:focus-visible { outline: 2px solid var(--cursor); }
+.btns .grow { flex: 1; }
+.album-card { display: flex; gap: 16px; align-items: center; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--dots); }
+.album-card img { width: 64px; }
+
 /* ---- gallery --------------------------------------------------------------- */
 .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .gallery button { all: unset; cursor: pointer; display: block; position: relative; }
@@ -184,7 +204,7 @@ pre.code .dim { color: var(--dim); }
 @media (max-width: 900px) {
   main { padding: 24px 16px 40px; gap: 40px; }
   .split { flex-direction: column; gap: 32px; }
-  .split > .main, .split > .side { flex: none; width: 100%; }
+  .split > .main, .split > .side { flex: none !important; width: 100%; }
   .bar { padding: 0 16px; }
   .bar > span { min-width: 0; overflow: hidden; white-space: nowrap; }
   .bar .wide-only { display: none; }
@@ -200,6 +220,10 @@ pre.code .dim { color: var(--dim); }
   .gutter > div > :last-child { grid-column: 2; }
   .dir { overflow-x: auto; }
   .dir button { grid-template-columns: 40px 240px auto; padding: 0; }
+  .dir .wide button { grid-template-columns: 32px minmax(0, 1fr) 48px; }
+  .dir .wide button > span:nth-child(2) { overflow: hidden; width: 272px; white-space: pre; }
+  .deck { flex-direction: column; }
+  .deck > img { width: 100%; }
   .dir .pad { padding: 0; }
   .dir .id { display: none; }
   .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }

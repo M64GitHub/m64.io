@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="movycat plays videos in the terminal in full RGB: frames as ANSI half-block characters on movy, synced audio through SDL2, every format FFmpeg can decode.">
+  <meta property="og:title" content="m64.io: MOVYCAT">
+  <meta property="og:description" content="movycat plays videos in the terminal in full RGB: frames as ANSI half-block characters on movy, synced audio through SDL2, every format FFmpeg can decode.">
+  <meta property="og:image" content="https://m64.io/movycat/img/movycat-logo.png">
+  <meta property="og:type" content="website">
+  <title>m64.io: MOVYCAT</title>
+  <link rel="preload" href="../fonts/C64_Pro_Mono-STYLE.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../diskmag.css">
+  <style>
+    .media { display: block; width: 100%; height: auto; outline: 1px solid var(--line); outline-offset: -1px; background: var(--void); }
+    .px { image-rendering: pixelated; }
+  </style>
+</head>
+<body data-esc="../gfx/">
+  <div class="bar top">
+    <span><a href="../"><span class="pink">M64.IO</span></a> :: <a href="../gfx/">04 GFX+MOVY</a> :: MOVYCAT</span>
+    <a href="../gfx/">◂ BACK</a>
+  </div>
+
+  <main>
+    <div class="split">
+      <section class="main stack" style="flex-basis:656px">
+        <img src="img/movycat-logo.png" alt="movycat logo, rendered in the terminal" width="1300" height="460" class="media">
+        <p class="small dim">movycat -help: the logo, in the terminal.</p>
+      </section>
+      <section class="side" style="flex-basis:480px">
+        <div class="stack" style="gap:8px">
+          <p class="kicker">PROJECT 04.02</p>
+          <h1 class="c">MOVYCAT</h1>
+        </div>
+        <p class="lead">VIDEO IN THE TERMINAL, IN FULL RGB.</p>
+        <p>If <a href="../movy/">movy</a> can render anything to a surface, why not video frames? movycat decodes with FFmpeg, draws every frame as ANSI half-block characters and plays the sound through SDL2, in sync. Anything FFmpeg reads plays: .mp4, .mkv, .webm, .avi, …</p>
+        <div class="chips">
+          <span class="chip amber">v0.0.3</span>
+          <span class="chip">Zig · FFmpeg · SDL2</span>
+          <span class="chip">macOS + Linux</span>
+        </div>
+        <div class="btns">
+          <a class="btn play" href="https://github.com/M64GitHub/movycat">[ SOURCE ]</a>
+        </div>
+      </section>
+    </div>
+
+    <div class="split">
+      <figure class="main" id="view" style="flex-basis:630px">
+        <div class="player"><div class="head"><span class="bright" data-f="name">CLEAN SLATE</span><span class="dim" data-f="n">1/2</span></div></div>
+        <img src="img/clean-slate.jpg" width="1280" height="710" alt="CLEAN SLATE" class="media">
+        <figcaption>Clean Slate by Conspiracy, played in the terminal.</figcaption>
+      </figure>
+      <section class="side stack" style="flex-basis:498px">
+        <h2 class="c"><span class="addr">$10</span> SCREENS</h2>
+        <div class="gallery" data-view="#view" style="grid-template-columns:repeat(2,1fr)">
+          <button type="button" aria-current="true" data-name="CLEAN SLATE" data-src="img/clean-slate.jpg" data-cap="Clean Slate by Conspiracy, played in the terminal."><img src="img/clean-slate.jpg" alt="Show CLEAN SLATE" width="1280" height="710"></button>
+          <button type="button" data-name="OFFSCREEN COLONIES" data-src="img/offscreen-colonies.jpg" data-cap="Offscreen Colonies by Conspiracy, played in the terminal."><img src="img/offscreen-colonies.jpg" alt="Show OFFSCREEN COLONIES" width="1280" height="712"></button>
+        </div>
+        <p class="kicker">CLICK A SCREEN TO LOAD IT</p>
+      </section>
+    </div>
+
+    <div class="split">
+      <section class="side stack" style="flex-basis:560px">
+        <h2 class="c"><span class="addr">$20</span> PLAY</h2>
+<pre class="code">movycat -f demo.mp4            <span class="dim"># play</span>
+movycat -f demo.mp4 -w 160     <span class="dim"># width in pixels</span>
+movycat -f demo.mp4 -a         <span class="dim"># on the alternate screen</span></pre>
+        <div class="gutter">
+          <div><span class="n">00</span><span class="k"><code>SPACE</code></span><span>pause</span></div>
+          <div><span class="n">01</span><span class="k"><code>← → · H L</code></span><span>5 seconds back or forward</span></div>
+          <div><span class="n">02</span><span class="k"><code>I</code></span><span>info overlay</span></div>
+          <div><span class="n">03</span><span class="k"><code>ESC</code></span><span>quit</span></div>
+        </div>
+      </section>
+      <section class="main stack" style="flex-basis:560px">
+        <h2 class="c"><span class="addr">$30</span> INSTALL</h2>
+<pre class="code">brew install ffmpeg sdl2       <span class="dim"># macOS</span>
+git clone https://github.com/M64GitHub/movycat
+cd movycat && zig build</pre>
+        <p class="small dim">Written entirely in Zig, which imports libffmpeg and SDL2 and calls them straight from the code. Tested on macOS 15.5 with FFmpeg 8.0 and Ubuntu 25.10 with FFmpeg 7.1.1; Linux needs the FFmpeg and SDL2 dev packages.</p>
+      </section>
+    </div>
+  </main>
+
+  <div class="bar bottom">
+    <span><span class="key">ESC</span> BACK</span>
+    <span>PROJECT 2 OF 3</span>
+  </div>
+  <script src="../diskmag.js"></script>
+</body>
+</html>

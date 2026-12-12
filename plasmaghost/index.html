@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PLASMAGHOST: a plasma, a ghost you steer, scrollers and SID music in the terminal. C++ on libtsprites, the sprite library from before movy.">
+  <meta property="og:title" content="m64.io: PLASMAGHOST">
+  <meta property="og:description" content="PLASMAGHOST: a plasma, a ghost you steer, scrollers and SID music in the terminal. C++ on libtsprites, the sprite library from before movy.">
+  <meta property="og:image" content="https://m64.io/plasmaghost/img/plasmaghost.png">
+  <meta property="og:type" content="website">
+  <title>m64.io: PLASMAGHOST</title>
+  <link rel="preload" href="../fonts/C64_Pro_Mono-STYLE.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../diskmag.css">
+  <style>
+    .media { display: block; width: 100%; height: auto; outline: 1px solid var(--line); outline-offset: -1px; background: var(--void); }
+    .px { image-rendering: pixelated; }
+  </style>
+</head>
+<body data-esc="../gfx/">
+  <div class="bar top">
+    <span><a href="../"><span class="pink">M64.IO</span></a> :: <a href="../gfx/">04 GFX+MOVY</a> :: PLASMAGHOST</span>
+    <a href="../gfx/">◂ BACK</a>
+  </div>
+
+  <main>
+    <div class="split">
+      <section class="main player" aria-label="Video" style="flex-basis:656px">
+        <div class="head"><span><span class="pink">▶ LOADED </span><span class="bright">PLASMAGHOST</span></span><span class="amber">SID</span></div>
+        <video class="media" src="img/plasmaghost.mp4" poster="img/plasmaghost-poster.jpg" width="960" height="540" controls preload="none" playsinline aria-label="PLASMAGHOST running in a terminal, with SID music"></video>
+        <div class="transport"><span>the plasma, the ghost, the scrollers, with sound</span></div>
+      </section>
+      <section class="side" style="flex-basis:480px">
+        <div class="stack" style="gap:8px">
+          <p class="kicker">PROJECT 04.03</p>
+          <h1 class="c">PLASMA<br>GHOST</h1>
+        </div>
+        <p class="lead">A PLASMA, A GHOST AND A SID TUNE.</p>
+        <p>A plasma rolls behind a big logo, scrollers run, and a little ghost flies wherever you steer it, while a SID tune plays through reSID. I wrote it to test <a href="https://github.com/M64GitHub/libtsprites">libtsprites</a>, my C++ library for truecolor terminal sprites, and it turned out to be a funny way to test how fast your terminal really is.</p>
+        <div class="chips">
+          <span class="chip amber">SID via reSID</span>
+          <span class="chip">C++ · libtsprites</span>
+          <span class="chip">before movy</span>
+        </div>
+        <div class="btns">
+          <a class="btn play" href="https://github.com/M64GitHub/plasmaghost">[ SOURCE ]</a>
+          <a class="btn" href="https://github.com/M64GitHub/libtsprites">[ LIBTSPRITES ]</a>
+        </div>
+        <div class="gutter">
+          <div><span class="n">00</span><span class="k"><code>← ↑ → ↓</code></span><span>steer the ghost (or vi keys)</span></div>
+          <div><span class="n">01</span><span class="k"><code>ESC · Q</code></span><span>quit</span></div>
+          <div><span class="n">02</span><span class="k">HUD</span><span>position, direction and render timing, live</span></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="split">
+      <figure class="main" style="flex-basis:630px">
+        <img src="img/plasmaghost.png" alt="PLASMAGHOST: the plasma behind the logo, the ghost over the m64 logo" width="1436" height="956" class="media">
+        <figcaption>The ghost, over the m64 logo. Bottom line: where it is, where it's heading, and how long each frame took.</figcaption>
+      </figure>
+      <section class="side stack" style="flex-basis:498px">
+        <h2 class="c"><span class="addr">$10</span> BUILD IT</h2>
+<pre class="code">git clone https://github.com/M64GitHub/libtsprites.git
+git clone https://github.com/M64GitHub/plasmaghost.git
+cd plasmaghost
+make
+./plasmaghost</pre>
+        <p class="small dim">Loads its pictures from resources/. On Linux, <code>make release</code> builds an AppImage with everything inside.</p>
+      </section>
+    </div>
+  </main>
+
+  <div class="bar bottom">
+    <span><span class="key">ESC</span> BACK</span>
+    <span>PROJECT 3 OF 3</span>
+  </div>
+  <script src="../diskmag.js"></script>
+</body>
+</html>
