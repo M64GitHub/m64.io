@@ -228,4 +228,68 @@
       });
     });
   });
+
+  // ---- starfield: three layers of pixel stars drifting left, the C64 classic ----
+  // S or the STARS switch in the bottom bar turns it on and off (kept per visitor);
+  // it starts off when the system asks for reduced motion.
+  (function () {
+    var KEY = 'm64-stars', on;
+    try { on = localStorage.getItem(KEY); } catch (e) {}
+    on = on === null || on === undefined
+      ? !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)
+      : on === '1';
+    var cv = document.createElement('canvas'), g = cv.getContext('2d');
+    cv.className = 'stars'; cv.setAttribute('aria-hidden', 'true');
+    document.body.prepend(cv);
+    var W, H, DPR, stars = [], PX = 3, SPEED = 40, LAYER = [0.25, 0.55, 1], GREY = ['#46464F', '#8C8C98', '#E6E6F2'];
+    function resize() {
+      DPR = Math.min(window.devicePixelRatio || 1, 2);
+      W = innerWidth; H = innerHeight;
+      cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+      g.setTransform(DPR, 0, 0, DPR, 0, 0);
+      var n = Math.max(40, Math.round(140 * W * H / (1440 * 900)));
+      while (stars.length < n) stars.push({ x: Math.random() * W, y: Math.random() * H, l: stars.length % 3 });
+      stars.length = n;
+      stars.forEach(function (s) { if (s.x > W) s.x = Math.random() * W; if (s.y > H) s.y = Math.random() * H; });
+    }
+    var raf = 0, last = 0;
+    function frame(ms) {
+      raf = requestAnimationFrame(frame);
+      var dt = last ? Math.min(0.05, (ms - last) / 1000) : 0; last = ms;
+      g.clearRect(0, 0, W, H);
+      for (var l = 0; l < 3; l++) {
+        g.fillStyle = GREY[l];
+        for (var i = l; i < stars.length; i += 3) {
+          var s = stars[i];
+          s.x -= SPEED * LAYER[l] * dt;
+          if (s.x < -PX) { s.x += W + PX * 2; s.y = Math.random() * H; }
+          g.fillRect(Math.round(s.x / PX) * PX, Math.round(s.y / PX) * PX, PX, PX);
+        }
+      }
+    }
+    var sw = document.createElement('a');
+    sw.href = '#'; sw.className = 'starsw';
+    sw.title = 'starfield on/off (key S)';
+    function set(v) {
+      on = v;
+      try { localStorage.setItem(KEY, on ? '1' : '0'); } catch (e) {}
+      cv.hidden = !on;
+      sw.innerHTML = '<span class="key">S</span> STARS ' + (on ? 'ON' : 'OFF');
+      cancelAnimationFrame(raf); last = 0;
+      if (on) raf = requestAnimationFrame(frame); else g.clearRect(0, 0, W, H);
+    }
+    sw.addEventListener('click', function (e) { e.preventDefault(); set(!on); sw.blur(); });
+    var bar = document.querySelector('.bar.bottom > span:last-child');
+    if (bar) bar.prepend(sw);
+    document.addEventListener('keydown', function (e) {
+      var t = e.target.tagName;
+      if (e.code !== 'KeyS' || e.metaKey || e.ctrlKey || e.altKey || t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+      set(!on);
+    });
+    addEventListener('resize', resize);
+    resize();
+    // still frame for screenshots: ?stars=still draws once without animating
+    if (/[?&]stars=still/.test(location.search)) { on = true; cv.hidden = false; frame(0); cancelAnimationFrame(raf); addEventListener('resize', function () { frame(0); cancelAnimationFrame(raf); }); sw.innerHTML = '<span class="key">S</span> STARS ON'; return; }
+    set(on);
+  })();
 })();
