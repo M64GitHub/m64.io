@@ -296,6 +296,7 @@
     // flash the switch once, a colour bar black > blue > cyan > white and back, so visitors see it exists
     var seen = false;
     try { seen = !FLASH_EVERY_PAGE && sessionStorage.getItem('m64-stars-flash') === '1'; sessionStorage.setItem('m64-stars-flash', '1'); } catch (e) {}
+    if (/[?&]flash/.test(location.search)) { seen = false; saved = null; } // ?flash forces it, for testing
     if (!seen && saved === null) setTimeout(function () { sw.classList.add('flash'); }, 700);
     sw.addEventListener('animationend', function () { sw.classList.remove('flash'); });
   })();
