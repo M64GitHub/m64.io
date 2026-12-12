@@ -229,6 +229,15 @@
     });
   });
 
+  // ---- favicon: the cursor next to the M blinks, like READY. in the bottom bar ----
+  (function () {
+    var link = document.querySelector('link[rel="icon"]');
+    if (!link || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    var off = new Image(); off.src = '/favicon-off.png';   // preload the second frame
+    var lit = true;
+    setInterval(function () { lit = !lit; link.href = lit ? '/favicon.png' : '/favicon-off.png'; }, 500);
+  })();
+
   // ---- starfield: three layers of pixel stars drifting left, the C64 classic ----
   // S or the STARS switch in the bottom bar turns it on and off (kept per visitor);
   // it starts off when the system asks for reduced motion.
