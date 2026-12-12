@@ -41,7 +41,7 @@ body {
 /* starfield (diskmag.js): fixed behind everything, above the page background */
 canvas.stars { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
 .starsw { margin-right: 32px; padding: 0 8px; }
-.starsw.flash { animation: starflash 1.6s steps(1, end); }
+.starsw.flash { animation: starflash 1.6s steps(1, end) 2; }
 @keyframes starflash {
   0%   { background: #000;    color: var(--dim); }
   8%   { background: #0D2042; color: var(--ink); }
