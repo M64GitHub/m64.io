@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="kr8: a keyboard-driven sample browser for the terminal. Browse, audition, tag, search, chop and copy the WAVs for your tracker sets: M8, LSDj, Polyend, DUET. Written in Zig on movy.">
+  <meta property="og:title" content="m64.io: KR8">
+  <meta property="og:description" content="Crate digging in the terminal: browse, audition, tag, find and chop samples for your tracker sets.">
+  <meta property="og:image" content="https://m64.io/kr8/img/browse.png">
+  <meta property="og:type" content="website">
+  <title>m64.io: KR8</title>
+  <link rel="preload" href="../fonts/C64_Pro_Mono-STYLE.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../diskmag.css">
+  <style>
+    .media { display: block; width: 100%; height: auto; outline: 1px solid var(--line); outline-offset: -1px; }
+    .gallery.tall { grid-template-columns: repeat(3, 1fr); }
+    .gallery.tall button img { aspect-ratio: 1232 / 1400; object-fit: cover; }
+    .flow { margin: 0; font-family: var(--mono); font-size: 13px; line-height: 20px; color: var(--ink); white-space: pre; overflow-x: auto; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+    .stats > div { background: var(--panel); padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+    .big { font-family: var(--c64); -webkit-font-smoothing: none; font-size: 24px; line-height: 32px; color: var(--bright); }
+    @media (max-width: 900px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+  </style>
+</head>
+<body data-esc="../trackers/">
+  <div class="bar top">
+    <span><a href="../"><span class="pink">M64.IO</span></a> :: <a href="../trackers/">05 TRACKERS</a> :: KR8</span>
+    <a href="../trackers/">◂ BACK</a>
+  </div>
+
+  <main>
+    <div class="split">
+      <figure class="main" id="view" style="flex-basis:520px">
+        <div class="player"><div class="head"><span class="bright" data-f="name">BROWSE</span><span class="dim" data-f="n">1/3</span></div></div>
+        <img src="img/browse.png" width="1232" height="1400" alt="BROWSE" class="media">
+        <figcaption>Two panes: a folder of breaks with tags and a note, and a search for #favorite. The waveform strip with the playhead runs below.</figcaption>
+      </figure>
+
+      <section class="side" style="flex-basis:600px">
+        <div class="stack" style="gap:8px">
+          <p class="kicker">PROJECT 05.03</p>
+          <h1 class="c">KR8</h1>
+        </div>
+        <p class="lead">CRATE DIGGING IN THE TERMINAL.</p>
+        <p>A keyboard-driven sample browser: <span class="bright">browse, audition, tag, find, chop and copy</span> the WAVs for your tracker sets. One key to listen, and it's fast: eleven thousand samples searched while you type. kr8 as in "crate", with a nod to the M8. It became one of my essentials.</p>
+        <div class="chips">
+          <span class="chip amber">M8 · LSDj · Polyend · DUET</span>
+          <span class="chip">Zig · movy</span>
+          <span class="chip">macOS + Linux</span>
+          <span class="chip">GPL-3.0</span>
+        </div>
+        <div class="btns">
+          <a class="btn play" href="https://github.com/M64GitHub/kr8">[ SOURCE ]</a>
+        </div>
+        <div class="gallery tall" data-view="#view">
+          <button type="button" aria-current="true" data-name="BROWSE" data-src="img/browse.png" data-cap="Two panes: a folder of breaks with tags and a note, and a search for #favorite. The waveform strip with the playhead runs below."><img src="img/browse.png" alt="Show BROWSE" width="1232" height="1400"></button>
+          <button type="button" data-name="DETAIL" data-src="img/detail.png" data-cap="The detail view: a glowing waveform of a break, a one-bar range marked in pink, the loop playing, and a tempo guess."><img src="img/detail.png" alt="Show DETAIL" width="1232" height="1400"></button>
+          <button type="button" data-name="FIND" data-src="img/find.png" data-cap="The find prompt: kick <0.4s is:mono -808, and 300 files match, counted as you type."><img src="img/find.png" alt="Show FIND" width="1232" height="1400"></button>
+        </div>
+        <div class="gutter">
+          <div><span class="n">00</span><span class="k">PANES</span><span>one to four, Norton Commander style, with favorites on 1–8</span></div>
+          <div><span class="n">01</span><span class="k">LISTEN</span><span>space plays; AUTO plays whatever the cursor lands on</span></div>
+          <div><span class="n">02</span><span class="k">TAGS</span><span>hang off the sound, not the path: copies and renames keep them</span></div>
+          <div><span class="n">03</span><span class="k">CHOP</span><span>cut a loop out of a long sample, snapped to zero crossings</span></div>
+          <div><span class="n">04</span><span class="k">COPY</span><span>into a set in the background, and it never overwrites</span></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="split">
+      <section class="side stack" style="flex-basis:560px">
+        <h2 class="c"><span class="addr">$10</span> IN THE LIVE ACT</h2>
+        <p>My live act runs on <span class="bright">two M8s</span>. Before a gig I prepare one sample folder in kr8: dig through the library, audition with one key, tag, chop the loops I need, copy them into the set. Then that folder goes onto <span class="bright">both</span> trackers, and every track plays on either M8.</p>
+<pre class="flow">~/samples  11,000 WAVs
+   │  browse · listen · tag · chop
+   ▼
+<span class="pink">live-set/</span>   one folder, everything in one place
+   │
+   ├──▶ <span class="mint">M8 #1</span>
+   └──▶ <span class="mint">M8 #2</span>    every track plays on both</pre>
+      </section>
+      <section class="main stack" style="flex-basis:560px">
+        <h2 class="c"><span class="addr">$20</span> FIND ANYTHING</h2>
+        <div class="gutter">
+          <div><span class="n">00</span><span class="k"><code>kick</code></span><span>path, tag or note contains it</span></div>
+          <div><span class="n">01</span><span class="k"><code>-808</code></span><span>…and doesn't contain this</span></div>
+          <div><span class="n">02</span><span class="k"><code>#good</code></span><span>has the tag</span></div>
+          <div><span class="n">03</span><span class="k"><code>&lt;0.4s &gt;2s</code></span><span>shorter or longer than</span></div>
+          <div><span class="n">04</span><span class="k"><code>is:mono</code></span><span>or is:stereo</span></div>
+          <div><span class="n">05</span><span class="k"><code>is:dupe</code></span><span>the same sound lives twice</span></div>
+          <div><span class="n">06</span><span class="k"><code>is:loop</code></span><span>has real loop points</span></div>
+        </div>
+        <p class="small dim">Folder names count on purpose: sample packs sort by folder, so <code>kick</code> finds <code>Techstep Kicks/BD_01.wav</code>. Searches can be favorites, and <code>E</code> exports everything a pane shows into the target folder.</p>
+      </section>
+    </div>
+
+    <section class="stack">
+      <h2 class="c"><span class="addr">$30</span> MEASURED</h2>
+      <div class="stats">
+        <div><span class="big">5.9 s</span><span class="dim">to index 11,000 WAVs (3.1 GB) the first time</span></div>
+        <div><span class="big">0.1 s</span><span class="dim">to rescan them: only changed files are fingerprinted</span></div>
+        <div><span class="big">0.4 %</span><span class="dim">CPU when idle: it only draws when something changes</span></div>
+        <div><span class="big">25 MB</span><span class="dim">of memory; a ten-minute file streams from disk</span></div>
+      </div>
+    </section>
+
+    <div class="split">
+      <section class="side stack" style="flex-basis:560px">
+        <h2 class="c"><span class="addr">$40</span> KEYS</h2>
+        <div class="gutter">
+          <div><span class="n">00</span><span class="k"><code>J K ↑ ↓</code></span><span>move</span></div>
+          <div><span class="n">01</span><span class="k"><code>SPACE · ENTER</code></span><span>play-stop · replay</span></div>
+          <div><span class="n">02</span><span class="k"><code>A · L</code></span><span>AUTO · LOOP</span></div>
+          <div><span class="n">03</span><span class="k"><code>/ · F</code></span><span>filter this pane · find in the library</span></div>
+          <div><span class="n">04</span><span class="k"><code>T · X · E</code></span><span>tag · armed tag · note</span></div>
+          <div><span class="n">05</span><span class="k"><code>C · V</code></span><span>copy · mark</span></div>
+          <div><span class="n">06</span><span class="k"><code>?</code></span><span>every key on one page</span></div>
+        </div>
+      </section>
+      <section class="main stack" style="flex-basis:560px">
+        <h2 class="c"><span class="addr">$50</span> RUN IT</h2>
+<pre class="code">git clone https://github.com/M64GitHub/kr8
+cd kr8 && zig build
+kr8 root add ~/samples   <span class="dim"># index once</span>
+kr8 ~/samples            <span class="dim"># then plain `kr8` reopens your panes</span></pre>
+        <p class="small dim">Needs Zig 0.15.2 and any truecolor terminal of at least 80×24. miniaudio and SQLite are compiled in; the whole library is one SQLite file, and kr8 only ever creates files: it never modifies your samples. The text canvas and widgets come from DUET, the glow from movy's Frame.</p>
+      </section>
+    </div>
+  </main>
+
+  <div class="bar bottom">
+    <span><span class="key">ESC</span> BACK</span>
+    <span>PROJECT 3 OF 4</span>
+  </div>
+  <script src="../diskmag.js"></script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="lsdj-album turns LSDj songs into a stand-alone Game Boy album ROM with your logo and a music visualizer. Play KRAMPUSTANZZ, m64's live-act track, as a ROM right in the browser.">
+  <meta property="og:title" content="m64.io: LSDJ-ALBUM">
+  <meta property="og:description" content="LSDj songs as a stand-alone Game Boy album ROM. Play KRAMPUSTANZZ in the browser.">
+  <meta property="og:image" content="https://m64.io/lsdj-album/img/rom-screen.png">
+  <meta property="og:type" content="website">
+  <title>m64.io: LSDJ-ALBUM</title>
+  <link rel="preload" href="../fonts/C64_Pro_Mono-STYLE.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../diskmag.css">
+  <style>
+    .gb { background: var(--panel); border: 1px solid var(--line); padding: 24px; display: flex; flex-direction: column; gap: 16px; align-items: center; }
+    .gb .lcd { position: relative; width: 100%; max-width: 480px; aspect-ratio: 10 / 9; background: #081820; outline: 8px solid var(--row); }
+    .gb canvas, .gb .lcd img { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+    .gb.on .lcd img { display: none; }
+    .gb .lcd .tag { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); font-family: var(--c64); -webkit-font-smoothing: none; font-size: 16px; line-height: 40px; padding: 0 16px; background: var(--panel); color: var(--dim); border: 1px solid var(--line); white-space: nowrap; }
+    .gb.on .lcd .tag { display: none; }
+    .gb .row { display: flex; gap: 16px; align-items: center; justify-content: space-between; width: 100%; max-width: 480px; flex-wrap: wrap; }
+    .led { width: 8px; height: 8px; background: var(--row); display: inline-block; margin-right: 8px; }
+    .led.on { background: var(--pink); }
+    .pad { display: flex; gap: 8px; }
+    .pad button { all: unset; cursor: pointer; font-family: var(--c64); -webkit-font-smoothing: none; font-size: 16px; line-height: 40px; min-width: 40px; text-align: center; padding: 0 8px; border: 1px solid var(--line); color: var(--ink); touch-action: none; user-select: none; }
+    .pad button.ab { background: var(--row); color: var(--bright); }
+    .pad button.down, .pad button:active { background: var(--cursor); color: var(--cursor-ink); }
+    .gb input[type=range] { accent-color: var(--pink); width: 120px; }
+    .media { display: block; width: 100%; height: auto; outline: 1px solid var(--line); outline-offset: -1px; }
+  </style>
+</head>
+<body data-esc="../trackers/">
+  <div class="bar top">
+    <span><a href="../"><span class="pink">M64.IO</span></a> :: <a href="../trackers/">05 TRACKERS</a> :: LSDJ-ALBUM</span>
+    <a href="../trackers/">◂ BACK</a>
+  </div>
+
+  <main>
+    <div class="split">
+      <section class="main stack" style="flex-basis:600px" aria-label="Game Boy">
+        <div class="gb" data-rom="krampustanzz.gb" data-emu="emu/">
+          <div class="row"><span class="small dim"><span class="led"></span>DOT MATRIX WITH STEREO SOUND</span><span class="small pink" data-f="status">PRESS POWER</span></div>
+          <div class="lcd">
+            <img src="img/rom-screen.png" alt="The KRAMPUSTANZZ ROM: the m64 logo, the song name, a waveform and four channel meters" width="640" height="576">
+            <canvas width="160" height="144" aria-label="Game Boy screen"></canvas>
+          </div>
+          <div class="row">
+            <div class="pad" aria-label="D-pad and buttons">
+              <button type="button" data-joy="SELECT" aria-label="Select">SEL</button>
+              <button type="button" data-joy="START" aria-label="Start">STA</button>
+            </div>
+            <div class="pad">
+              <button type="button" class="ab" data-joy="B" aria-label="B">B</button>
+              <button type="button" class="ab" data-joy="A" aria-label="A">A</button>
+            </div>
+          </div>
+          <div class="row">
+            <button type="button" class="btn play" data-a="power">[ POWER ON ]</button>
+            <label class="small dim">VOL <input type="range" min="0" max="100" value="50" aria-label="Volume"></label>
+          </div>
+        </div>
+        <p class="small dim">A real Game Boy ROM, running in <a href="https://github.com/binji/binjgb">binjgb</a>, a Game Boy emulator compiled to WebAssembly. Nothing loads until you press power. Keys: <code>X</code> = A, <code>Z</code> = B.</p>
+      </section>
+
+      <section class="side" style="flex-basis:520px">
+        <div class="stack" style="gap:8px">
+          <p class="kicker">PROJECT 05.04</p>
+          <h1 class="c">LSDJ-ALBUM</h1>
+        </div>
+        <p class="lead">YOUR LSDJ SONGS AS A GAME BOY ALBUM ROM.</p>
+        <p>Your logo, your song names, a visualizer, and your songs playing exactly as LSDj plays them: on a real Game Boy, a flash cart or an emulator. What's on the left is <span class="bright">KRAMPUSTANZZ</span>, the closer of my live act, as a ROM: <a href="../music/#krampustanzz">the same track as the video</a>, recorded from LSDj itself.</p>
+        <div class="chips">
+          <span class="chip amber">LSDj 9.x</span>
+          <span class="chip">RGBDS · lsdpack</span>
+          <span class="chip">DMG · MBC5</span>
+          <span class="chip">GPL-2.0</span>
+        </div>
+        <div class="btns">
+          <a class="btn play" href="krampustanzz.gb" download>[ DOWNLOAD ROM ]</a>
+          <a class="btn" href="https://github.com/M64GitHub/lsdj-album">[ SOURCE ]</a>
+          <a class="btn" href="../music/#krampustanzz">[ VIDEO ]</a>
+        </div>
+        <div class="gutter">
+          <div><span class="n">00</span><span class="k">ROM</span><span>krampustanzz.gb · 2 MB · 15:24 of music</span></div>
+          <div><span class="n">01</span><span class="k">SOUND</span><span>LSDj's own register writes, replayed 360 times a second</span></div>
+          <div><span class="n">02</span><span class="k">METERS</span><span>PU1 · PU2 · WAV · NOI, from what the player sends to the chip</span></div>
+          <div><span class="n">03</span><span class="k">PADS</span><span>A next song, B previous; songs move on by themselves</span></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="split">
+      <section class="side stack" style="flex-basis:560px">
+        <h2 class="c"><span class="addr">$10</span> HOW IT WORKS</h2>
+        <div class="gutter terms">
+          <div><span class="n">01</span><span class="k">RECORD</span><span>lsdpack runs LSDj in an emulator, loads each song through LSDj's own menus, presses START and logs every write to the sound registers</span></div>
+          <div><span class="n">02</span><span class="k">PACK</span><span>the log becomes assembly source, packed into ROM banks: about 1.5 KB per second of music</span></div>
+          <div><span class="n">03</span><span class="k">PLAY</span><span>the player replays one step per timer interrupt, 360 times a second, the rate LSDj runs at on a DMG</span></div>
+          <div><span class="n">04</span><span class="k">SCREEN</span><span>logo, song name and visualizer, drawn into RAM and copied to video memory during vertical blank</span></div>
+        </div>
+      </section>
+      <section class="main stack" style="flex-basis:560px">
+        <h2 class="c"><span class="addr">$20</span> THE FIX</h2>
+        <p>lsdpack marked each step of LSDj's sound engine on the LCD interrupt. But <span class="bright">LSDj 9.x runs its sound engine from the timer interrupt</span>: measured with LSDj 9.3.9, there are no LCD interrupts at all, and 360 timer interrupts a second. So the recordings had no steps and played back as one burst.</p>
+        <p>My <a href="https://github.com/M64GitHub/lsdpack">lsdpack fork</a> adds <code>-t</code>, steps on the timer interrupt, and <code>-l</code>, to cut a song after a set time. That's how KRAMPUSTANZZ got here: it has no end marker, so it was cut at 15:24, the length of the live set.</p>
+        <p class="small dim">The visualizer even follows LSDj's soft envelopes, which rewrite the envelope register while a note plays: a DMG quirk known as zombie mode.</p>
+      </section>
+    </div>
+
+    <div class="split">
+      <section class="side stack" style="flex-basis:560px">
+        <h2 class="c"><span class="addr">$30</span> MAKE YOURS</h2>
+<pre class="code">brew install rgbds cmake
+git clone --recursive https://github.com/M64GitHub/lsdj-album
+cd lsdj-album
+make songs SAVE=path/to/lsdj        <span class="dim"># list the songs</span>
+make SAVE=path/to/lsdj TITLE="MY ALBUM"</pre>
+        <p class="small dim"><code>SAVE</code> is your LSDj ROM and save without the extension. Every song needs an <code>HFF</code> where it ends, or a <code>LENGTH</code> in seconds. Your <code>.gb</code> and <code>.sav</code> are never modified. Any small PNG becomes the logo, scaled up and reduced to the Game Boy's four shades.</p>
+      </section>
+      <section class="main stack" style="flex-basis:560px">
+        <h2 class="c"><span class="addr">$40</span> THE CARTRIDGE</h2>
+<pre class="c amber" aria-hidden="true" style="font-size:16px;line-height:16px;margin:0">┌────────────────────┐
+│ M64                │
+│  ┌──────────────┐  │
+│  │ KRAMPUSTANZZ │  │
+│  └──────────────┘  │
+│                    │
+└──┬┬┬┬┬┬┬┬┬┬┬┬┬┬┬┬──┘</pre>
+        <p>The plan: a chiptune album, published the way it would have been in 1990: <span class="bright">as a ROM on a real cartridge</span>. Plug it in, switch it on, listen. Once flashing carts gets cheap, a few of them come along to the next live act.</p>
+        <p class="small dim">Until then: <a href="krampustanzz.gb" download>download the ROM</a> and play it in SameBoy, mGBA or Emulicious, or flash it to your own cart.</p>
+      </section>
+    </div>
+
+    <p class="small dim">Built on <a href="https://www.littlesounddj.com">LSDj</a> and <a href="https://github.com/jkotlinski/lsdpack">lsdpack</a> by Johan Kotlinski, Gambatte by Sindre Aamås, RGBDS by the gbdev community. In-browser emulator: <a href="https://github.com/binji/binjgb">binjgb</a> by Ben Smith (<a href="emu/LICENSE-binjgb.txt">MIT</a>). The ROM contains no LSDj code: only the recorded register writes and lsdpack's player.</p>
+  </main>
+
+  <div class="bar bottom">
+    <span><span class="key">ESC</span> BACK</span>
+    <span>PROJECT 4 OF 4</span>
+  </div>
+  <script src="../diskmag.js"></script>
+  <script src="emu/gb.js"></script>
+</body>
+</html>

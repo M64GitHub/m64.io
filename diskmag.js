@@ -139,6 +139,7 @@
       var t = f(vplayer, 'type'); t.textContent = d.type; t.className = d.tc || '';
       ['len', 'gear', 'bpm', 'note'].forEach(function (k) { set(vplayer, k, d[k]); });
       f(vplayer, 'yt').href = 'https://www.youtube.com/watch?v=' + d.yt;
+      var rl = f(vplayer, 'rom'); if (rl) { rl.hidden = !d.rom; if (d.rom) rl.href = d.rom; }
       var s = vplayer.querySelector('.screen');
       s.setAttribute('data-yt', d.yt); s.setAttribute('data-poster', d.poster); s.setAttribute('data-title', d.name);
       ytPoster(s);
