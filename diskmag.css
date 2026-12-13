@@ -128,6 +128,10 @@ pre.c { font-size: 16px; line-height: 16px; }
   display: grid; grid-template-columns: 72px 240px 1fr; align-items: center; min-height: 40px; padding: 0 16px 0 0;
 }
 .menu .hdr { background: var(--panel); color: var(--dim); font-family: var(--c64); -webkit-font-smoothing: none; font-size: 16px; }
+/* a group header inside a menu: ON THE C64 / FOR THE C64 */
+.menu .hdr.grp { color: var(--amber); border-top: 1px solid var(--line); }
+.menu .hdr.grp:first-child { border-top: 0; }
+.menu .hdr.grp span:last-child { color: var(--dim); }
 .menu .hdr span:first-child, .menu a .n { padding-left: 16px; }
 .menu a { color: var(--ink); }
 .menu a .n { color: var(--dim); }
@@ -237,6 +241,8 @@ pre.code .dim { color: var(--dim); }
   .bar { font-size: 8px; }
   h1.c { font-size: 32px; line-height: 40px; }
   .menu .hdr { display: none; }
+  .menu .hdr.grp { display: grid; grid-template-columns: 48px 1fr; }
+  .menu .hdr.grp span:last-child { display: none; }
   .menu a { grid-template-columns: 48px 1fr; padding: 8px 16px 8px 0; }
   .menu a .d { grid-column: 2; color: var(--dim); }
   .gutter > div { grid-template-columns: 24px 1fr; }
