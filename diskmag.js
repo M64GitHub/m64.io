@@ -206,8 +206,8 @@
 
     var h = location.hash.slice(1);
     var start = all.filter(function (b) { return b.dataset.id === h; })[0];
-    if (!start && (h === 'side-b' || h === 'phaze-ost')) start = sideB[0];
-    if (!start && (h === 'side-c' || h === 'sids')) start = dir.querySelector('[data-side="c"] button[data-id]');
+    if (!start && (h === 'side-b' || h === 'phaze-ost')) start = dir.querySelector('[data-side="b"] button[data-id]');
+    if (!start && h === 'sids') start = dir.querySelector('button[data-type="SID"][data-src]');
     if (!start) start = all[0];
     showSide(sideOf(start) || 'a');
     load(start, false);

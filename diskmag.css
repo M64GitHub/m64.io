@@ -249,8 +249,8 @@ pre.code .dim { color: var(--dim); }
   .gutter > div > :last-child { grid-column: 2; }
   .dir { overflow-x: auto; }
   .dir button { grid-template-columns: 40px 240px auto; padding: 0; }
-  .dir .wide button { grid-template-columns: 32px minmax(0, 1fr) 48px; }
-  .dir .wide button > span:nth-child(2) { overflow: hidden; width: 272px; white-space: pre; }
+  .dir .wide button { grid-template-columns: 32px minmax(0, 1fr) 64px; column-gap: 8px; }
+  .dir .wide button > span:nth-child(2) { overflow: hidden; min-width: 0; white-space: pre; }
   .deck { flex-direction: column; }
   .deck > img { width: 100%; }
   .dir .pad { padding: 0; }
