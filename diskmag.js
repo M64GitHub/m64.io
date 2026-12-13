@@ -78,14 +78,15 @@
     var f = function (root, k) { return root.querySelector('[data-f="' + k + '"]'); };
     var set = function (root, k, v) { var e = f(root, k); if (e) e.textContent = v; };
     var mark = function (b) { all.forEach(function (x) { x.setAttribute('aria-current', x === b ? 'true' : 'false'); }); };
+    var sideOf = function (b) { var s = b && b.closest('[data-side]'); return s ? s.dataset.side : null; };
     var fmt = function (t) { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + ('0' + (t % 60)).slice(-2); };
 
     var showSide = function (side) {
       document.querySelectorAll('.sides button').forEach(function (t) { t.setAttribute('aria-selected', t.dataset.side === side ? 'true' : 'false'); });
       dir.querySelectorAll('[data-side]').forEach(function (d) { d.hidden = d.dataset.side !== side; });
-      var la = document.querySelector('.legend-a'), lb = document.querySelector('.legend-b');
-      if (la) la.hidden = side !== 'a';
-      if (lb) lb.hidden = side !== 'b';
+      document.querySelectorAll('[class*="legend-"]').forEach(function (l) {
+        var m = l.className.match(/legend-(\w)/); if (m) l.hidden = m[1] !== side;
+      });
       var n = dir.querySelectorAll('[data-side="' + side + '"] button[data-id]').length;
       var fl = document.querySelector('[data-f="files"]'); if (fl) fl.textContent = n + ' FILES';
     };
@@ -106,7 +107,7 @@
       var t = f(aplayer, 'type'); t.textContent = d.type; t.className = d.tc || '';
       set(aplayer, 'title', d.name.toUpperCase());
       set(aplayer, 'album', d.album.toUpperCase().replace(' — ', ': '));
-      set(aplayer, 'album2', d.album.split(' — ')[0].toUpperCase() + ' OST');
+      set(aplayer, 'album2', d.album2 || d.album.split(' — ')[0].toUpperCase() + ' OST');
       var group = sideB.filter(function (x) { return x.dataset.album === d.album; });
       set(aplayer, 'atracks', d.album + ' · ' + group.length + (group.length === 1 ? ' track' : ' tracks'));
       set(aplayer, 'n', d.n + '/' + group.length);
@@ -118,7 +119,7 @@
       if (d.hex !== undefined) set(aplayer, 'hex', d.hex || '(the bytes of this take were not kept)');
       var ac = f(aplayer, 'acover'); if (ac) { ac.src = d.acover; ac.alt = d.album + ' cover'; }
       var al = f(aplayer, 'alink');
-      if (al) { al.href = d.alink; al.textContent = d.alink.indexOf('pxlv') >= 0 ? 'the demo ↗' : 'the game ↗'; }
+      if (al) { al.href = d.alink; al.textContent = d.alinktext || (d.alink.indexOf('pxlv') >= 0 ? 'the demo ↗' : 'the game ↗'); }
       aplayer.querySelector('.seek i').style.width = '0';
       audio.src = d.src;
       if ('mediaSession' in navigator) {
@@ -151,8 +152,9 @@
     };
     var step = function (k) {
       if (!current || !current.dataset.src) return;
-      var i = sideB.indexOf(current) + k;
-      if (i >= 0 && i < sideB.length) load(sideB[i], true);
+      var pool = sideB.filter(function (x) { return sideOf(x) === sideOf(current); });
+      var i = pool.indexOf(current) + k;
+      if (i >= 0 && i < pool.length) load(pool[i], true);
     };
 
     all.forEach(function (b) {
@@ -166,7 +168,7 @@
       t.addEventListener('click', function () {
         showSide(t.dataset.side);
         var first = dir.querySelector('[data-side="' + t.dataset.side + '"] button[data-id]');
-        if (first && (!current || (!!current.dataset.src) !== (t.dataset.side === 'b'))) load(first, false);
+        if (first && sideOf(current) !== t.dataset.side) load(first, false);
       });
     });
 
@@ -205,8 +207,9 @@
     var h = location.hash.slice(1);
     var start = all.filter(function (b) { return b.dataset.id === h; })[0];
     if (!start && (h === 'side-b' || h === 'phaze-ost')) start = sideB[0];
+    if (!start && (h === 'side-c' || h === 'sids')) start = dir.querySelector('[data-side="c"] button[data-id]');
     if (!start) start = all[0];
-    showSide(start.dataset.src ? 'b' : 'a');
+    showSide(sideOf(start) || 'a');
     load(start, false);
     if (!h) history.replaceState(null, '', location.pathname);
   }

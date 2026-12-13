@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Endstation: a C64 SID player in 6502 assembly by m64 (as Mario64), the end part of the Fantastic 4 Cracking Group demo at BCC#10, 2015. Scroller, sprites and logos move to the beat by reading SID-Wizard's player variables.">
+  <meta name="description" content="Endstation: a C64 SID player in 6502 assembly by m64 (as Mario64), the end part of the Atlantis and Fantastic 4 Cracking Group demo at BCC#10, 2016. Scroller, sprites and logos move to the beat by reading SID-Wizard's player variables.">
   <meta property="og:title" content="m64.io: ENDSTATION">
-  <meta property="og:description" content="A C64 SID player in 6502 assembly, synced to the beat. The end part of a BCC#10 demo, 2015.">
+  <meta property="og:description" content="A C64 SID player in 6502 assembly, synced to the beat. The end part of a BCC#10 demo, 2016.">
   <meta property="og:image" content="https://m64.io/endstation/img/endstation-loop.jpg">
   <meta property="og:type" content="website">
   <title>m64.io: ENDSTATION</title>
@@ -47,11 +47,11 @@
           <h1 class="c">ENDSTATION</h1>
         </div>
         <p class="lead">A SID PLAYER THAT DANCES TO ITS OWN TUNE.</p>
-        <p>The end part of "From Berlin to Paris and back", the Fantastic 4 Cracking Group entry at BCC#10, 2015. It came 4th, and the music got a lot of praise. I wrote the tune in SID-Wizard and the player around it in 6502 assembly, released as Mario64.</p>
+        <p>The end part of "From Berlin to Paris and back", the Atlantis and Fantastic 4 Cracking Group entry at BCC#10, February 2016. It came 4th, and the music got a lot of praise. I wrote the tune in SID-Wizard and the player around it in 6502 assembly, released as Mario64.</p>
         <p>It was one of my first C64 programs since childhood, written in CBM PRG Studio, an all-in-one C64 assembler with charset and sprite editors. The scrolltext says it best: <span class="bright">"so i have coded a new player for my music. and tried to make some fancy sync of the gfx and music playing"</span>.</p>
         <div class="chips">
           <span class="chip amber">BCC#10 · 4TH</span>
-          <span class="chip">2015</span>
+          <span class="chip">2016</span>
           <span class="chip">6502</span>
           <span class="chip">SID-Wizard</span>
         </div>
@@ -66,7 +66,7 @@
     <div class="split">
       <section class="side stack" style="flex-basis:420px">
         <h2 class="c"><span class="addr">$10</span> THE TUNE</h2>
-        <div class="dir" data-aplayer="#aplayer"><div class="wide"><div class="pad">0 <span class="rev">"ENDSTATION      "<span class="id"> M64</span></span></div><button type="button" data-id="endstation" data-src="endstation.mp3" data-name="ENDSTATION" data-len="2:37" data-n="1" data-album="Endstation — BCC#10" data-artist="Mario64" data-note="end part music, From Berlin to Paris and back, BCC#10 2015" data-credit="written in SID-Wizard; rendered from the .sid with zigreSID: the 19 s intro, then the 65 s loop twice" data-type="SID" data-tc="amber" data-hex="03C3  D6 B9 00 0A 81 0F FC ED 15 00 09 41 00 CC 7B 05 00 08 41 00 FB 00 10 C6 1F
+        <div class="dir" data-aplayer="#aplayer"><div class="wide"><div class="pad">0 <span class="rev">"ENDSTATION      "<span class="id"> M64</span></span></div><button type="button" data-id="endstation" data-src="endstation.mp3" data-name="ENDSTATION" data-len="2:37" data-n="1" data-album="Endstation — BCC#10" data-artist="Mario64" data-note="end part music, From Berlin to Paris and back, BCC#10 2016" data-credit="written in SID-Wizard; rendered from the .sid with zigreSID: the 19 s intro, then the 65 s loop twice" data-type="SID" data-tc="amber" data-hex="03C3  D6 B9 00 0A 81 0F FC ED 15 00 09 41 00 CC 7B 05 00 08 41 00 FB 00 10 C6 1F
 03C4  38 09 00 0A 41 0F FC ED 15 18 09 41 00 CC 7B 05 00 08 41 00 FB 00 12 C6 1F
 03C5  36 08 00 0A 40 0F FC ED 15 30 09 41 00 CC 7B 05 00 08 41 00 FB 00 14 C6 1F
 03C6  E8 06 00 0A 40 0F FC F6 0A 48 09 41 00 CC 7B 05 00 08 41 00 FB 00 16 C6 1F
@@ -78,7 +78,7 @@
 03CC  BE 02 00 0A 40 0F FC C9 15 C0 09 40 0F 00 36 08 00 08 61 00 FB 00 20 C6 1F"><span class="b">17</span><span>"ENDSTATION"</span><span class="amber">SID</span></button>
 </div><div class="pad">647 BLOCKS FREE.</div><div class="pad">READY.
 <span class="cursor"></span></div></div>
-        <p class="small dim">The .sid is in the repo: endp0062.sid, "END PART 006" by M64.</p>
+        <p class="small dim">The tune on its own: <a href="https://csdb.dk/release/?id=145740">csdb release</a>, and in the HVSC as /MUSICIANS/M/Mario64/Endstation.sid. The repo has the work version, endp0062.sid ("END PART 006"). More of my SIDs on the <a href="../music/#sids">music page</a>.</p>
       </section>
       <section class="main player" id="aplayer" aria-label="Audio player" style="flex-basis:716px">
         <div class="head"><span><span class="pink" data-f="state">▶ LOADED </span><span class="bright" data-f="name">ENDSTATION</span></span><span data-f="type" class="amber">SID</span></div>
