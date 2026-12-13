@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="c64ctl: remote control for the Commodore 64 Ultimate from the terminal, over Wi-Fi. A software VIC-II shows the real C64 screen in your terminal, and c64 watch rebuilds and runs your 6502 code on every save. One Python file, standard library only.">
+  <meta property="og:title" content="m64.io: C64CTL">
+  <meta property="og:description" content="Remote control for the Commodore 64 Ultimate from the terminal, over Wi-Fi: see its screen, live-code 6502, play SIDs.">
+  <meta property="og:image" content="https://m64.io/c64ctl/img/studio.png">
+  <meta property="og:type" content="website">
+  <title>m64.io: C64CTL</title>
+  <link rel="preload" href="../fonts/C64_Pro_Mono-STYLE.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../diskmag.css">
+  <link rel="icon" href="/favicon.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <style>
+    .media { display: block; width: 100%; height: auto; outline: 1px solid var(--line); outline-offset: -1px; background: var(--void); }
+  </style>
+</head>
+<body data-esc="../code/">
+  <div class="bar top">
+    <span><a href="../"><span class="pink">M64.IO</span></a> :: <a href="../code/">08 C64 CODE</a> :: C64CTL</span>
+    <a href="../code/">◂ BACK</a>
+  </div>
+
+  <main>
+    <div class="split">
+      <section class="main player" aria-label="Live coding video" style="flex-basis:656px">
+        <div class="head"><span><span class="pink">▶ LIVE </span><span class="bright">ON A REAL C64</span></span></div>
+        <video class="media" src="img/c64ctl-studio.mp4" poster="img/c64ctl-studio.jpg" width="1920" height="1080" controls preload="none" playsinline aria-label="Live coding: m64demo.asm edited in Neovim on the left, the real C64 Ultimate in c64 pview on the right"></video>
+        <div class="transport"><span>c64-studio: Neovim and <code>c64 watch</code> on the left, the real C64 over Wi-Fi on the right. Change the border colour, save, and the C64 runs the new build in a second. Music: Club64 by Mario64.</span></div>
+        <div class="gutter" style="margin-top:16px">
+          <div><span class="n">00</span><span class="k">PVIEW</span><span>a software VIC-II draws the real C64 screen in kitty, about 10 fps over Wi-Fi</span></div>
+          <div><span class="n">01</span><span class="k">TVIEW</span><span>the same in colour text, for any truecolor terminal</span></div>
+          <div><span class="n">02</span><span class="k">WATCH</span><span>assembles on every save and runs it on the C64, no reset</span></div>
+          <div><span class="n">03</span><span class="k">KEYS</span><span>type on the C64 from your keyboard; Esc is RUN/STOP</span></div>
+          <div><span class="n">04</span><span class="k">PLAY</span><span>SIDs, MODs, PRGs, cartridges and disk images</span></div>
+          <div><span class="n">05</span><span class="k">POKE</span><span>peek and poke memory, settings, reset, pause</span></div>
+        </div>
+      </section>
+      <section class="side" style="flex-basis:480px">
+        <div class="stack" style="gap:8px">
+          <p class="kicker">PROJECT 08.00</p>
+          <h1 class="c">C64CTL</h1>
+        </div>
+        <p class="lead">A REAL C64, REMOTE-CONTROLLED OVER WI-FI.</p>
+        <p>c64ctl drives the Commodore 64 Ultimate from your terminal through the Ultimate's REST API. No cable, no monitor: the Ultimate's own video stream only works on wired Ethernet, so <code>c64 pview</code> rebuilds the picture itself. It reads screen, colour RAM, charset, bitmap and sprites over the network and draws the C64's screen in your terminal.</p>
+        <p>And it's a build loop: write 6502 in Neovim, save, and the new program is running on the real machine a moment later. c64ctl writes it straight into RAM and types RUN instead of resetting, so it starts in about 0.1 s from READY.</p>
+        <div class="chips">
+          <span class="chip amber">NEW</span>
+          <span class="chip">Python 3</span>
+          <span class="chip">one file, stdlib only</span>
+          <span class="chip">MIT</span>
+        </div>
+        <div class="btns">
+          <a class="btn play" href="https://github.com/M64GitHub/c64ctl">[ SOURCE ]</a>
+        </div>
+      </section>
+    </div>
+
+    <div class="split">
+      <figure class="main" id="view" style="flex-basis:630px">
+        <div class="player"><div class="head"><span class="bright" data-f="name">C64-STUDIO</span><span class="dim" data-f="n">1/6</span></div></div>
+        <img src="img/studio.png" width="1288" height="733" alt="C64-STUDIO" class="media">
+        <figcaption>c64-studio: one kitty window with Neovim, c64 watch and the C64 in c64 pview.</figcaption>
+      </figure>
+      <section class="side stack" style="flex-basis:498px">
+        <h2 class="c"><span class="addr">$10</span> SCREENS</h2>
+        <div class="gallery" data-view="#view" style="grid-template-columns:repeat(2,1fr)">
+          <button type="button" aria-current="true" data-name="C64-STUDIO" data-src="img/studio.png" data-cap="c64-studio: one kitty window with Neovim, c64 watch and the C64 in c64 pview."><img src="img/studio.png" alt="Show C64-STUDIO" width="1288" height="733"></button>
+          <button type="button" data-name="M64DEMO" data-src="img/m64demo.png" data-cap="examples/m64demo: PETSCII logo, 10 PRINT maze, sine-wave sprites and SID music, captured with c64 pshot."><img src="img/m64demo.png" alt="Show M64DEMO" width="768" height="544" class="px"></button>
+          <button type="button" data-name="ASTRA" data-src="img/astra-gallery.png" data-cap="Astra by mrdoob: started with c64 crt astra.crt, its multicolor bitmaps shown by the software VIC over Wi-Fi."><img src="img/astra-gallery.png" alt="Show ASTRA" width="1490" height="531"></button>
+          <button type="button" data-name="ASTRA CRT" data-src="img/astra-crt.png" data-cap="Astra by mrdoob: the cartridge started with c64 crt and shown in c64 pview."><img src="img/astra-crt.png" alt="Show ASTRA CRT" width="1273" height="600"></button>
+          <button type="button" data-name="PVIEW" data-src="img/pview-basic.png" data-cap="c64 pview in kitty: the real C64 screen over Wi-Fi, and typing goes to the C64."><img src="img/pview-basic.png" alt="Show PVIEW" width="1288" height="731"></button>
+          <button type="button" data-name="RUN/STOP" data-src="img/pview-run-stop.png" data-cap="Esc in pview is RUN/STOP: BREAK IN 10."><img src="img/pview-run-stop.png" alt="Show RUN/STOP" width="1288" height="732"></button>
+        </div>
+        <p class="kicker">CLICK A SCREEN TO LOAD IT</p>
+      </section>
+    </div>
+
+    <div class="split">
+      <section class="main stack" style="flex-basis:560px">
+        <h2 class="c"><span class="addr">$20</span> THE LOOP</h2>
+<pre class="code">c64 find --save         <span class="dim"># find your C64 on the network</span>
+c64 pview               <span class="dim"># one split: the C64 screen</span>
+c64 watch hello.asm     <span class="dim"># the other: rebuild + run on save</span>
+
+extras/c64-studio hello.asm   <span class="dim"># or the whole layout in kitty</span></pre>
+        <p class="small dim">Assembles with 64tass by default. Errors come back as file:line:col and nothing is sent to the C64.</p>
+      </section>
+      <section class="side stack" style="flex-basis:560px">
+        <h2 class="c"><span class="addr">$30</span> FROM THE SHELL</h2>
+<pre class="code">$ c64 type '10 print "hello! ";\n20 goto 10\nrun\n'
+$ c64 stop
+$ c64 screen
+<span class="dim">+----------------------------------------+</span>
+<span class="dim">|</span>HELLO! HELLO! HELLO! HELLO! HELLO! HELLO<span class="dim">|</span>
+<span class="dim">|</span>BREAK IN 10                             <span class="dim">|</span>
+<span class="dim">|</span>READY.                                  <span class="dim">|</span>
+<span class="dim">+----------------------------------------+</span></pre>
+        <p class="small dim">Tested on a C64 Ultimate (firmware 1.1.0) over Wi-Fi. Works with other Ultimate-64 based machines too.</p>
+      </section>
+    </div>
+  </main>
+
+  <div class="bar bottom">
+    <span><span class="key">ESC</span> BACK</span>
+    <span>PROJECT 1 OF 3</span>
+  </div>
+  <script src="../diskmag.js"></script>
+</body>
+</html>
