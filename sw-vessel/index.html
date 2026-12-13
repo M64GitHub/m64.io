@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SID-Wizard-Vessel: SID-Wizard 1.8.7 on the C64, locked to external MIDI clock through the Vessel interface. m64 moved the player into an NMI fired by each MIDI clock, added a live status window and live-act controls: about 730 lines of 6502.">
+  <meta property="og:title" content="m64.io: SID-WIZARD-VESSEL">
+  <meta property="og:description" content="SID-Wizard on the C64, locked to MIDI clock over NMI, for live sets. About 730 lines of 6502 by m64.">
+  <meta property="og:image" content="https://m64.io/sw-vessel/img/nmi-sync.png">
+  <meta property="og:type" content="website">
+  <title>m64.io: SID-WIZARD-VESSEL</title>
+  <link rel="preload" href="../fonts/C64_Pro_Mono-STYLE.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../diskmag.css">
+  <link rel="icon" href="/favicon.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <style>
+    .media { display: block; width: 100%; height: auto; outline: 1px solid var(--line); outline-offset: -1px; background: var(--void); }
+    blockquote { margin: 0; padding: 16px; border-left: 4px solid var(--pink); background: var(--panel); }
+  </style>
+</head>
+<body data-esc="../code/">
+  <div class="bar top">
+    <span><a href="../"><span class="pink">M64.IO</span></a> :: <a href="../code/">06 C64 CODE</a> :: SW-VESSEL</span>
+    <a href="../code/">◂ BACK</a>
+  </div>
+
+  <main>
+    <div class="split">
+      <section class="main player" aria-label="Feature demo" style="flex-basis:656px">
+        <div class="head"><span><span class="pink">▶ DEMO </span><span class="bright">LIVE FEATURES</span></span></div>
+        <div class="screen" data-yt="GRh49hOucJw" data-poster="img/demo-poster.jpg" data-title="SID-Wizard-Vessel feature demonstration"></div>
+        <div class="transport"><span>The SID-Wizard-Vessel feature demonstration.</span><span class="grow"></span><a href="https://www.youtube.com/watch?v=GRh49hOucJw" class="dim">youtube ↗</a></div>
+        <div class="gutter" style="margin-top:16px">
+          <div><span class="n">00</span><span class="k">SYNC IN</span><span>every MIDI clock from your gear fires an NMI, and each NMI is one player tick</span></div>
+          <div><span class="n">01</span><span class="k">START</span><span>armed and waiting: press play on the drum machine and the C64 comes in on the one</span></div>
+          <div><span class="n">02</span><span class="k">MOVE</span><span>cursor up/down jumps through the orderlist; the playing pattern finishes first</span></div>
+          <div><span class="n">03</span><span class="k">HOLD</span><span>F3 loops the current pattern (scope turns green), F1 lets it go (purple)</span></div>
+          <div><span class="n">04</span><span class="k">MUTE</span><span>SHIFT 1-3 mutes channels, while it plays in sync</span></div>
+          <div><span class="n">05</span><span class="k">STOP</span><span>MIDI stop drops back to the editor; arm again and everyone starts together</span></div>
+        </div>
+      </section>
+      <section class="side" style="flex-basis:480px">
+        <div class="stack" style="gap:8px">
+          <p class="kicker">PROJECT 06.01</p>
+          <h1 class="c">SW-VESSEL</h1>
+        </div>
+        <p class="lead">SID-WIZARD, LOCKED TO MIDI CLOCK.</p>
+        <p>SID-Wizard is Hermit's native C64 music tracker. Vessel is anarkiwi's MIDI interface for the user port, and anarkiwi ported SID-Wizard 1.8.7 to it. What was missing for playing live: following the clock of the rest of the gear.</p>
+        <p>So I rewrote how it plays. In sync mode the raster interrupt is switched off and the player runs in an NMI that Vessel fires on every MIDI clock. The editor keeps running beside it, with a status window I added where the instrument editor used to be. On top come the controls a live set needs.</p>
+        <div class="chips">
+          <span class="chip amber">2021-2023</span>
+          <span class="chip">6502</span>
+          <span class="chip">64tass</span>
+          <span class="chip">~730 lines</span>
+        </div>
+        <div class="btns">
+          <a class="btn play" href="https://github.com/M64GitHub/sid-wizard-vessel">[ SOURCE ]</a>
+          <a class="btn" href="https://github.com/M64GitHub/sid-wizard">[ 2021 HISTORY ]</a>
+        </div>
+      </section>
+    </div>
+
+    <div class="split">
+      <figure class="main" id="view" style="flex-basis:630px">
+        <div class="player"><div class="head"><span class="bright" data-f="name">VESSEL NMI</span><span class="dim" data-f="n">1/4</span></div></div>
+        <img src="img/nmi-sync.png" width="1200" height="907" alt="VESSEL NMI" class="media">
+        <figcaption>Sync mode, 2023: the status window on the right shows the waveforms, instruments, previous and current patterns, the next 15 orderlist entries per track, the pulse/filter meters and the channel 3 oscilloscope.</figcaption>
+      </figure>
+      <section class="side stack" style="flex-basis:498px">
+        <h2 class="c"><span class="addr">$10</span> SCREENS</h2>
+        <div class="gallery" data-view="#view" style="grid-template-columns:repeat(2,1fr)">
+          <button type="button" aria-current="true" data-name="VESSEL NMI" data-src="img/nmi-sync.png" data-cap="Sync mode, 2023: the status window on the right shows the waveforms, instruments, previous and current patterns, the next 15 orderlist entries per track, the pulse/filter meters and the channel 3 oscilloscope."><img src="img/nmi-sync.png" alt="Show VESSEL NMI" width="1200" height="907"></button>
+          <button type="button" data-name="SYNC MODE" data-src="img/menu.png" data-cap="The new menu entry, in the VESSEL colour theme. The menu was already full, so a separator line had to go."><img src="img/menu.png" alt="Show SYNC MODE" width="582" height="780" class="px"></button>
+          <button type="button" data-name="FIRST DISPLAY" data-src="img/sync-2021.png" data-cap="August 2021, the first sync display: a full screen of status while the player ran in the NMI. A month later it moved into the editor."><img src="img/sync-2021.png" alt="Show FIRST DISPLAY" width="1200" height="807"></button>
+          <button type="button" data-name="EDITOR" data-src="img/editor.png" data-cap="SID-Wizard-Vessel in the editor, captured from a CRT."><img src="img/editor.png" alt="Show EDITOR" width="1200" height="901"></button>
+        </div>
+        <p class="kicker">CLICK A SCREEN TO LOAD IT</p>
+      </section>
+    </div>
+
+    <div class="split">
+      <section class="main stack" style="flex-basis:560px">
+        <h2 class="c"><span class="addr">$20</span> ONE CLOCK, ONE TICK</h2>
+<pre class="code">VESSELNMI  pha ...         <span class="dim">; save A, X, Y and $01</span>
+        lda #$35
+        sta banksel        <span class="dim">; I/O on: the editor may have banked it out</span>
+        bit $dd0d          <span class="dim">; ack CIA2, re-arm the edge-triggered NMI</span>
+        jsr NMIReadMIDI    <span class="dim">; drain Vessel, flag START/STOP</span>
+        lda NMI_MIDI_START
+        beq _exitNMI       <span class="dim">; not started yet: ignore clocks</span>
+        cpy #MIDI.TimingClock   <span class="dim">; $F8?</span>
+        bne _exitNMI
+        jsr playadapter.playsubb   <span class="dim">; one player tick</span>
+        jsr playadapter.followplay
+        ...</pre>
+        <div class="gutter">
+          <div><span class="n">00</span><span class="k">WIRING</span><span>Vessel gets command FD 04 09: raise an NMI on CIA2's /FLAG line, for MIDI clock, start and stop only</span></div>
+          <div><span class="n">01</span><span class="k">TEMPO 06</span><span>MIDI clock runs at 24 per beat; 6 ticks per row makes every row a 16th note</span></div>
+          <div><span class="n">02</span><span class="k">125 BPM</span><span>24 × 125 / 60 = 50 clocks a second: exactly the PAL frame rate, so tunes sound as written</span></div>
+          <div><span class="n">03</span><span class="k">SAFE</span><span>the handler always leaves the port in output mode, so a MIDI byte the editor is sending survives an NMI landing mid-send</span></div>
+        </div>
+      </section>
+      <section class="side stack" style="flex-basis:560px">
+        <h2 class="c"><span class="addr">$30</span> LIVE CONTROLS</h2>
+<pre class="code"><span class="dim">; cursor up in sync mode: move back in the orderlist</span>
+        ldx player.SEQPOS
+        inx
+        beq +              <span class="dim">; already at -1 ($FF): stop</span>
+        dec player.SEQPOS
+        dec player.SEQPOS+7
+        dec player.SEQPOS+14   <span class="dim">; all three tracks</span>
+        rts</pre>
+        <p>The trick is to let the player do the work. SID-Wizard reads the next orderlist entry only when a pattern ends, so changing its position bytes queues the jump, and the playing pattern finishes first. Position -1 is just $FF: the player's own <code>iny</code> wraps it to 0, the song start.</p>
+        <p>F3 uses SID-Wizard's own self-modifying pattern loop: the player's <code>LDY SEQPOS,X</code> becomes <code>JMP PTNPLAY</code>, and the scope sprite turns green. F1 puts the instruction back, turns the scope purple, and sends a MIDI start out.</p>
+      </section>
+    </div>
+
+    <div class="split">
+      <section class="main stack" style="flex-basis:560px">
+        <h2 class="c"><span class="addr">$40</span> ON THE RECORD</h2>
+        <blockquote>The anarkiwi fork polls MIDI each frame; the M64 fork uses Vessel's NMI-on-MIDI-clock for tighter sync.</blockquote>
+        <p class="small dim">From the <a href="https://github.com/anarkiwi/vessel">Vessel README</a>, which lists M64 SID Wizard as a supported app. The Vessel repo also documents its protocol in <a href="https://github.com/anarkiwi/vessel/blob/main/test/sidwizard/PROTOCOL.md">test/sidwizard/PROTOCOL.md</a>, and its firmware tests pin the behaviour this code depends on.</p>
+      </section>
+      <section class="side stack" style="flex-basis:560px">
+        <h2 class="c"><span class="addr">$50</span> TIMELINE</h2>
+        <div class="gutter">
+          <div><span class="n">07</span><span class="k">JUL 2021</span><span>fork from anarkiwi's Vessel port; VESSEL theme; SYNC MODE in the menu</span></div>
+          <div><span class="n">08</span><span class="k">AUG 2021</span><span>"first FULLY working NMI SYNC", with sound</span></div>
+          <div><span class="n">09</span><span class="k">SEP 2021</span><span>status window moves into the editor; 1.0.0 NMI SYNC</span></div>
+          <div><span class="n">10</span><span class="k">OCT 2021</span><span>waits for MIDI start, so all devices begin together</span></div>
+          <div><span class="n">04</span><span class="k">APR 2023</span><span>the live version: orderlist moves, F3 hold, F1 continue, V for Vessel</span></div>
+        </div>
+        <p class="small dim">Built on SID-Wizard 1.8.7 by Hermit (Mihaly Horvath) and the Vessel port by anarkiwi. The player itself is untouched.</p>
+      </section>
+    </div>
+  </main>
+
+  <div class="bar bottom">
+    <span><span class="key">ESC</span> BACK</span>
+    <span>PROJECT 2 OF 5</span>
+  </div>
+  <script src="../diskmag.js"></script>
+</body>
+</html>
