@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Endstation: a C64 SID player in 6502 assembly by m64 (as Mario64), the end part of the Fantastic 4 Cracking Group demo at BCC#10, 2015. Scroller, sprites and logos move to the beat by reading SID-Wizard's player variables.">
+  <meta property="og:title" content="m64.io: ENDSTATION">
+  <meta property="og:description" content="A C64 SID player in 6502 assembly, synced to the beat. The end part of a BCC#10 demo, 2015.">
+  <meta property="og:image" content="https://m64.io/endstation/img/endstation-loop.jpg">
+  <meta property="og:type" content="website">
+  <title>m64.io: ENDSTATION</title>
+  <link rel="preload" href="../fonts/C64_Pro_Mono-STYLE.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../diskmag.css">
+  <link rel="icon" href="/favicon.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <style>
+    .media { display: block; width: 100%; height: auto; outline: 1px solid var(--line); outline-offset: -1px; background: var(--void); }
+    .regs { margin: 0; font-family: var(--mono); font-size: 12px; line-height: 20px; color: var(--ink); white-space: pre; overflow-x: auto; }
+    .regs-head { font-family: var(--mono); font-size: 12px; line-height: 20px; color: var(--dim); white-space: pre; overflow-x: auto; margin: 0; }
+    .deck { flex-direction: column; gap: 16px; }
+  </style>
+</head>
+<body data-esc="../code/">
+  <div class="bar top">
+    <span><a href="../"><span class="pink">M64.IO</span></a> :: <a href="../code/">06 C64 CODE</a> :: ENDSTATION</span>
+    <a href="../code/">◂ BACK</a>
+  </div>
+
+  <main>
+    <div class="split">
+      <section class="main player" aria-label="Endstation running" style="flex-basis:656px">
+        <div class="head"><span><span class="pink">▶ RUN </span><span class="bright">SYS 4096</span></span></div>
+        <video class="media" src="img/endstation-loop.mp4" poster="img/endstation-loop.jpg" width="1438" height="1084" autoplay muted loop playsinline aria-label="Endstation running on a C64: the M64 logo, channel lamps, song position in hex, bouncing sprites and the scroller"></video>
+        <div class="transport"><span>Endstation running, from the GIF in the repo. Hit play on the tune below to hear it.</span><span class="grow"></span><a href="https://www.youtube.com/watch?v=Qvsqxakr1Zg" class="dim">full video ↗</a></div>
+        <div class="gutter" style="margin-top:16px">
+          <div><span class="n">00</span><span class="k">BEAT</span><span>every frame it reads SID-Wizard's player variables: when a voice's byte changes, that voice just hit a new note</span></div>
+          <div><span class="n">01</span><span class="k">JOLT</span><span>a hit on voice 1 kicks the logo 4 steps and the sprites 3 extra steps</span></div>
+          <div><span class="n">02</span><span class="k">SCROLL</span><span>on the hit frame the scroller runs at double speed</span></div>
+          <div><span class="n">03</span><span class="k">LAMPS</span><span>three channel lamps light up as the voices trigger</span></div>
+          <div><span class="n">04</span><span class="k">TIMELINE</span><span>the song position is the script: no separate timeline</span></div>
+          <div><span class="n">05</span><span class="k">HEX</span><span>song position and the three current patterns, live on screen</span></div>
+        </div>
+      </section>
+      <section class="side" style="flex-basis:480px">
+        <div class="stack" style="gap:8px">
+          <p class="kicker">PROJECT 06.00</p>
+          <h1 class="c">ENDSTATION</h1>
+        </div>
+        <p class="lead">A SID PLAYER THAT DANCES TO ITS OWN TUNE.</p>
+        <p>The end part of "From Berlin to Paris and back", the Fantastic 4 Cracking Group entry at BCC#10, 2015. It came 4th, and the music got a lot of praise. I wrote the tune in SID-Wizard and the player around it in 6502 assembly, released as Mario64.</p>
+        <p>It was one of my first C64 programs since childhood, written in CBM PRG Studio, an all-in-one C64 assembler with charset and sprite editors. The scrolltext says it best: <span class="bright">"so i have coded a new player for my music. and tried to make some fancy sync of the gfx and music playing"</span>.</p>
+        <div class="chips">
+          <span class="chip amber">BCC#10 · 4TH</span>
+          <span class="chip">2015</span>
+          <span class="chip">6502</span>
+          <span class="chip">SID-Wizard</span>
+        </div>
+        <div class="btns">
+          <a class="btn play" href="https://github.com/M64GitHub/c64_endstation">[ SOURCE ]</a>
+          <a class="btn" href="https://csdb.dk/release/?id=145600">[ CSDB ]</a>
+          <a class="btn" href="https://www.pouet.net/prod.php?which=66993">[ POUET ]</a>
+        </div>
+      </section>
+    </div>
+
+    <div class="split">
+      <section class="side stack" style="flex-basis:420px">
+        <h2 class="c"><span class="addr">$10</span> THE TUNE</h2>
+        <div class="dir" data-aplayer="#aplayer"><div class="wide"><div class="pad">0 <span class="rev">"ENDSTATION      "<span class="id"> M64</span></span></div><button type="button" data-id="endstation" data-src="endstation.mp3" data-name="ENDSTATION" data-len="2:37" data-n="1" data-album="Endstation — BCC#10" data-artist="Mario64" data-note="end part music, From Berlin to Paris and back, BCC#10 2015" data-credit="written in SID-Wizard; rendered from the .sid with zigreSID: the 19 s intro, then the 65 s loop twice" data-type="SID" data-tc="amber" data-hex="03C3  D6 B9 00 0A 81 0F FC ED 15 00 09 41 00 CC 7B 05 00 08 41 00 FB 00 10 C6 1F
+03C4  38 09 00 0A 41 0F FC ED 15 18 09 41 00 CC 7B 05 00 08 41 00 FB 00 12 C6 1F
+03C5  36 08 00 0A 40 0F FC ED 15 30 09 41 00 CC 7B 05 00 08 41 00 FB 00 14 C6 1F
+03C6  E8 06 00 0A 40 0F FC F6 0A 48 09 41 00 CC 7B 05 00 08 41 00 FB 00 16 C6 1F
+03C7  CE 05 00 0A 40 0F FC F6 0A 60 09 60 00 CC 7B 05 00 08 61 00 FB 00 18 C6 1F
+03C8  5E 01 00 0A 40 0F FC 1A 0B 78 09 60 00 CC 7B 05 00 08 61 00 FB 00 1A C6 1F
+03C9  BD 02 00 0A 40 0F FC 3E 0B 90 09 60 00 CC 7B 05 00 08 61 00 FB 00 1C C6 1F
+03CA  BE 02 00 0A 40 0F FC ED 15 A8 09 40 00 CC 7B 05 00 08 61 00 FB 00 1E C6 1F
+03CB  BE 02 00 0A 40 0F FC C9 15 C0 09 40 00 CC 84 06 00 08 61 00 FB 00 20 C6 1F
+03CC  BE 02 00 0A 40 0F FC C9 15 C0 09 40 0F 00 36 08 00 08 61 00 FB 00 20 C6 1F"><span class="b">17</span><span>"ENDSTATION"</span><span class="amber">SID</span></button>
+</div><div class="pad">647 BLOCKS FREE.</div><div class="pad">READY.
+<span class="cursor"></span></div></div>
+        <p class="small dim">The .sid is in the repo: endp0062.sid, "END PART 006" by M64.</p>
+      </section>
+      <section class="main player" id="aplayer" aria-label="Audio player" style="flex-basis:716px">
+        <div class="head"><span><span class="pink" data-f="state">▶ LOADED </span><span class="bright" data-f="name">ENDSTATION</span></span><span data-f="type" class="amber">SID</span></div>
+        <div class="deck">
+<pre class="regs-head" aria-hidden="true">      VOICE 1              VOICE 2              VOICE 3              FILTER+VOL
+FRAME FL FH PL PH CT AD SR FL FH PL PH CT AD SR FL FH PL PH CT AD SR CL CH RF MV</pre>
+<pre class="regs" data-f="hex" aria-label="SID register frames from Endstation">03C3  D6 B9 00 0A 81 0F FC ED 15 00 09 41 00 CC 7B 05 00 08 41 00 FB 00 10 C6 1F
+03C4  38 09 00 0A 41 0F FC ED 15 18 09 41 00 CC 7B 05 00 08 41 00 FB 00 12 C6 1F
+03C5  36 08 00 0A 40 0F FC ED 15 30 09 41 00 CC 7B 05 00 08 41 00 FB 00 14 C6 1F
+03C6  E8 06 00 0A 40 0F FC F6 0A 48 09 41 00 CC 7B 05 00 08 41 00 FB 00 16 C6 1F
+03C7  CE 05 00 0A 40 0F FC F6 0A 60 09 60 00 CC 7B 05 00 08 61 00 FB 00 18 C6 1F
+03C8  5E 01 00 0A 40 0F FC 1A 0B 78 09 60 00 CC 7B 05 00 08 61 00 FB 00 1A C6 1F
+03C9  BD 02 00 0A 40 0F FC 3E 0B 90 09 60 00 CC 7B 05 00 08 61 00 FB 00 1C C6 1F
+03CA  BE 02 00 0A 40 0F FC ED 15 A8 09 40 00 CC 7B 05 00 08 61 00 FB 00 1E C6 1F
+03CB  BE 02 00 0A 40 0F FC C9 15 C0 09 40 00 CC 84 06 00 08 61 00 FB 00 20 C6 1F
+03CC  BE 02 00 0A 40 0F FC C9 15 C0 09 40 0F 00 36 08 00 08 61 00 FB 00 20 C6 1F</pre>
+          <div class="deck-info">
+            <p class="dim">TRACK <span class="bright" data-f="n">1/1</span> · <span data-f="note"></span></p>
+            <p data-f="credit"></p>
+            <p class="dim">TIME <span class="bright" data-f="pos">0:00</span> / <span data-f="len">2:37</span> · <span data-f="album"></span></p>
+          </div>
+        </div>
+        <div class="seek" role="slider" aria-label="Position" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+        <div class="btns" style="margin-top:16px">
+          <button type="button" class="btn" data-a="prev" aria-label="Previous track" hidden>[ ◂◂ ]</button>
+          <button type="button" class="btn play" data-a="play">[ PLAY ]</button>
+          <button type="button" class="btn" data-a="next" aria-label="Next track" hidden>[ ▸▸ ]</button>
+        </div>
+        <p class="small dim" style="margin-top:16px">Above: the 10 frames where the loop begins, frame $03C3, 1/5 of a second. Voice 1 is the kick: one frame of noise (CT 81), then a pulse wave diving in pitch.</p>
+        <audio preload="none"></audio>
+      </section>
+    </div>
+
+    <div class="split">
+      <section class="main stack" style="flex-basis:560px">
+        <h2 class="c"><span class="addr">$20</span> THE SYNC</h2>
+<pre class="code">SWVARS = INIT_SOUND+$21   <span class="dim">; SID-Wizard's player variables</span>
+
+        lda SWVARS+1       <span class="dim">; voice 1's byte</span>
+        cmp last1          <span class="dim">; same as last frame?</span>
+        bne @hit           <span class="dim">; no: a new note, the beat</span>
+        ...
+@hit    sta last1
+        jsr logo_scroll_lr <span class="dim">; kick the logo, 4 steps</span>
+        ...
+        jsr move_sprites   <span class="dim">; and the sprites, 3 more</span></pre>
+        <p class="small dim">The player sits at $4000 and keeps its state at $4021: tempo counters, song position, current patterns. Endstation just reads them, every frame.</p>
+      </section>
+      <section class="side stack" style="flex-basis:560px">
+        <h2 class="c"><span class="addr">$30</span> THE SCRIPT</h2>
+        <div class="gutter">
+          <div><span class="n">00</span><span class="k">POS 00</span><span>logo, lamps, raster bars, the bouncing sprites</span></div>
+          <div><span class="n">04</span><span class="k">POS 04</span><span>the scroller starts, and the beat jolts begin</span></div>
+          <div><span class="n">06</span><span class="k">POS 06</span><span>the title starts its colour fade</span></div>
+          <div><span class="n">08</span><span class="k">POS 08</span><span>a second set of sprites joins</span></div>
+          <div><span class="n">0A</span><span class="k">POS 0A</span><span>the A4 sprite cycles its colours</span></div>
+        </div>
+        <p class="small dim">Each part waits for a song position (SWVARS+34). All of it runs in one raster interrupt: the top half at line $12, then it waits for line 226 to split the screen for the smooth-scrolling text. Characters animate the cheap way: a bit rotates through a byte of the charset itself, every frame.</p>
+      </section>
+    </div>
+  </main>
+
+  <div class="bar bottom">
+    <span><span class="key">ESC</span> BACK</span>
+    <span>PROJECT 1 OF 5</span>
+  </div>
+  <script src="../diskmag.js"></script>
+</body>
+</html>
