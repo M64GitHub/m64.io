@@ -48,15 +48,22 @@
         <p>SID-Wizard is Hermit's native C64 music tracker. Vessel is anarkiwi's MIDI interface for the user port, and anarkiwi ported SID-Wizard 1.8.7 to it. What was missing for playing live: following the clock of the rest of the gear.</p>
         <p>So I rewrote how it plays. In sync mode the raster interrupt is switched off and the player runs in an NMI that Vessel fires on every MIDI clock. The editor keeps running beside it, with a status window I added where the instrument editor used to be. On top come the controls a live set needs.</p>
         <div class="chips">
-          <span class="chip amber">2021-2023</span>
+          <span class="chip amber">2021-2026</span>
           <span class="chip">6502</span>
           <span class="chip">64tass</span>
           <span class="chip">~1,250 lines</span>
         </div>
         <div class="btns">
-          <a class="btn play" href="https://github.com/M64GitHub/sid-wizard-vessel">[ SOURCE ]</a>
+          <a class="btn play" href="https://github.com/M64GitHub/sid-wizard-vessel/releases/download/sw-live-1.1.0/sid-wizard-vessel-live-1.1.0.zip">[ DOWNLOAD ]</a>
+          <a class="btn" href="https://github.com/M64GitHub/sid-wizard-vessel">[ SOURCE ]</a>
           <a class="btn" href="https://github.com/M64GitHub/sid-wizard">[ 2021 HISTORY ]</a>
         </div>
+        <div class="gutter">
+          <div><span class="n">00</span><span class="k">ZIP</span><span><a href="https://github.com/M64GitHub/sid-wizard-vessel/releases/download/sw-live-1.1.0/sid-wizard-vessel-live-1.1.0.zip">everything</a>: the editor, a KERNAL-load version, three disks · 213 KB</span></div>
+          <div><span class="n">01</span><span class="k">D64</span><span><a href="https://github.com/M64GitHub/sid-wizard-vessel/releases/download/sw-live-1.1.0/SID-Wizard-Vessel-1.8-disk1.d64">disk 1</a>: editor, SID-Maker, manual, example tunes · 171 KB</span></div>
+          <div><span class="n">02</span><span class="k">PRG</span><span><a href="https://github.com/M64GitHub/sid-wizard-vessel/releases/download/sw-live-1.1.0/SID-Wizard-Vessel-1.8.prg">the editor</a> alone · 29 KB</span></div>
+        </div>
+        <p class="small dim">Release 1.1.0, December 2026. From disk 1: <code style="white-space:nowrap">LOAD"SW-VESSEL-LIVE",8</code> and <code>RUN</code>. Sync mode needs a <a href="https://github.com/anarkiwi/vessel">Vessel</a> on the user port. Step by step, with screenshots: the <a href="https://github.com/M64GitHub/sid-wizard-vessel/blob/master/docs/live-manual.md">live manual</a>. All versions: <a href="https://github.com/M64GitHub/sid-wizard-vessel/releases">releases</a>.</p>
       </section>
     </div>
 
@@ -129,6 +136,7 @@
           <div><span class="n">09</span><span class="k">SEP 2021</span><span>status window moves into the editor; 1.0.0 NMI SYNC</span></div>
           <div><span class="n">10</span><span class="k">OCT 2021</span><span>waits for MIDI start, so all devices begin together</span></div>
           <div><span class="n">04</span><span class="k">APR 2023</span><span>the live version: orderlist moves, F3 hold, F1 continue, V for Vessel</span></div>
+          <div><span class="n">12</span><span class="k">DEC 2026</span><span>released as 1.1.0: new splash and header, a live manual, testing in VICE, a reproducible build; the sync engine is byte for byte the 2023 one</span></div>
         </div>
         <p class="small dim">Built on SID-Wizard 1.8.7 by Hermit (Mihaly Horvath) and the Vessel port by anarkiwi. The player itself is untouched.</p>
       </section>
