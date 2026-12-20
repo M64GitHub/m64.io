@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="lsdj-album turns LSDj songs into a stand-alone Game Boy album ROM with your logo and a music visualizer. Play KRAMPUSTANZZ, m64's live-act track, as a ROM right in the browser.">
+  <meta name="description" content="lsdj-album turns LSDj songs into a stand-alone Game Boy album ROM with your logo and five demoscene-style visualizer scenes. Play KRAMPUSTANZZ, m64's live-act track, as a ROM right in the browser.">
   <meta property="og:title" content="m64.io: LSDJ-ALBUM">
   <meta property="og:description" content="LSDj songs as a stand-alone Game Boy album ROM. Play KRAMPUSTANZZ in the browser.">
   <meta property="og:image" content="https://m64.io/lsdj-album/img/rom-screen.png">
@@ -26,6 +26,7 @@
     .pad { display: flex; gap: 8px; }
     .pad button { all: unset; cursor: pointer; font-family: var(--c64); -webkit-font-smoothing: none; font-size: 16px; line-height: 40px; min-width: 40px; text-align: center; padding: 0 8px; border: 1px solid var(--line); color: var(--ink); touch-action: none; user-select: none; }
     .pad button.ab { background: var(--row); color: var(--bright); }
+    .pad button.dir { font-size: 24px; }
     .pad button.down, .pad button:active { background: var(--cursor); color: var(--cursor-ink); }
     .gb input[type=range] { accent-color: var(--pink); width: 120px; }
     .media { display: block; width: 100%; height: auto; outline: 1px solid var(--line); outline-offset: -1px; }
@@ -47,13 +48,21 @@
             <canvas width="160" height="144" aria-label="Game Boy screen"></canvas>
           </div>
           <div class="row">
-            <div class="pad" aria-label="D-pad and buttons">
-              <button type="button" data-joy="SELECT" aria-label="Select">SEL</button>
-              <button type="button" data-joy="START" aria-label="Start">STA</button>
+            <div class="pad" aria-label="D-pad">
+              <button type="button" class="dir" data-joy="LEFT" aria-label="Left">◂</button>
+              <button type="button" class="dir" data-joy="UP" aria-label="Up">▴</button>
+              <button type="button" class="dir" data-joy="DOWN" aria-label="Down">▾</button>
+              <button type="button" class="dir" data-joy="RIGHT" aria-label="Right">▸</button>
             </div>
             <div class="pad">
               <button type="button" class="ab" data-joy="B" aria-label="B">B</button>
               <button type="button" class="ab" data-joy="A" aria-label="A">A</button>
+            </div>
+          </div>
+          <div class="row" style="justify-content:center">
+            <div class="pad" aria-label="Select and Start">
+              <button type="button" data-joy="SELECT" aria-label="Select">SEL</button>
+              <button type="button" data-joy="START" aria-label="Start">STA</button>
             </div>
           </div>
           <div class="row">
@@ -61,7 +70,7 @@
             <label class="small dim">VOL <input type="range" min="0" max="100" value="50" aria-label="Volume"></label>
           </div>
         </div>
-        <p class="small dim">A real Game Boy ROM, running in <a href="https://github.com/binji/binjgb">binjgb</a>, a Game Boy emulator compiled to WebAssembly. Nothing loads until you press power. Keys: <code>X</code> = A, <code>Z</code> = B.</p>
+        <p class="small dim">A real Game Boy ROM, running in <a href="https://github.com/binji/binjgb">binjgb</a>, a Game Boy emulator compiled to WebAssembly. Nothing loads until you press power. Keys: arrows = D-pad, <code>X</code> = A, <code>Z</code> = B, <code>Backspace</code> = SELECT.</p>
       </section>
 
       <section class="side" style="flex-basis:520px">
@@ -70,7 +79,7 @@
           <h1 class="c">LSDJ-ALBUM</h1>
         </div>
         <p class="lead">YOUR LSDJ SONGS AS A GAME BOY ALBUM ROM.</p>
-        <p>Your logo, your song names, a visualizer, and your songs playing exactly as LSDj plays them: on a real Game Boy, a flash cart or an emulator. What's on the left is <span class="bright">KRAMPUSTANZZ</span>, the closer of my live act, as a ROM: <a href="../music/#krampustanzz">the same track as the video</a>, recorded from LSDj itself.</p>
+        <p>Your logo, your song names, five demoscene-style visualizer scenes, and your songs playing exactly as LSDj plays them, down to the CPU cycle: on a real Game Boy, a flash cart or an emulator. What's on the left is <span class="bright">KRAMPUSTANZZ</span>, the closer of my live act, as a ROM: <a href="../music/#krampustanzz">the same track as the video</a>, recorded from LSDj itself.</p>
         <div class="chips">
           <span class="chip amber">LSDj 9.x</span>
           <span class="chip">RGBDS · lsdpack</span>
@@ -81,37 +90,57 @@
           <a class="btn play" href="krampustanzz.gb" download>[ DOWNLOAD ROM ]</a>
           <a class="btn" href="https://github.com/M64GitHub/lsdj-album">[ SOURCE ]</a>
           <a class="btn" href="../music/#krampustanzz">[ VIDEO ]</a>
+          <a class="btn" href="../posts/the-ghost-in-the-bass/">[ BLOG POST ]</a>
         </div>
         <div class="gutter">
-          <div><span class="n">00</span><span class="k">ROM</span><span>krampustanzz.gb · 2 MB · 15:24 of music</span></div>
-          <div><span class="n">01</span><span class="k">SOUND</span><span>LSDj's own register writes, replayed 360 times a second</span></div>
-          <div><span class="n">02</span><span class="k">METERS</span><span>PU1 · PU2 · WAV · NOI, from what the player sends to the chip</span></div>
-          <div><span class="n">03</span><span class="k">PADS</span><span>A next song, B previous; songs move on by themselves</span></div>
+          <div><span class="n">00</span><span class="k">ROM</span><span>krampustanzz.gb · 4 MB · 15:24 of music</span></div>
+          <div><span class="n">01</span><span class="k">SOUND</span><span>LSDj's own register writes, each at the cycle LSDj wrote it</span></div>
+          <div><span class="n">02</span><span class="k">SCENES</span><span>five visualizer scenes, driven by what the player sends to the chip</span></div>
+          <div><span class="n">03</span><span class="k">PADS</span><span>B / DOWN next scene, UP previous; SELECT scenes change by themselves; A / RIGHT next song, LEFT previous</span></div>
         </div>
       </section>
     </div>
 
     <div class="split">
+      <section class="main stack" style="flex-basis:560px" aria-label="The five scenes">
+        <div class="gb"><div class="lcd"><img src="img/scenes.gif" alt="The five scenes of the KRAMPUSTANZZ ROM, four seconds each: classic, scope, spectrum, sunset, cracktro" width="320" height="288" loading="lazy"></div></div>
+        <p class="small dim">The five scenes, four seconds each, recorded from the ROM above.</p>
+      </section>
       <section class="side stack" style="flex-basis:560px">
-        <h2 class="c"><span class="addr">$10</span> HOW IT WORKS</h2>
+        <h2 class="c"><span class="addr">$10</span> FIVE SCENES</h2>
         <div class="gutter terms">
-          <div><span class="n">01</span><span class="k">RECORD</span><span>lsdpack runs LSDj in an emulator, loads each song through LSDj's own menus, presses START and logs every write to the sound registers</span></div>
-          <div><span class="n">02</span><span class="k">PACK</span><span>the log becomes assembly source, packed into ROM banks: about 1.5 KB per second of music</span></div>
-          <div><span class="n">03</span><span class="k">PLAY</span><span>the player replays one step per timer interrupt, 360 times a second, the rate LSDj runs at on a DMG</span></div>
-          <div><span class="n">04</span><span class="k">SCREEN</span><span>logo, song name and visualizer, drawn into RAM and copied to video memory during vertical blank</span></div>
+          <div><span class="n">01</span><span class="k">CLASSIC</span><span>the logo, LED meters per channel and a scrolling waveform; now and then the logo sways and wobbles</span></div>
+          <div><span class="n">02</span><span class="k">SCOPE</span><span>the logo flies a figure of eight over the stars; four squares for PU1, PU2, WAV and NOI grow with their channels</span></div>
+          <div><span class="n">03</span><span class="k">SPECTRUM</span><span>20 bars from the notes the channels play, falling peaks and a rippling reflection</span></div>
+          <div><span class="n">04</span><span class="k">SUNSET</span><span>a striped sun over a perspective grid that runs faster when the music gets louder</span></div>
+          <div><span class="n">05</span><span class="k">CRACKTRO</span><span>copper bars, one per channel, behind a tech-tech logo, and a big scroller with a reflection</span></div>
+        </div>
+        <p class="small dim">Demoscene effects on a Game Boy: every scanline gets its own scroll position, palette and tile bank, so tech-tech, copper bars and mirrors are just tables. The stars are sprites. In this ROM the scenes change every 30 seconds; SELECT stops and starts that.</p>
+      </section>
+    </div>
+
+    <div class="split">
+      <section class="side stack" style="flex-basis:560px">
+        <h2 class="c"><span class="addr">$20</span> HOW IT WORKS</h2>
+        <div class="gutter terms">
+          <div><span class="n">01</span><span class="k">RECORD</span><span>lsdpack runs LSDj in an emulator, loads each song through LSDj's own menus, presses START and logs every write to the sound registers, with the CPU cycle it happened at</span></div>
+          <div><span class="n">02</span><span class="k">PACK</span><span>lsdj-album's packer turns the log into groups of writes with their times, each waveform stored once: about 2.9 KB per second of music here</span></div>
+          <div><span class="n">03</span><span class="k">PLAY</span><span>the player schedules each group of writes with the timer at LSDj's own time (64-cycle steps), and puts every note trigger and pitch change on LSDj's exact CPU cycle</span></div>
+          <div><span class="n">04</span><span class="k">SCREEN</span><span>the scenes run on a raster interrupt beside the music; the music never waits for the graphics</span></div>
         </div>
       </section>
       <section class="main stack" style="flex-basis:560px">
-        <h2 class="c"><span class="addr">$20</span> THE FIX</h2>
+        <h2 class="c"><span class="addr">$30</span> THE FIX</h2>
         <p>lsdpack marked each step of LSDj's sound engine on the LCD interrupt. But <span class="bright">LSDj 9.x runs its sound engine from the timer interrupt</span>: measured with LSDj 9.3.9, there are no LCD interrupts at all, and 360 timer interrupts a second. So the recordings had no steps and played back as one burst.</p>
         <p>My <a href="https://github.com/M64GitHub/lsdpack">lsdpack fork</a> adds <code>-t</code>, steps on the timer interrupt, and <code>-l</code>, to cut a song after a set time. That's how KRAMPUSTANZZ got here: it has no end marker, so it was cut at 15:24, the length of the live set.</p>
+        <p>Then a bass started to sound wrong. lsdpack's player writes a whole step of LSDj's sound engine at once and loses when inside the step each channel was written. With two channels on the same note, you hear that. My ears found it; Claude (Anthropic) measured it and wrote lsdj-album <span class="bright">its own packer and player</span>, which write every register when LSDj wrote it. The whole hunt is a blog post: <a href="../posts/the-ghost-in-the-bass/">The ghost in the bass</a>.</p>
         <p class="small dim">The visualizer even follows LSDj's soft envelopes, which rewrite the envelope register while a note plays: a DMG quirk known as zombie mode.</p>
       </section>
     </div>
 
     <div class="split">
       <section class="side stack" style="flex-basis:560px">
-        <h2 class="c"><span class="addr">$30</span> MAKE YOURS</h2>
+        <h2 class="c"><span class="addr">$40</span> MAKE YOURS</h2>
 <pre class="code">brew install rgbds cmake
 git clone --recursive https://github.com/M64GitHub/lsdj-album
 cd lsdj-album
@@ -120,7 +149,7 @@ make SAVE=path/to/lsdj TITLE="MY ALBUM"</pre>
         <p class="small dim"><code>SAVE</code> is your LSDj ROM and save without the extension. Every song needs an <code>HFF</code> where it ends, or a <code>LENGTH</code> in seconds. Your <code>.gb</code> and <code>.sav</code> are never modified. Any small PNG becomes the logo, scaled up and reduced to the Game Boy's four shades.</p>
       </section>
       <section class="main stack" style="flex-basis:560px">
-        <h2 class="c"><span class="addr">$40</span> THE CARTRIDGE</h2>
+        <h2 class="c"><span class="addr">$50</span> THE CARTRIDGE</h2>
 <pre class="c amber" aria-hidden="true" style="font-size:16px;line-height:16px;margin:0">┌────────────────────┐
 │ M64                │
 │  ┌──────────────┐  │
@@ -133,7 +162,7 @@ make SAVE=path/to/lsdj TITLE="MY ALBUM"</pre>
       </section>
     </div>
 
-    <p class="small dim">Built on <a href="https://www.littlesounddj.com">LSDj</a> and <a href="https://github.com/jkotlinski/lsdpack">lsdpack</a> by Johan Kotlinski, Gambatte by Sindre Aamås, RGBDS by the gbdev community. In-browser emulator: <a href="https://github.com/binji/binjgb">binjgb</a> by Ben Smith (<a href="emu/LICENSE-binjgb.txt">MIT</a>). The ROM contains no LSDj code: only the recorded register writes and lsdpack's player.</p>
+    <p class="small dim">Built on <a href="https://www.littlesounddj.com">LSDj</a> and <a href="https://github.com/jkotlinski/lsdpack">lsdpack</a> by Johan Kotlinski, Gambatte by Sindre Aamås, RGBDS by the gbdev community. In-browser emulator: <a href="https://github.com/binji/binjgb">binjgb</a> by Ben Smith (<a href="emu/LICENSE-binjgb.txt">MIT</a>). The ROM contains no LSDj code: only the recorded register writes and lsdj-album's own player.</p>
   </main>
 
   <div class="bar bottom">
