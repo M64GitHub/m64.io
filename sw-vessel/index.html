@@ -55,15 +55,16 @@
         </div>
         <div class="btns">
           <a class="btn play" href="https://github.com/M64GitHub/sid-wizard-vessel/releases/download/sw-live-1.1.0/sid-wizard-vessel-live-1.1.0.zip">[ DOWNLOAD ]</a>
+          <a class="btn" href="https://github.com/M64GitHub/sid-wizard-vessel/blob/master/docs/live-manual.md">[ MANUAL ]</a>
           <a class="btn" href="https://github.com/M64GitHub/sid-wizard-vessel">[ SOURCE ]</a>
-          <a class="btn" href="https://github.com/M64GitHub/sid-wizard">[ 2021 HISTORY ]</a>
+          <a class="btn" href="https://github.com/M64GitHub/sid-wizard">[ 2021 FORK ]</a>
         </div>
         <div class="gutter">
           <div><span class="n">00</span><span class="k">ZIP</span><span><a href="https://github.com/M64GitHub/sid-wizard-vessel/releases/download/sw-live-1.1.0/sid-wizard-vessel-live-1.1.0.zip">everything</a>: the editor, a KERNAL-load version, three disks · 213 KB</span></div>
           <div><span class="n">01</span><span class="k">D64</span><span><a href="https://github.com/M64GitHub/sid-wizard-vessel/releases/download/sw-live-1.1.0/SID-Wizard-Vessel-1.8-disk1.d64">disk 1</a>: editor, SID-Maker, manual, example tunes · 171 KB</span></div>
           <div><span class="n">02</span><span class="k">PRG</span><span><a href="https://github.com/M64GitHub/sid-wizard-vessel/releases/download/sw-live-1.1.0/SID-Wizard-Vessel-1.8.prg">the editor</a> alone · 29 KB</span></div>
         </div>
-        <p class="small dim">Release 1.1.0, December 2026. From disk 1: <code style="white-space:nowrap">LOAD"SW-VESSEL-LIVE",8</code> and <code>RUN</code>. Sync mode needs a <a href="https://github.com/anarkiwi/vessel">Vessel</a> on the user port. Step by step, with screenshots: the <a href="https://github.com/M64GitHub/sid-wizard-vessel/blob/master/docs/live-manual.md">live manual</a>. All versions: <a href="https://github.com/M64GitHub/sid-wizard-vessel/releases">releases</a>.</p>
+        <p class="small dim">Release 1.1.0, December 2026. From disk 1: <code style="white-space:nowrap">LOAD"SW-VESSEL-LIVE",8</code> and <code>RUN</code>. Sync mode needs a <a href="https://github.com/anarkiwi/vessel">Vessel</a> on the user port; without one, try it in VICE with a fake MIDI clock: <a href="https://github.com/M64GitHub/sid-wizard-vessel/blob/master/docs/testing-in-vice.md">testing in VICE</a>. Build it yourself, byte for byte the release: <a href="https://github.com/M64GitHub/sid-wizard-vessel/blob/master/docs/building.md">building</a>. All versions: <a href="https://github.com/M64GitHub/sid-wizard-vessel/releases">releases</a>.</p>
       </section>
     </div>
 
@@ -106,6 +107,7 @@
           <div><span class="n">02</span><span class="k">125 BPM</span><span>24 × 125 / 60 = 50 clocks a second: exactly the PAL frame rate, so tunes sound as written</span></div>
           <div><span class="n">03</span><span class="k">SAFE</span><span>the handler always leaves the port in output mode, so a MIDI byte the editor is sending survives an NMI landing mid-send</span></div>
         </div>
+        <p class="small dim">The whole story with code, from entering sync mode to where the code lives in memory: <a href="https://github.com/M64GitHub/sid-wizard-vessel/blob/master/docs/how-it-works.md">how it works</a>.</p>
       </section>
       <section class="side stack" style="flex-basis:560px">
         <h2 class="c"><span class="addr">$30</span> LIVE CONTROLS</h2>
@@ -119,6 +121,7 @@
         rts</pre>
         <p>The trick is to let the player do the work. SID-Wizard reads the next orderlist entry only when a pattern ends, so changing its position bytes queues the jump, and the playing pattern finishes first. Position -1 is just $FF: the player's own <code>iny</code> wraps it to 0, the song start.</p>
         <p>F3 uses SID-Wizard's own self-modifying pattern loop: the player's <code>LDY SEQPOS,X</code> becomes <code>JMP PTNPLAY</code>, and the scope sprite turns green. F1 puts the instruction back, turns the scope purple, and sends a MIDI start out.</p>
+        <p class="small dim">Every step on stage, with screenshots, from loading the tune to stopping and starting again: the <a href="https://github.com/M64GitHub/sid-wizard-vessel/blob/master/docs/live-manual.md">live manual</a>.</p>
       </section>
     </div>
 
