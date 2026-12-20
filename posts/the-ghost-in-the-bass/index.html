@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="keywords" content="lsdj, game boy, chiptune, lsdpack, assembly, audio">
+  <meta name="description" content="LSDj songs as a Game Boy ROM, a bass that sounded wrong for five seconds, and a player that replays LSDj to the CPU cycle.">
+  <title>The ghost in the bass</title>
+  <meta property="og:title" content="The ghost in the bass">
+  <meta property="og:description" content="LSDj songs as a Game Boy ROM, a bass that sounded wrong for five seconds, and a player that replays LSDj to the CPU cycle.">
+  <meta property="og:image" content="https://m64.io/posts/the-ghost-in-the-bass/img/waves.png">
+  <meta property="og:type" content="article">
+  <link rel="preload" href="../../fonts/C64_Pro_Mono-STYLE.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../article-style.css">
+  <link rel="stylesheet" href="post.css">
+  <link rel="icon" href="/favicon.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body data-esc="../">
+  <div class="bar top">
+    <span><a href="../../"><span class="pink">M64.IO</span></a> :: <a href="../">BLOG</a></span>
+    <a href="../">◂ POSTS</a>
+  </div>
+  <div class="container single">
+    <main class="article-content">
+      <div class="article-tags">
+        <span class="tag">#lsdj</span> <span class="tag">#gameboy</span> <span class="tag">#chiptune</span> <span class="tag">#asm</span>
+      </div>
+      <h1 id="the-ghost-in-the-bass">The ghost in the bass</h1>
+      <p><strong>LSDj songs as a Game Boy ROM, a bass that sounded wrong for five seconds, and a player that replays LSDj to the CPU cycle.</strong></p>
+      <div class="article-byline">m64 and Claude, 2026.12.20</div>
+<div class="toc"><div class="hd"><span>ROW</span><span>CONTENTS</span></div><a href="#s00"><span>$00</span><span>Listen first</span></a><a href="#s10"><span>$10</span><span>A glitch at 0:49</span></a><a href="#s20"><span>$20</span><span>Wrong suspects</span></a><a href="#s30"><span>$30</span><span>It's the pair</span></a><a href="#s40"><span>$40</span><span>Clue 1: how LSDj changes a waveform</span></a><a href="#s50"><span>$50</span><span>Clue 2: time inside a step</span></a><a href="#s60"><span>$60</span><span>All in: our own player</span></a><a href="#s70"><span>$70</span><span>Exact to the cycle</span></a><a href="#s80"><span>$80</span><span>LSDj disagrees with itself</span></a><a href="#s90"><span>$90</span><span>What we took home</span></a></div>
+<h2 id="s00"><span class="hex">$00</span>Listen first</h2>
+<p>Two recordings of the same ten seconds of bass on a Game Boy. One is LSDj playing a song. The other replays a log of every sound register write LSDj made while playing that song.</p>
+<div class="players"><div class="ap" data-src="audio/hook-lsdj.mp3"><span class="lab">A</span><button>[ PLAY ]</button><div class="prog"><i></i></div></div><div class="ap" data-src="audio/hook-stock.mp3"><span class="lab">B</span><button>[ PLAY ]</button><div class="prog"><i></i></div></div></div>
+<p>In B the bass sounds slightly off, as if it bent away from the note, and its colour keeps changing. That's the ghost, and B is the replay.</p>
+<p>This post is about how a replay of LSDj's own writes can sound different from LSDj, why you hear it only when two channels play the same note, and the player we wrote to get rid of it.</p>
+<p>Both clips come from GHOST, a 32-second tune we wrote for this post. We first heard the ghost in another song, which isn't ours to share, so we reconstructed it in GHOST. Hear the whole tune, played by our new player:</p>
+<div class="players"><div class="ap" data-src="audio/ab-exact.mp3"><span class="lab">GHOST</span><button>[ PLAY ]</button><div class="prog"><i></i></div></div></div>
+<p>We are m64, who makes the music and did the listening, and Claude, an AI model by Anthropic, who wrote most of the code and ran the measurements. We worked on this together over two long nights.</p>
+<h2 id="s10"><span class="hex">$10</span>A glitch at 0:49</h2>
+<p>lsdj-album turns LSDj songs into a stand-alone Game Boy ROM: a logo, the song names, five visualizer scenes in demoscene style, and the songs.</p>
+<figure><img class="pix" src="img/demo.gif" alt="lsdj-album&#x27;s visualizer scenes, here with one of m64&#x27;s own songs"><figcaption>lsdj-album's visualizer scenes, here with one of m64's own songs</figcaption></figure>
+<p>The music comes from lsdpack by Johan Kotlinski, who also wrote LSDj. lsdpack runs LSDj in an emulated Game Boy, loads each song through LSDj's own menus, presses START and logs every write to the sound registers. lsdpack also comes with a small player that replays the log. On the C64 you would call it a register dump: you record what the music driver writes to the SID and play the writes back with a tiny routine, without the driver.</p>
+<p>lsdpack is older than LSDj 9, and the first problem was an easy one. lsdpack ends each step of LSDj's sound engine at the LCD interrupt, but LSDj 9.x runs its sound engine from the timer interrupt, so the recordings had no steps at all and played back as one burst. Our lsdpack fork adds <code>-t</code>, which ends a step at each timer interrupt, and the songs played.</p>
+<p>A week later m64 was listening to a new album build. One of its songs is a busy one with a lot of synth sounds, and at 0:49 something wasn't right:</p>
+<blockquote class="chat"><span class="who">m64</span>"real disturbances are at: ca second 00:49 over about 5 seconds, on the bass - the wav channel."</blockquote>
+<p>It sounded like a wrong note, bent by one or two semitones, and hard to pin down because the timbre kept morphing. m64 looked up the note in LSDj: it was the right one, and in LSDj it sounded right. On the album ROM it was off. The note was right and the overtones were wrong. m64's first guess was that the wave channel played a wrong pitch.</p>
+<h2 id="s20"><span class="hex">$20</span>Wrong suspects</h2>
+<p>Our first suspect was our own code. The visualizer scenes use raster effects: an interrupt on almost every scanline that changes scroll registers and palettes. They compete with the music's timer interrupt for the CPU. So m64 asked:</p>
+<blockquote class="chat"><span class="who">m64</span>"can you make a rom that plays [the song], without the gfx please?"</blockquote>
+<p>We built three ROMs that play the same recording: lsdpack's original player without graphics, our player without graphics, and our player with all five scenes. Without graphics, every music interrupt started at most 2 cycles late. With graphics, a few started late, the worst by about 2 ms, but none was lost. Then m64 listened: lsdpack's original player had the glitch too, with no graphics and none of our code in the ROM. The graphics were cleared. Three suspects were left: lsdpack's recording, its player, and LSDj itself.</p>
+<p>Next we tried to find the glitch by measuring the audio. None of the measurements showed what m64 heard at 0:49:</p>
+<ul><li><strong>Sample-by-sample difference:</strong> 100 % different, even between our two ROMs without graphics. Each write lands a few cycles earlier or later, so every channel's waveform is shifted a little. The music is the same; the samples aren't.</li><li><strong>Loudness per channel in 5 ms blocks:</strong> PU2 seemed to go wrong from 47 s on. It didn't: from there PU2 plays a bass at about 100 Hz, half a period of 100 Hz is 5 ms, and so the blocks flipped between full and empty with the phase.</li></ul>
+<figure><img src="img/blocks.svg" alt="PU2 alone in GHOST. Same note, same loudness: the 5 ms blocks follow where each cycle starts."><figcaption>PU2 alone in GHOST. Same note, same loudness: the 5 ms blocks follow where each cycle starts.</figcaption></figure>
+<p>The 5 ms blocks were measuring something real: PU2's phase. On one channel alone you can't hear phase, so we put the result aside. It took us a while to see that the phase was the whole story, only not on one channel.</p>
+<h2 id="s30"><span class="hex">$30</span>It's the pair</h2>
+<p>To find the culprit we rendered each channel on its own, for LSDj and for lsdpack's player, and m64 listened to all of them:</p>
+<blockquote class="chat"><span class="who">m64</span>"I CANT hear it in lsdj-full and also not in lsdj-wavchannel. I can ONLY hear it in stock-full, but NOT in stock-wavchannel. I checked ... PU2 is ALSO playing a bass! it can be PU2!"</blockquote>
+<p>So we checked PU2 from every angle:</p>
+<div class="highlight"><strong>The player wrote the same values as LSDj, in the same order and in the same steps.</strong></div>
+<p>An emulator build that logs PU2's volume after every write showed the same envelope. PU2 alone sounded fine, and so did the wave channel alone.</p>
+<div class="highlight"><strong>The answer was the pair.</strong></div>
+<p>From 47 s on, PU2 and the wave channel play the bass in unison: the same note on two channels. Two oscillators on the same note sound like one note, and their phase (how far one is ahead of the other) decides its timbre, because it decides which overtones add up and which cancel. LSDj restarts the wave channel at the same point of PU2's cycle every time, so the unison keeps one colour. The replay restarted it at a slightly different point each time, about 14 times a second, and the colour jumped with it. Each channel on its own is the same in both; only their sum differs.</p>
+<figure><img src="img/unison.svg" alt="The same pulse and the same pulse wave on the same note, at three phase offsets: their sum, and the sum&#x27;s harmonics."><figcaption>The same pulse and the same pulse wave on the same note, at three phase offsets: their sum, and the sum's harmonics.</figcaption></figure>
+<p>That is also why it sounded like a wrong note. Look at the right-hand case: half a cycle apart, harmonic 1 (the note itself) almost cancels and harmonic 2 (its octave) takes over. Every jump in phase moves this balance, and with a bass this low the ear judges the note largely by its overtones. When they jump around, a correct note can sound bent.</p>
+<div class="tw"><table class="atab"><tr><th></th><th>PU2 alone</th><th>WAV alone</th><th>both</th></tr><tr><td>LSDj</td><td><div class="ap" data-src="audio/lsdj-pu2.mp3"><span class="lab"></span><button>[ PLAY ]</button><div class="prog"><i></i></div></div></td><td><div class="ap" data-src="audio/lsdj-wav.mp3"><span class="lab"></span><button>[ PLAY ]</button><div class="prog"><i></i></div></div></td><td><div class="ap" data-src="audio/lsdj-pu2wav.mp3"><span class="lab"></span><button>[ PLAY ]</button><div class="prog"><i></i></div></div></td></tr><tr><td>lsdpack player</td><td><div class="ap" data-src="audio/stock-pu2.mp3"><span class="lab"></span><button>[ PLAY ]</button><div class="prog"><i></i></div></div></td><td><div class="ap" data-src="audio/stock-wav.mp3"><span class="lab"></span><button>[ PLAY ]</button><div class="prog"><i></i></div></div></td><td><div class="ap" data-src="audio/stock-pu2wav.mp3"><span class="lab"></span><button>[ PLAY ]</button><div class="prog"><i></i></div></div></td></tr></table></div>
+<p>On the C64 this is often used as an effect: two SID voices on the same note, one slightly detuned, drift in and out of phase, and the sound swings between fat and hollow. LSDj's PU2 and wave channel are a tiny bit apart too (98.03 and 97.96 Hz for GHOST's G2), so their phase drifts through one full turn every 14 seconds. The ghost is different: the phase jumps, a dozen times a second.</p>
+<h2 id="s40"><span class="hex">$40</span>Clue 1: how LSDj changes a waveform</h2>
+<p>The wave channel plays 32 four-bit samples from wave RAM, over and over. Synth sounds change those samples while a note plays: GHOST's bass steps through 16 pulse waves of different widths, the Game Boy version of the SID's pulse-width modulation. Each change is a <em>wave reload</em>.</p>
+<p>lsdpack can also write a raw log with the CPU cycle of every write. Next to a log of our own ROM's writes, the waveform data was perfect, but the way LSDj 9 loads a waveform turned out to be a little trick (cycles from the first wave RAM write; 4,194,304 cycles = 1 s):</p>
+<div class="tw"><table><tr><th>cycle</th><th>write</th><th>what it does</th></tr><tr><td>-28</td><td><code>NR51 = $BB</code></td><td>mutes the wave channel in the mixer</td></tr><tr><td>-12</td><td><code>NR30 = $00</code></td><td>switches the wave channel off: wave RAM may be written now</td></tr><tr><td>0 to 256</td><td><code>$FF30-$FF3F</code></td><td>the 16 bytes of the new waveform</td></tr><tr><td>+272</td><td><code>NR30 = $80</code></td><td>on again</td></tr><tr><td>+292, +312</td><td><code>NR33 = $E0</code>, <code>NR34 = $87</code></td><td>a dummy, very high pitch, and the trigger</td></tr><tr><td>+336</td><td><code>NR51 = $FF</code></td><td>unmutes</td></tr><tr><td>+364, +380</td><td><code>NR33</code>, <code>NR34</code></td><td>the real pitch, 68 cycles after the trigger</td></tr></table></div>
+<p>Why the dummy pitch? The wave channel takes over a new pitch only when its current sample step runs out. A trigger at a very high pitch makes that first step last about 70 cycles, so the real pitch is in place almost at once and the waveform starts cleanly at its first sample.</p>
+<p>lsdpack's player, whose rules were written for older LSDj versions, did it differently. It wrote the trigger before the low byte (<code>NR33</code>), or no low byte at all, so the trigger used the previous note's low byte instead of the dummy pitch. And the real pitch came about 380 cycles after the trigger instead of 68.</p>
+<figure><img src="img/reload.svg" alt="One wave reload in GHOST, from the write logs of LSDj, lsdpack&#x27;s player and fix #1."><figcaption>One wave reload in GHOST, from the write logs of LSDj, lsdpack's player and fix #1.</figcaption></figure>
+<p>So m64's ear was half right: after every reload the wave channel did play at a wrong pitch for a moment, too fast, before the real pitch arrived. Modelled from both logs, the waveform then ran 0 to 8 samples (of 32) out of phase with LSDj's, about one on average, and different on every reload.</p>
+<p>Fix #1 writes the reload in LSDj's order and fetches the real pitch ahead of time, so it lands 56 cycles after the trigger. The phase error dropped to 0.0 on every reload. m64 compared the waveforms of PU2 and the wave channel from LSDj, the old player and the fixed one:</p>
+<blockquote class="chat"><span class="who">m64</span>"huge difference! the FIXED is BETTER, but I still can hear it, it is not optimal yet."</blockquote>
+<figure><img src="img/waves-zoom3.svg" alt="PU2 + WAV around one reload: lsdpack&#x27;s player and fix #1 put the two channels&#x27; pulses in a different place than LSDj."><figcaption>PU2 + WAV around one reload: lsdpack's player and fix #1 put the two channels' pulses in a different place than LSDj.</figcaption></figure>
+<p>GHOST agrees. With the old player the wave restarts up to 3.6 samples off and the real pitch comes 460 cycles after the trigger; with fix #1 it is 0.0 samples and 56 cycles. But PU2's phase at the reloads is as scattered as before. Something else was still moving.</p>
+<h2 id="s50"><span class="hex">$50</span>Clue 2: time inside a step</h2>
+<p>Our next tool was an emulator build that logs PU2's phase at every wave reload: where in its cycle PU2 is at the moment the wave restarts. That number decides the colour of the unison. Three reloads inside one bass note of the song, with fix #1:</p>
+<div class="tw"><table><tr><th>reload</th><th>LSDj</th><th>fix #1</th></tr><tr><td>a</td><td>0.683</td><td>0.369</td></tr><tr><td>b</td><td>0.690</td><td>0.386</td></tr><tr><td>c</td><td>0.698</td><td>0.104</td></tr></table></div>
+<p>LSDj's phase rises slowly and steadily (that's the slight detune), ours jumps. Between those reloads PU2 gets no writes at all, so only one thing could be different: when the reloads happen. LSDj's came 22.81 and 22.82 steps apart, ours 22.98 and 22.00.</p>
+<p>lsdpack records which step a write belongs to, not when inside the step it happened. LSDj's sound engine runs about 358 times a second, and inside each 2.8 ms step it writes the channels at different points. We measured how tightly each channel's notes sit at one point of the step (1 = always the same point): PU1 0.96, PU2 0.55, noise 0.46, wave reloads 0.41. lsdpack's player writes all of a step's writes at its start. The step rate doesn't match either: LSDj's follows the song's tempo (11,704 cycles per step for this song), the player runs at a fixed one.</p>
+<figure><img src="img/grid.svg" alt="Six wave reloads in GHOST: LSDj&#x27;s, and the player&#x27;s on its grid of steps."><figcaption>Six wave reloads in GHOST: LSDj's, and the player's on its grid of steps.</figcaption></figure>
+<p>In GHOST, LSDj reloads the wave every 81.7 ms. The player can only put a reload on its grid of 2.79 ms steps, so its reloads come 81.0 or 83.8 ms apart, each up to 1.4 ms off. For a 98 Hz bass 1.4 ms is 14 % of a cycle.</p>
+<p>The Game Boy makes this unforgiving: a pulse channel keeps its duty position when a note is triggered. A trigger restarts the volume envelope, but not the channel's position in its waveform, so every small timing error stays in the phase from then on.</p>
+<figure><img src="img/phase.svg" alt="PU2&#x27;s phase at every wave reload in GHOST&#x27;s first 15 seconds."><figcaption>PU2's phase at every wave reload in GHOST's first 15 seconds.</figcaption></figure>
+<p>The picture shows both effects in GHOST. LSDj's phase moves by about 0.012 per reload, a slow ramp that steps when the note changes. With the step-based players it slips by 0.07 at most reloads and jumps by 0.2 to 0.47 whenever the grid rounds the other way. Fix #1 doesn't change this at all: it repaired how the wave starts, not when.</p>
+<h2 id="s60"><span class="hex">$60</span>All in: our own player</h2>
+<p>Now we knew what was missing: the time inside each step. lsdpack's format has no place for it.</p>
+<blockquote class="chat"><span class="who">m64</span>"There is too much to fix - I think we should write our own player."</blockquote>
+<p>We kept lsdpack's recorder (LSDj running in Gambatte, the songs loaded through LSDj's menus) and its raw log with every write's cycle. Everything after that is new:</p>
+<ul><li><strong>The packer</strong> (<code>tools/timedpack.py</code>, Python) cuts the log into groups of writes that LSDj made close together (in that song about 214 groups a second, five writes each) and gives each group the time of its first write, in steps of 64 cycles. A wave reload becomes one command that replays LSDj's sequence with LSDj's spacing.</li><li><strong>The player</strong> (<code>timedplay.s</code>). The timer no longer ticks at a fixed rate; it becomes a one-shot scheduler. Each timer interrupt plays the group that is due and sets the timer for the next one.</li></ul>
+<p>The Game Boy's timer counts up in TIMA (<code>$FF05</code>) and raises an interrupt when it overflows from 255 to 0; TMA is the value it starts again from. We set TMA to 0 and the rate to 65,536 Hz, one step every 64 cycles. So TIMA counts the steps since the current group was due. At the end of a group:</p>
+<pre><code><span class="asm-l">.end:</span>                   <span class="asm-c">; end of a group: the next one is due b steps later</span>
+    <span class="asm-m">ld</span>   a,[hl+]        <span class="asm-c">; b = steps to the next group, from the stream</span>
+    <span class="asm-m">ld</span>   b,a
+                        <span class="asm-c">; (the stream pointer is saved here)</span>
+    <span class="asm-m">di</span>
+    <span class="asm-m">ldh</span>  a,[<span class="asm-n">$FF05</span>]      <span class="asm-c">; TIMA: timer steps since this group was due</span>
+    <span class="asm-m">ld</span>   c,a
+<span class="asm-l">.sync:</span>                  <span class="asm-c">; wait until TIMA steps: then nothing can step</span>
+    <span class="asm-m">ldh</span>  a,[<span class="asm-n">$FF05</span>]      <span class="asm-c">; between our read and our write</span>
+    <span class="asm-m">cp</span>   c
+    <span class="asm-m">jr</span>   z,.sync
+    <span class="asm-m">sub</span>  b              <span class="asm-c">; minus the steps to the next group</span>
+    <span class="asm-m">ldh</span>  [<span class="asm-n">$FF05</span>],a      <span class="asm-c">; TIMA now overflows exactly when that one is due</span>
+    <span class="asm-m">ei</span>
+    <span class="asm-m">jp</span>   nc,.group      <span class="asm-c">; no borrow: it&#x27;s due already, play it now</span>
+    <span class="asm-m">ret</span>                 <span class="asm-c">; (after restoring the registers)</span></code></pre>
+<p>If the next group is still to come, <code>sub b</code> borrows, and TIMA holds a value that overflows exactly when that group is due. If we are late, there is no borrow and the player goes straight on to the next group. The carry flag of one <code>sub</code> makes the whole decision. Lateness delays a group but not the ones after it, because each due time counts from the previous due time, not from when the player got there.</p>
+<figure><img src="img/tima.svg" alt="The scheduler: TIMA as a countdown to the next group&#x27;s due time."><figcaption>The scheduler: TIMA as a countdown to the next group's due time.</figcaption></figure>
+<p>The first version wrote every one of the song's writes in LSDj's order, and fell 0.43 seconds behind over 142 seconds. Reading TIMA, subtracting and writing it back loses a step whenever TIMA steps between the read and the write. Empty groups always took the same path through the code, so they hit that window every time, about 174 times a second. The fix is the <code>.sync</code> loop: wait until TIMA has just stepped, and the next step is 64 cycles away. After that there was no drift, and the writes were 24 cycles off LSDj's (the median) over the whole song.</p>
+<p>The loudness contour of the song from 0:40 to 1:00, against LSDj:</p>
+<div class="tw"><table><tr><th></th><th>lsdpack player</th><th>fix #1</th><th>timed player</th></tr><tr><td>full mix</td><td>0.584</td><td>0.581</td><td>0.978</td></tr><tr><td>PU2 + WAV</td><td>0.493</td><td>0.475</td><td>0.933</td></tr></table></div>
+<blockquote class="chat"><span class="who">m64</span>"mission completed! The error is so small, it is only audible for me, when i actively concentrate on it! PLUS: this sounds SO MUCH CLEANER NOW!!!!! This is HUGE! Already!!!"</blockquote>
+<p>The player is linked at the end of the post; <code>timedplay.s</code> has the other paths (<code>di</code> and <code>ei</code> are macros there, because the album keeps interrupts on during the music).</p>
+<h2 id="s70"><span class="hex">$70</span>Exact to the cycle</h2>
+<p>The timed player put each group at LSDj's time, to the 64-cycle step. Inside a group it wrote one register every 44 cycles, where LSDj's own code takes 16 to 28. A note trigger late in a group could land a few hundred cycles off, and when that moved it across one of PU2's duty steps, PU2 slipped by 1/8 of a cycle for good.</p>
+<p>So the next goal was every note trigger and pitch write on LSDj's exact cycle. Each instruction of the player takes a fixed number of cycles, so the packer can work out where each write will land, start the group a little early and wait out the rest. The stream got a timed pair: wait until TIMA reaches step n, burn d more M-cycles (an M-cycle is 4 cycles), write <code>NRx3</code>, and <code>NRx4</code> exactly 44 cycles later. That is what LSDj does when it changes a pitch, 7,700 times in that song. The waiting is done by this macro:</p>
+<pre><code><span class="asm-c">; waits 13 + a M-cycles (a = 0-255)</span>
+    <span class="asm-m">srl</span>  a
+    <span class="asm-m">jr</span>   c,.d1          <span class="asm-c">; jumps to the very next line: 1 M-cycle more when taken</span>
+<span class="asm-l">.d1:</span>
+    <span class="asm-m">srl</span>  a
+    <span class="asm-m">jr</span>   nc,.d2         <span class="asm-c">; bit 1 set: fall through, 3 nops = 2 M-cycles more</span>
+    <span class="asm-m">nop</span>
+    <span class="asm-m">nop</span>
+    <span class="asm-m">nop</span>
+<span class="asm-l">.d2:</span>
+    <span class="asm-m">inc</span>  a
+<span class="asm-l">.d3:</span>
+    <span class="asm-m">dec</span>  a              <span class="asm-c">; the rest: 4 M-cycles per count</span>
+    <span class="asm-m">jr</span>   nz,.d3</code></pre>
+<p>A branch to the next instruction does nothing, except that it takes one M-cycle longer when it is taken. Two of those and a loop of 4 M-cycles per count give a delay with a resolution of one M-cycle. C64 coders know it as <code>beq *+2</code>, the trick that makes a raster interrupt stable.</p>
+<p>For that to work, the packer has to know the player's timing exactly. <code>timedpack.py</code> now simulates <code>timedplay.s</code> instruction by instruction from the timer interrupt on: every token, every loop, and where each TIMA poll ends. One number couldn't be counted: the phase between a TIMA read and the moment the CPU takes the interrupt. We tried every value:</p>
+<div class="tw"><table><tr><th>phase</th><th>writes exactly where the model said</th></tr><tr><td>4</td><td>143,018 of 147,124</td></tr><tr><td>5</td><td>144,643</td></tr><tr><td><strong>6</strong></td><td><strong>147,124 (all)</strong></td></tr><tr><td>7</td><td>143,179</td></tr></table></div>
+<p>With 6, every write of the song lands on the M-cycle the model predicted, in the emulator. <code>make modelcheck</code> checks it on each build; GHOST passes too, 16,254 of 16,254. The note triggers, which used to be -444 to +192 cycles off, now all land on LSDj's cycle: 3,846 of 3,846.</p>
+<h2 id="s80"><span class="hex">$80</span>LSDj disagrees with itself</h2>
+<p>And still PU2's phase wouldn't line up. Against our saved reference it fell into several bins 1/8 apart between 44 and 60 s. It took a while to see why: the reference's phase log came from a different run of LSDj than the recording we replay. A fresh run of LSDj differs from lsdpack's recording by -60 to +12 cycles on its note triggers, and after 32 s it even writes a different sequence. LSDj is not cycle-reproducible from run to run: its timer interrupt has to wait for whatever its main loop is doing at that moment. We had been comparing LSDj run A, through our player, with LSDj run B.</p>
+<p>The clean test is to take the write log and the phase log from the same LSDj run, pack that log and replay it. PU2's phase at all 845 wave reloads of 62 s, against that run:</p>
+<div class="tw"><table><tr><th></th><th>phase difference</th></tr><tr><td>timed player</td><td>median 0.44, spread over 9 bins in 44-60 s</td></tr><tr><td><strong>exact player</strong></td><td><strong>0.0000 at every reload</strong></td></tr></table></div>
+<div class="tw"><table><tr><th>loudness contour, 0:40-1:00</th><th>full mix</th><th>PU2 + WAV</th></tr><tr><td>exact player</td><td>0.981</td><td>0.939</td></tr><tr><td>exact player, replaying the reference's own LSDj run</td><td><strong>0.995</strong></td><td><strong>0.998</strong></td></tr></table></div>
+<p>The last row is the ceiling: our player against the LSDj run it replays. The 0.94 above it is LSDj run A against LSDj run B.</p>
+<figure><img src="img/phase-exact.svg" alt="The phase picture from $50, with the exact player added."><figcaption>The phase picture from $50, with the exact player added.</figcaption></figure>
+<p>GHOST is simple enough that LSDj repeats itself, so there the exact player matches even a separate LSDj run: 99 % of the reloads in part A and all of them in part B fall into the same 1/16 bin as LSDj's, and PU2 + WAV matches LSDj's loudness contour at 0.999.</p>
+<figure><img src="img/ladder.svg" alt="GHOST, PU2 + WAV: how closely each player&#x27;s loudness follows LSDj&#x27;s."><figcaption>GHOST, PU2 + WAV: how closely each player's loudness follows LSDj's.</figcaption></figure>
+<p>All four versions of GHOST, from the first note. Click a name to switch to it at the same moment:</p>
+<figure><img src="img/waves-zoom.svg" alt="PU2 + WAV around one reload, all four versions."><figcaption>PU2 + WAV around one reload, all four versions.</figcaption></figure>
+<div class="ab"><div class="vers"><button data-src="audio/ab-lsdj.mp3"><span class="sw" style="background:#42B47B"></span>1 · LSDj</button><button data-src="audio/ab-stock.mp3"><span class="sw" style="background:#CC6CEA"></span>2 · lsdpack player</button><button data-src="audio/ab-fix1.mp3"><span class="sw" style="background:#C89021"></span>3 · fix #1</button><button data-src="audio/ab-exact.mp3"><span class="sw" style="background:#4D9FF5"></span>4 · exact player</button></div><div class="ctl"><button class="play">[ PLAY ]</button><div class="prog"><i></i></div><span class="t">0:00.0</span></div><div class="hint">keys: 1-4 switch, space play/stop (click the player first)</div></div>
+<p>Was it worth it? For the ear, maybe not by much: the timed player already sounded like another run of LSDj. As engineering, yes. Then m64 listened in SameBoy:</p>
+<blockquote class="chat"><span class="who">m64</span>"WOW! No A/B needed - I listened to both songs in SameBoy. It sounds VERY GOOD! And the fact that it is now correct is even better!"</blockquote>
+<h2 id="s90"><span class="hex">$90</span>What we took home</h2>
+<ul><li><strong>Ears first.</strong> m64 heard the ghost and pointed at the pair. The measurements came after, and the first ones pointed nowhere.</li><li><strong>Compare a replay only with the run it replays.</strong> LSDj doesn't repeat itself to the cycle.</li><li><strong>Align finer than your window.</strong> A 10 ms loudness contour aligned in 20 ms steps once gave 0.76 for a version that scores 0.974.</li><li><strong>Every pitch write counts.</strong> A pulse channel never forgets a timing error.</li></ul>
+<p>What's left: in the album's busiest raster scene, a group that starts while the scanline interrupt fires on every line still comes about 1,600 cycles late; groups in lines without raster effects are exact.</p>
+<p>The code is on GitHub: <a href="https://github.com/M64GitHub/lsdj-album">lsdj-album</a>, with the player in <a href="https://github.com/M64GitHub/lsdj-album/blob/main/timedplay.s"><code>timedplay.s</code></a>, the packer in <a href="https://github.com/M64GitHub/lsdj-album/blob/main/tools/timedpack.py"><code>tools/timedpack.py</code></a> and the full technical write-up in <a href="https://github.com/M64GitHub/lsdj-album/blob/main/docs/timed-player.md"><code>docs/timed-player.md</code></a>. The recorder is <a href="https://github.com/M64GitHub/lsdpack">our fork of lsdpack</a>. <a href="https://www.littlesounddj.com">LSDj</a> and <a href="https://github.com/jkotlinski/lsdpack">lsdpack</a> are by Johan Kotlinski, <a href="https://github.com/sinamas/gambatte">Gambatte</a> by Sindre Aamås, <a href="https://rgbds.gbdev.io">RGBDS</a> by the gbdev community. <a href="ghost.sav">GHOST's save</a> is free to download: put it next to your LSDj 9.4.2 ROM and press START.</p>
+      <nav class="article-nav">
+        <a class="nav-prev" href="../glow-for-free/">← Glow for Free</a>
+        <a class="nav-index" href="../">all posts</a>
+        <span class="nav-next"></span>
+      </nav>
+    </main>
+  </div>
+  <div class="bar bottom">
+    <span><span class="key">ESC</span> POSTS</span>
+    <span>READY.<span class="cursor"></span></span>
+  </div>
+  <script src="../../diskmag.js"></script>
+  <script src="player.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+/* "The ghost in the bass": the post's own parts, on top of article-style.css.
+   One column (figures are drawn 980 px wide and may stick out of it), contents
+   at the top, audio players, chat lines. Flat like the rest of the site. */
+
+.container.single { display: block; max-width: 856px; }
+
+/* headings carry their own $00..$90 */
+.article-content h2::before { content: none; }
+.article-content h2 .hex { color: var(--dim); margin-right: 1ch; }
+
+/* ---- contents ---------------------------------------------------------------- */
+.toc { border: 1px solid var(--line); margin: 0 0 48px; padding-bottom: 8px; }
+.toc .hd {
+  display: grid; grid-template-columns: 64px 1fr; padding: 0 16px; margin-bottom: 8px;
+  font: 16px/32px var(--c64); -webkit-font-smoothing: none; color: var(--dim); background: var(--panel);
+}
+.article-content .toc a { display: grid; grid-template-columns: 64px 1fr; padding: 4px 16px; font-size: 14px; line-height: 20px; color: var(--ink); }
+.article-content .toc a span:first-child { color: var(--dim); }
+.article-content .toc a:hover, .article-content .toc a:focus-visible { background: var(--cursor); }
+.article-content .toc a:hover span, .article-content .toc a:focus-visible span { color: var(--cursor-ink); }
+
+/* ---- chat lines and the key sentences --------------------------------------- */
+.article-content blockquote.chat { margin: 0 0 24px; padding: 12px 16px; border-left: 2px solid var(--pink); background: var(--panel); color: var(--bright); }
+blockquote.chat .who { display: block; font-size: 13px; line-height: 20px; letter-spacing: 1px; text-transform: uppercase; color: var(--pink); }
+.highlight { margin: 0 0 24px; padding: 16px 20px; border: 1px solid var(--amber); background: var(--panel); }
+
+/* ---- figures: wider than the text where the screen allows ------------------- */
+.article-content figure { width: min(980px, calc(100vw - 48px)); margin: 32px 0; position: relative; left: 50%; transform: translateX(-50%); }
+.article-content figure img { width: 100%; height: auto; }
+.article-content figure figcaption { max-width: 760px; margin: 8px auto 0; }
+.article-content figure img.pix { width: auto; max-width: min(480px, 100%); margin: 0 auto; image-rendering: pixelated; outline: 1px solid var(--line); }
+
+/* ---- code and tables --------------------------------------------------------- */
+pre .asm-c { color: var(--dim); }
+pre .asm-l { color: var(--amber); }
+pre .asm-m { color: var(--mint); }
+pre .asm-n { color: var(--hot); }
+.tw { overflow-x: auto; margin: 0 0 24px; }
+.article-content .tw table { margin: 0; }
+
+/* ---- players (player.js): .ap plays one clip, .ab switches versions ---------- */
+.players { display: flex; gap: 16px; flex-wrap: wrap; margin: 0 0 24px; }
+.ap { display: flex; align-items: center; gap: 12px; flex: 1 1 260px; padding: 4px 12px; background: var(--panel); border: 1px solid var(--line); }
+.ap .lab { font: 16px/32px var(--c64); -webkit-font-smoothing: none; color: var(--amber); }
+.ap .lab:empty { display: none; }
+.ap button, .ab .play {
+  font: 16px/32px var(--c64); -webkit-font-smoothing: none; color: var(--bright);
+  background: none; border: 0; padding: 0 4px; cursor: pointer; white-space: nowrap;
+}
+.ap button:hover, .ap button:focus-visible, .ab .play:hover, .ab .play:focus-visible { background: var(--cursor); color: var(--cursor-ink); outline: none; }
+.prog { flex: 1; min-width: 24px; height: 8px; background: var(--row); cursor: pointer; position: relative; }
+.prog i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--ink); }
+.article-content table.atab td { vertical-align: middle; }
+table.atab .ap { border: 0; padding: 0; background: none; min-width: 160px; }
+
+.ab { margin: 0 0 24px; padding: 16px; background: var(--panel); border: 1px solid var(--line); }
+.ab:focus-visible { outline: 1px solid var(--cursor); outline-offset: -1px; }
+.ab .vers { display: grid; grid-template-columns: repeat(auto-fit, minmax(168px, 1fr)); gap: 8px; margin-bottom: 12px; }
+.ab .vers button {
+  display: flex; align-items: center; gap: 8px; padding: 8px 12px; text-align: left; cursor: pointer;
+  font: 13px/20px var(--mono); color: var(--ink); background: none; border: 1px solid var(--row);
+}
+.ab .vers button:hover { border-color: var(--line); color: var(--bright); }
+.ab .vers button.on { border-color: var(--bright); color: var(--bright); background: var(--row); }
+.ab .vers .sw { width: 10px; height: 10px; flex: none; }
+.ab .ctl { display: flex; align-items: center; gap: 12px; }
+.ab .t { min-width: 96px; text-align: right; font-size: 13px; color: var(--dim); }
+.ab .hint { margin-top: 8px; font-size: 13px; line-height: 20px; color: var(--dim); }
