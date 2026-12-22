@@ -86,6 +86,7 @@ code { color: var(--bright); }
 .bar a:has(.pink):hover, .bar a:has(.pink):focus-visible { background: var(--pink); }
 .bar a:hover .pink, .bar a:focus-visible .pink { color: var(--cursor-ink); }
 .bar .key { color: var(--ink); }
+.bar a:hover .key, .bar a:focus-visible .key { color: inherit; }
 .cursor { display: inline-block; width: 1ch; background: var(--ink); animation: blink 1s steps(1) infinite; }
 .cursor::after { content: '\00a0'; }
 @keyframes blink { 50% { background: transparent; } }
