@@ -106,22 +106,23 @@
     };
 
     // --- the lanes: one frame is one fat pixel wide; on a small screen the bars go under each other
+    // (the size comes with the page, so nothing moves when the frames arrive)
     function layout() {
-      if (!d) return;
-      const w = ab.querySelector('.lanes').clientWidth - 2 * parseFloat(getComputedStyle(ab.querySelector('.lanes')).paddingLeft), dpr = window.devicePixelRatio || 1;
+      const box = ab.querySelector('.lanes'), w = box.clientWidth - 2 * parseFloat(getComputedStyle(box).paddingLeft), dpr = window.devicePixelRatio || 1;
+      const frames = +el.dataset.f, bars = Math.max(1, Math.round(frames / el.dataset.bar));
       let lines = 1;
-      const bars = Math.max(1, Math.round(d.frames / d.bar));
-      while (w * lines / d.frames < 2.3 && lines < bars) lines++;
+      while (w * lines / frames < 2.3 && lines < bars) lines++;
       while (bars % lines) lines++;
-      const cols = Math.ceil(d.frames / lines);
+      const cols = Math.ceil(frames / lines);
       let s = Math.floor(w * dpr / cols) / dpr;    // whole screen pixels, unless that would leave a tenth of the width empty
       if (cols * s < w * 0.9) s = w / cols;
-      if (view && view.cols === cols && view.s === s) return;
-      const t = Math.min(s, lines > 1 ? 4 : 5);   // not taller than that, however wide a frame is
-      view = { cols: cols, lines: lines, s: s, t: t };
-      canvases.forEach(c => { c.width = cols; c.height = LINE * lines; c.style.width = cols * s + 'px'; c.style.height = LINE * lines * t + 'px'; });
-      bases = canvases.map((c, i) => [paint(c, i ? 'b' : 'a', 1), paint(c, i ? 'b' : 'a', 0.36)]);
-      shown = -1;
+      const same = view && view.cols === cols && view.s === s;
+      if (!same) {
+        const t = Math.min(s, lines > 1 ? 4 : 5);   // not taller than that, however wide a frame is
+        view = { cols: cols, lines: lines, s: s, t: t }; bases = null;
+        canvases.forEach(c => { c.width = cols; c.height = LINE * lines; c.style.width = cols * s + 'px'; c.style.height = LINE * lines * t + 'px'; });
+      }
+      if (d && !bases) { bases = canvases.map((c, i) => [paint(c, i ? 'b' : 'a', 1), paint(c, i ? 'b' : 'a', 0.36)]); shown = -1; }
     }
     function paint(c, v, light) {
       const img = c.getContext('2d').createImageData(c.width, c.height), q = d[v];
@@ -143,7 +144,7 @@
     function clear() { lit.forEach(e => e.classList.remove('lit')); lit = []; }
     function light(e) { if (e) { e.classList.add('lit'); lit.push(e); } }
     function show(force) {
-      if (!d || !view) return;
+      if (!d || !bases) return;
       const f = Math.min(d.frames - 1, Math.floor(me.pos() * FPS + 1e-6)), q = d[me.v];
       if (f === shown && !force) return;
       shown = f;
@@ -271,6 +272,7 @@
       me.select(i ? 'b' : 'a'); me.seek(Math.max(0, Math.min(d.frames - 1, f)) / FPS); me.play();
     }));
     addEventListener('resize', () => { layout(); show(true); });
+    layout();
     players.push(me);
   }
 
