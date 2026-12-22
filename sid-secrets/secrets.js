@@ -28,8 +28,14 @@
     for (let i = 0; i < out.length; i++) out[i] = parseInt(s.substr(i * w, w), 16);
     return out;
   }
-  function version(d) {
-    return { ctl: unpack(d.ctl, 2), frq: unpack(d.frq, 4), ins: unpack(d.ins, 1), wf: unpack(d.wf, 1), pt: unpack(d.pt, 1), lv: unpack(d.lv, 2) };
+  function version(d, k) {                      // k frames; the two versions may have different tempos (swing) and notes
+    const v = { ctl: unpack(d.ctl, 2), frq: unpack(d.frq, 4), ins: unpack(d.ins, 1), wf: unpack(d.wf, 1), pt: unpack(d.pt, 1), ft: unpack(d.ft, 1), h: unpack(d.h, 2),
+      brk: new Uint8Array(k), starts: [], row: new Uint16Array(k), note: new Int16Array(k) };
+    (d.brk || []).forEach(f => { v.brk[f] = 1; });
+    for (let f = 0, r = 0; f < k; r++) { v.starts.push(f); const e = f + d.tempo[r % d.tempo.length]; for (; f < e && f < k; f++) v.row[f] = r; }
+    v.note.fill(d.notes[d.notes.length - 1] - k);
+    d.notes.forEach(a => v.note.fill(a, a));
+    return v;
   }
 
   // ---- 1/8 speed: short overlapping grains, taken only from inside a frame's own sound ----
@@ -40,7 +46,7 @@
     const from = new Int32Array(n), to = new Int32Array(n);
     for (let a = 0; a < n;) {
       let b = a + 1;
-      while (b < n && d.ctl[b] === d.ctl[a] && Math.abs(d.frq[b] - d.frq[a]) <= d.frq[a] * 0.01) b++;
+      while (b < n && !d.brk[b] && d.ctl[b] === d.ctl[a] && Math.abs(d.frq[b] - d.frq[a]) <= d.frq[a] * 0.01) b++;
       for (let f = a; f < b; f++) { from[f] = a; to[f] = b; }
       a = b;
     }
@@ -70,11 +76,21 @@
     const btnPlay = ab.querySelector('[data-a="play"]'), btnSlow = ab.querySelector('[data-a="slow"]'), btnLoop = ab.querySelector('[data-a="loop"]');
     const lanes = all('.lane', ab), now = ab.querySelector('.now'), msg = ab.querySelector('.msg'), state = ab.querySelector('[data-f="state"]');
     const canvases = lanes.map(l => l.querySelector('canvas')), buttons = lanes.map(l => l.querySelector('button'));
-    const screen = el.querySelector('.sw'), strips = all('.strip ol', el);
-    let d = null, starts = [], rowOf = null, noteAt = null, view = null, bases = null;
+    const screen = el.querySelector('.sw'), strips = all('.strip ol', el), ptns = all('.ptn .rows', screen), tables = { a: {}, b: {} };
+    let d = null, view = null, bases = null;
     let loops = null, slowLoops = null, loading = null;
     let src = null, gains = null, master = null, t0 = 0, at = 0;       // at: the place in the loop in seconds, while nothing plays
-    let shown = -1, lit = [];
+    let shown = -1, lit = [], live = null;
+
+    // the tables' rows, by version and instrument; what differs between A and B is there twice, marked va and vb
+    ['a', 'b'].forEach(v => {
+      const not = v === 'a' ? 'vb' : 'va';
+      all('.ins[data-i]', screen).forEach(p => {
+        if (p.classList.contains(not)) return;
+        const t = tables[v][p.dataset.i] = { el: p };
+        ['wf', 'pt', 'ft'].forEach(k => { const box = all('.' + k, p).filter(x => !x.classList.contains(not))[0]; t[k] = box ? all('span', box).filter(x => x.parentNode === box && !x.classList.contains('hd')) : []; });
+      });
+    });
 
     me.el = el; me.v = 'b'; me.playing = false; me.slow = false; me.loop = true; me.busy = false;
 
@@ -83,10 +99,7 @@
       if (d) return Promise.resolve(d);
       return loading || (loading = fetch('data/' + n + '.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => {
         const k = j.frames;
-        starts = []; rowOf = new Uint16Array(k); noteAt = new Uint16Array(k);
-        for (let f = 0, r = 0; f < k; r++) { starts.push(f); const e = f + j.tempo[r % j.tempo.length]; for (; f < e && f < k; f++) rowOf[f] = r; }
-        j.notes.forEach((a, i) => { const e = i + 1 < j.notes.length ? j.notes[i + 1] : k; noteAt.fill(a, a, e); });
-        d = { frames: k, bar: j.bar, margin: j.margin, marks: j.marks, a: version(j.a), b: version(j.b) };
+        d = { frames: k, bar: j.bar, margin: j.margin, marks: j.marks, show: j.show, a: version(j.a, k), b: version(j.b, k) };
         layout(); show(true);
         return d;
       }).catch(e => { loading = null; throw e; }));
@@ -98,14 +111,15 @@
       const w = ab.querySelector('.lanes').clientWidth - 2 * parseFloat(getComputedStyle(ab.querySelector('.lanes')).paddingLeft), dpr = window.devicePixelRatio || 1;
       let lines = 1;
       const bars = Math.max(1, Math.round(d.frames / d.bar));
-      while (w * lines / d.frames < 2.9 && lines < bars) lines++;
+      while (w * lines / d.frames < 2.3 && lines < bars) lines++;
       while (bars % lines) lines++;
       const cols = Math.ceil(d.frames / lines);
       let s = Math.floor(w * dpr / cols) / dpr;    // whole screen pixels, unless that would leave a tenth of the width empty
       if (cols * s < w * 0.9) s = w / cols;
       if (view && view.cols === cols && view.s === s) return;
-      view = { cols: cols, lines: lines, s: s };
-      canvases.forEach(c => { c.width = cols; c.height = LINE * lines; c.style.width = cols * s + 'px'; c.style.height = LINE * lines * s + 'px'; });
+      const t = Math.min(s, lines > 1 ? 4 : 5);   // not taller than that, however wide a frame is
+      view = { cols: cols, lines: lines, s: s, t: t };
+      canvases.forEach(c => { c.width = cols; c.height = LINE * lines; c.style.width = cols * s + 'px'; c.style.height = LINE * lines * t + 'px'; });
       bases = canvases.map((c, i) => [paint(c, i ? 'b' : 'a', 1), paint(c, i ? 'b' : 'a', 0.36)]);
       shown = -1;
     }
@@ -113,8 +127,13 @@
       const img = c.getContext('2d').createImageData(c.width, c.height), q = d[v];
       const dot = (x, y, col) => { const p = 4 * (y * c.width + x); img.data[p] = col[0] * light; img.data[p + 1] = col[1] * light; img.data[p + 2] = col[2] * light; img.data[p + 3] = 255; };
       for (let f = 0; f < d.frames; f++) {
-        const x = f % view.cols, y0 = Math.floor(f / view.cols) * LINE, k = kind(q.ctl[f]), h = k ? Math.max(1, Math.round(q.lv[f] / 255 * LEVELS)) : 0;
-        for (let y = 0; y < h; y++) if (q.ctl[f] & 1 || (x + y) & 1) dot(x, y0 + LINE - 1 - y, COLOUR[k]);
+        const x = f % view.cols, y0 = Math.floor(f / view.cols) * LINE, k = kind(q.ctl[f]);
+        let from = 0, to = k ? Math.max(1, Math.round(q.h[f] / 255 * LEVELS)) : 0;
+        if (d.show === 'pitch') {                // the middle is the written note: from there to where the pitch is
+          const mid = LEVELS / 2, at = Math.round((q.h[f] - 128) / 127 * mid);
+          from = mid + Math.min(0, at); to = k ? Math.max(from + 1, mid + Math.max(0, at)) : 0;
+        }
+        for (let y = from; y < to; y++) if (q.ctl[f] & 1 || (x + y) & 1) dot(x, y0 + LINE - 1 - y, COLOUR[k]);
       }
       d.marks.forEach(m => { for (let f = m[0]; f < m[0] + m[1]; f++) dot(f % view.cols, Math.floor(f / view.cols) * LINE + 2, COLOUR[4]); });
       return img;
@@ -134,22 +153,21 @@
         if (me.playing || at > 0) { g.fillStyle = on ? '#E080FF' : '#5A3366'; g.fillRect(f % view.cols, Math.floor(f / view.cols) * LINE + 4, 1, LINE - 4); }
       });
       clear();
-      const r = rowOf[f], k = kind(q.ctl[f]);
-      now.innerHTML = 'ROW <b>' + hex(r, 2) + '</b> FRAME <b>' + (f - starts[r] + 1) + '</b> $D404=<b>' + hex(q.ctl[f], 2) + '</b> <b>' + NAME[k].padEnd(8) + '</b>';
+      const r = q.row[f], k = kind(q.ctl[f]);
+      now.innerHTML = 'ROW <b>' + hex(r, 2) + '</b> FRAME <b>' + (f - q.starts[r] + 1) + '</b> $D404=<b>' + hex(q.ctl[f], 2) + '</b> <b>' + NAME[k].padEnd(8) + '</b>';
       if (!me.playing) return;
-      if (screen) {
-        const row = screen.querySelector('.ptn .r[data-r="' + r + '"]');
+      ptns.forEach(box => {
+        const row = box.children[r];
+        if (!row) return;
         light(row);
-        if (row) { const box = row.parentNode, page = Math.floor(r / 16) * 16 * row.offsetHeight; if (box.scrollTop !== page) box.scrollTop = page; }
-        if (!calm || me.slow) {                  // the tables run at 50 rows a second: not for eyes that asked for calm
-          const ins = screen.querySelector('.ins[data-i="' + q.ins[f] + '"]');
-          all('.ins', screen).forEach(i => i.classList.toggle('on', i === ins));
-          if (ins) { light(ins.querySelector('.wf .r[data-r="' + q.wf[f] + '"]')); light(ins.querySelector('.pt .r[data-r="' + q.pt[f] + '"]')); }
-        }
-      }
-      if (!calm || me.slow) strips.forEach(s => {
-        if (s.dataset.v === me.v && +s.dataset.i === q.ins[f]) light(s.children[f - noteAt[f]]);
+        const page = Math.floor(r / 16) * 16 * row.offsetHeight;
+        if (box.scrollTop !== page) box.scrollTop = page;
       });
+      if (calm && !me.slow) return;              // the tables run at 50 rows a second: not for eyes that asked for calm
+      const t = tables[me.v][q.ins[f]];
+      if (t !== live) { if (live) live.el.classList.remove('on'); if (t) t.el.classList.add('on'); live = t; }
+      if (t) { light(t.wf[q.wf[f]]); light(t.pt[q.pt[f]]); light(t.ft[q.ft[f]]); }
+      strips.forEach(s => { if (s.dataset.v === me.v && +s.dataset.i === q.ins[f]) light(s.children[f - q.note[f] - s.dataset.o]); });
     }
 
     // --- the sound
@@ -235,10 +253,10 @@
       state.textContent = me.playing ? '▶ PLAYING' : '▶ LOADED';
       btnSlow.setAttribute('aria-pressed', me.slow); btnLoop.setAttribute('aria-pressed', me.loop);
       buttons.forEach((b, i) => b.setAttribute('aria-pressed', (i ? 'b' : 'a') === me.v));
-      if (screen) {
-        all('.r[data-a]', screen).forEach(r => { r.innerHTML = '<b>' + hex(+r.dataset.r, 2) + '</b>' + r.dataset[me.v]; });
-        const c = screen.querySelector('[data-f="ver"]'); if (c) c.textContent = me.v === 'a' ? 'A WITHOUT' : 'B WITH';
-        if (!me.playing) all('.ins', screen).forEach(i => i.classList.remove('on'));
+      {
+        screen.dataset.v = me.v;
+        screen.querySelector('[data-f="ver"]').textContent = me.v.toUpperCase();
+        if (!me.playing && live) { live.el.classList.remove('on'); live = null; }
       }
       show(true); bar();
     }
@@ -249,7 +267,7 @@
     buttons.forEach((b, i) => b.addEventListener('click', () => me.select(i ? 'b' : 'a')));
     canvases.forEach((c, i) => c.addEventListener('click', e => {
       if (!view) return;
-      const r = c.getBoundingClientRect(), f = Math.floor((e.clientX - r.left) / view.s) + Math.floor((e.clientY - r.top) / (LINE * view.s)) * view.cols;
+      const r = c.getBoundingClientRect(), f = Math.floor((e.clientX - r.left) / view.s) + Math.floor((e.clientY - r.top) / (LINE * view.t)) * view.cols;
       me.select(i ? 'b' : 'a'); me.seek(Math.max(0, Math.min(d.frames - 1, f)) / FPS); me.play();
     }));
     addEventListener('resize', () => { layout(); show(true); });
