@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SID secrets: how the great C64 tunes do it, and what to type into SID-Wizard. Thirty-two tricks, each with two sounds to compare while they play.">
+  <meta property="og:title" content="SID SECRETS: how the great C64 tunes do it">
+  <meta property="og:description" content="Thirty-two chiptune tricks for the SID, each with two sounds to compare: without it, and with it.">
+  <meta property="og:image" content="https://m64.io/m64logo-600.png">
+  <meta property="og:type" content="article">
+  <title>m64.io: SID SECRETS</title>
+  <link rel="preload" href="../fonts/C64_Pro_Mono-STYLE.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../diskmag.css">
+  <link rel="stylesheet" href="secrets.css">
+  <link rel="icon" href="/favicon.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body data-esc="../knowledge/">
+  <div class="bar top">
+    <span><a href="../"><span class="pink">M64.IO</span></a> :: <a href="../knowledge/"><span class="wide-only">08 </span>KNOWLEDGE</a> :: SID SECRETS</span>
+    <a href="../knowledge/" class="nb">◂ BACK</a>
+  </div>
+
+  <main>
+    <header class="hero">
+      <div class="name">
+        <p class="kicker">32 TRICKS, 64 SOUNDS</p>
+        <h1 class="c">SID SECRETS</h1>
+      </div>
+      <div class="words">
+        <p class="lead">HOW THE GREAT SID TUNES DO IT,<br>AND WHAT TO TYPE.</p>
+        <div>
+          <p>Every trick comes with two sounds: without it, and with it. Switch between them while they play. Under the sounds: what happens in the chip, frame by frame, and the bytes for <a href="https://csdb.dk/release/?id=262561" class="nb">SID-Wizard</a>.</p>
+        </div>
+      </div>
+      <div class="second">
+        <div class="cells" role="img" aria-label="One second of a SID voice as fifty columns: a kick, two bass notes, a snare that turns into the bass, a bass note"><i class="w8" style="--h:9"></i><i class="w4" style="--h:16"></i><i class="w4" style="--h:16"></i><i class="w4" style="--h:16"></i><i class="w4" style="--h:15"></i><i class="w4 off" style="--h:15"></i><i class="w4 off" style="--h:13"></i><i class="w4 off" style="--h:12"></i><i class="w4 off" style="--h:11"></i><i class="w4 off" style="--h:10"></i><i class="w4 off" style="--h:9"></i><i class="w4 off" style="--h:7"></i><i class="w2" style="--h:4"></i><i class="w4" style="--h:8"></i><i class="w4" style="--h:14"></i><i class="w4" style="--h:14"></i><i class="w4" style="--h:14"></i><i class="w4" style="--h:14"></i><i class="w2" style="--h:9"></i><i class="w4" style="--h:14"></i><i class="w4" style="--h:14"></i><i class="w4" style="--h:14"></i><i class="w4" style="--h:14"></i><i class="w4" style="--h:13"></i><i class="w8" style="--h:9"></i><i class="w4" style="--h:16"></i><i class="w4" style="--h:15"></i><i class="w8 off" style="--h:8"></i><i class="w8 off" style="--h:8"></i><i class="w8 off" style="--h:7"></i><i class="w4" style="--h:11"></i><i class="w4" style="--h:12"></i><i class="w4" style="--h:14"></i><i class="w4" style="--h:14"></i><i class="w4" style="--h:14"></i><i class="w4" style="--h:14"></i><i class="w2" style="--h:10"></i><i class="w4" style="--h:15"></i><i class="w4" style="--h:14"></i><i class="w4" style="--h:14"></i><i class="w4" style="--h:14"></i><i class="w4" style="--h:14"></i><i class="w2" style="--h:10"></i><i class="w4" style="--h:14"></i><i class="w4" style="--h:14"></i><i class="w4" style="--h:14"></i><i class="w4" style="--h:14"></i><i class="w4" style="--h:14"></i><i class="w8" style="--h:8"></i><i class="w4" style="--h:16"></i></div>
+        <div class="scale" aria-hidden="true"><span>0</span><span>ONE SECOND OF SECRET 13</span><span>50 FRAMES</span></div>
+      </div>
+      <div class="words">
+        <p>Fifty times a second the music player writes new numbers into the chip. One column is one of these frames: its colour is the waveform, its height how loud it is. Dotted means the gate is shut, the note has been let go. Nearly every secret here lives in columns like these.</p>
+        <div class="legend"><span><i class="w8"></i>noise</span><span><i class="w4"></i>pulse</span><span><i class="w2"></i>saw</span><span><i class="w1"></i>triangle</span><span><i class="w4 off" style="background-size:8px 8px"></i>gate shut</span></div>
+      </div>
+    </header>
+
+    <div class="split">
+      <section class="main stack" style="flex-basis:656px">
+        <h2 class="c"><span class="addr">$00</span> FIVE FOR TONIGHT</h2>
+        <div class="five">
+          <a href="#s13"><span class="n">13</span><span class="t">ONE VOICE, DRUMS AND BASS</span><span class="d">Write the snare on the bass's note and end its wavetable with <span class="nb">41 00 00.</span></span></a>
+          <div class="row"><span class="n">06</span><span class="t">THE PLUCK</span><span class="d">41 00 00 / 40 00 00 with ADSR 00F7. No note-offs, ever again.</span></div>
+          <div class="row"><span class="n">24</span><span class="t">ONE BEAT A SECOND</span><span class="d">Detune 11 on the second of two voices: the same slow breathing on every note.</span></div>
+          <div class="row"><span class="n">28</span><span class="t">THE SNAP</span><span class="d">The filter wide open for one frame, on any bass.</span></div>
+          <div class="row"><span class="n">08</span><span class="t">LET THE SWEEP RUN</span><span class="d">Switch the instrument's PW reset off and leave the instrument number away.</span></div>
+        </div>
+      </section>
+      <section class="side stack" style="flex-basis:440px">
+        <h2 class="c"><span class="addr">$08</span> HOW WE KNOW</h2>
+        <p>We read the SID's registers frame by frame: from .sid files with <a href="../code/">zigreSID</a>, and with ultimon, a tool of m64's that isn't released yet. It also helped to tell the instruments apart. Every example was checked in SID-Wizard's own player.</p>
+        <p>SID-Wizard is by <a href="https://csdb.dk/scener/?id=18806">Hermit</a> (Mihály Horváth), and it is free. Thank you! Whoever we heard a trick from is named where the trick is.</p>
+        <p class="kicker">KEYS</p>
+        <div class="gutter terms">
+          <div><span class="n">00</span><span class="k">SPACE</span><span>play, stop</span></div>
+          <div><span class="n">01</span><span class="k">A, B</span><span>without, with: at the same place in the music</span></div>
+          <div><span class="n">02</span><span class="k">8</span><span>1/8 speed at the same pitch, to hear the frames</span></div>
+          <div><span class="n">03</span><span class="k">← →</span><span>the secret before, the next one</span></div>
+          <div><span class="n">04</span><span class="k">?</span><span>how to read the bytes</span></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="stack" aria-label="Contents">
+      <h2 class="c"><span class="addr">$10</span> CONTENTS</h2>
+      <nav class="contents">
+        <section><h3>NOTES AND ENVELOPES</h3>
+          <div class="row"><span class="n">01</span><span class="t">Hit a note again while it is held</span></div>
+          <div class="row"><span class="n">02</span><span class="t">The same strike, built into the instrument</span></div>
+          <div class="row"><span class="n">03</span><span class="t">The 33-millisecond hole</span></div>
+          <div class="row"><span class="n">04</span><span class="t">What 0F00 is for</span></div>
+          <div class="row"><span class="n">05</span><span class="t">The soft landing</span></div>
+          <div class="row"><span class="n">06</span><span class="t">The pluck: a note that lives in its release</span></div>
+          <div class="row"><span class="n">07</span><span class="t">Let one ring</span></div>
+        </section>
+        <section><h3>SWEEPS</h3>
+          <div class="row"><span class="n">08</span><span class="t">Let it run</span></div>
+          <div class="row"><span class="n">09</span><span class="t">The player that never stands still</span></div>
+        </section>
+        <section><h3>DRUMS</h3>
+          <div class="row"><span class="n">10</span><span class="t">The kick everybody plays</span></div>
+          <div class="row"><span class="n">11</span><span class="t">The crack comes last</span></div>
+          <div class="row"><span class="n">12</span><span class="t">Falling in hertz</span></div>
+          <a href="#s13"><span class="n">13</span><span class="t">The drum that turns into the bass</span></a>
+          <div class="row"><span class="n">14</span><span class="t">Two hits from one note</span></div>
+        </section>
+        <section><h3>BASSES, LEADS AND CHORDS</h3>
+          <div class="row"><span class="n">15</span><span class="t">Noise from beyond the table</span></div>
+          <div class="row"><span class="n">16</span><span class="t">One voice that beats like two</span></div>
+          <div class="row"><span class="n">17</span><span class="t">The vibrato that grows</span></div>
+          <div class="row"><span class="n">18</span><span class="t">Get off the square</span></div>
+          <div class="row"><span class="n">19</span><span class="t">The one-frame mask</span></div>
+          <div class="row"><span class="n">20</span><span class="t">A chord with a step below</span></div>
+          <div class="row"><span class="n">21</span><span class="t">One instrument, every chord</span></div>
+          <div class="row"><span class="n">22</span><span class="t">The chord in the tail</span></div>
+          <div class="row"><span class="n">23</span><span class="t">Every step its own waveform</span></div>
+          <div class="row"><span class="n">24</span><span class="t">One beat a second</span></div>
+          <div class="row"><span class="n">25</span><span class="t">A volume column</span></div>
+        </section>
+        <section><h3>FILTER</h3>
+          <div class="row"><span class="n">26</span><span class="t">One curve per note</span></div>
+          <div class="row"><span class="n">27</span><span class="t">"Leave my filter alone", the safe way</span></div>
+          <div class="row"><span class="n">28</span><span class="t">The snap</span></div>
+          <div class="row"><span class="n">29</span><span class="t">One sweep over many notes</span></div>
+          <div class="row"><span class="n">30</span><span class="t">The rotor</span></div>
+          <div class="row"><span class="n">31</span><span class="t">The chip is part of the composition</span></div>
+        </section>
+        <section><h3>GROOVE</h3>
+          <div class="row"><span class="n">32</span><span class="t">Swing for free</span></div>
+        </section>
+      </nav>
+    </section>
+
+    <article class="secret" id="s13" data-n="13" aria-labelledby="t13">
+      <h2 id="t13"><b>13</b><span>THE DRUM THAT TURNS INTO THE BASS</span><a href="#s13" aria-label="Link to secret 13">#13</a></h2>
+      <p class="hear"><span class="k">YOU HEAR</span>Drums and bass. There is only one voice.</p>
+
+      <div class="ab">
+        <div class="head"><span data-f="state">▶ LOADED</span><span class="amber">8580</span></div>
+        <div class="lanes">
+          <div class="lane"><button type="button" aria-pressed="false"><b> A </b><span>WITHOUT: the snare stays a snare, and the bass is gone until the next note</span></button><canvas width="384" height="21" aria-hidden="true"></canvas></div>
+          <div class="lane"><button type="button" aria-pressed="true"><b> B </b><span>WITH: after six frames the snare is the bass</span></button><canvas width="384" height="21" aria-hidden="true"></canvas></div>
+        </div>
+        <div class="foot">
+          <button type="button" class="btn play" data-a="play">[ PLAY ]</button>
+          <button type="button" class="btn" data-a="slow" aria-pressed="false">1/8 SPEED</button>
+          <button type="button" class="btn" data-a="loop" aria-pressed="true">LOOP</button>
+          <span class="now" aria-hidden="true"></span>
+        </div>
+        <p class="msg" role="status" hidden></p>
+        <noscript><p class="msg">Without: <audio controls preload="none" src="snd/13-a.mp3"></audio> With: <audio controls preload="none" src="snd/13-b.mp3"></audio></p></noscript>
+      </div>
+      <p class="small dim">Four bars, one voice, one column a frame. The amber marks above the columns are the snares. Touch a lane to hear it from there.</p>
+
+      <div class="strip">
+        <h3>THE FIRST SNARE, 12 FRAMES: A QUARTER OF A SECOND</h3>
+        <span class="small dim">A · WITHOUT</span>
+        <ol data-v="a" data-i="3">
+<li><span class="f">1</span><span class="lv"><i class="w8" style="--h:4"></i></span><span class="by">81 D2</span><span class="is">noise<br>click</span></li>
+<li><span class="f">2</span><span class="lv"><i class="w4" style="--h:8"></i></span><span class="by">41 AB</span><span class="is">pulse<br>thump</span></li>
+<li><span class="f">3</span><span class="lv"><i class="w4" style="--h:8"></i></span><span class="by">41 A5</span><span class="is">pulse<br>thump</span></li>
+<li><span class="f">4</span><span class="lv"><i class="w8 off" style="--h:4"></i></span><span class="by">80 CB</span><span class="is">noise, shut<br>rattle</span></li>
+<li><span class="f">5</span><span class="lv"><i class="w8 off" style="--h:4"></i></span><span class="by">80 C7</span><span class="is">noise, shut<br>rattle</span></li>
+<li><span class="f">6</span><span class="lv"><i class="w8 off" style="--h:3"></i></span><span class="by">80 C2</span><span class="is">noise, shut<br>rattle</span></li>
+<li><span class="f">7</span><span class="lv"><i class="w8 off" style="--h:3"></i></span><span class="by">80 C2</span><span class="is">noise, shut<br>dies away</span></li>
+<li><span class="f">8</span><span class="lv"><i class="w8 off" style="--h:3"></i></span><span class="by">80 C2</span><span class="is">noise, shut<br>dies away</span></li>
+<li><span class="f">9</span><span class="lv"><i class="w8 off" style="--h:2"></i></span><span class="by">80 C2</span><span class="is">noise, shut<br>dies away</span></li>
+<li><span class="f">10</span><span class="lv"><i class="w8 off" style="--h:2"></i></span><span class="by">80 C2</span><span class="is">noise, shut<br>dies away</span></li>
+<li><span class="f">11</span><span class="lv"><i class="w8 off" style="--h:2"></i></span><span class="by">80 C2</span><span class="is">noise, shut<br>dies away</span></li>
+<li><span class="f">12</span><span class="lv"><i class="w8 off" style="--h:2"></i></span><span class="by">80 C2</span><span class="is">noise, shut<br>dies away</span></li>
+</ol>
+        <span class="small dim">B · WITH</span>
+        <ol data-v="b" data-i="3">
+<li><span class="f">1</span><span class="lv"><i class="w8" style="--h:4"></i></span><span class="by">81 D2</span><span class="is">noise<br>click</span></li>
+<li><span class="f">2</span><span class="lv"><i class="w4" style="--h:8"></i></span><span class="by">41 AB</span><span class="is">pulse<br>thump</span></li>
+<li><span class="f">3</span><span class="lv"><i class="w4" style="--h:8"></i></span><span class="by">41 A5</span><span class="is">pulse<br>thump</span></li>
+<li><span class="f">4</span><span class="lv"><i class="w8 off" style="--h:4"></i></span><span class="by">80 CB</span><span class="is">noise, shut<br>rattle</span></li>
+<li><span class="f">5</span><span class="lv"><i class="w8 off" style="--h:4"></i></span><span class="by">80 C7</span><span class="is">noise, shut<br>rattle</span></li>
+<li><span class="f">6</span><span class="lv"><i class="w8 off" style="--h:4"></i></span><span class="by">80 C2</span><span class="is">noise, shut<br>rattle</span></li>
+<li class="turn"><span class="f">7</span><span class="lv"><i class="w4" style="--h:5"></i></span><span class="by">41 00</span><span class="is">pulse<br>the bass</span></li>
+<li class="turn"><span class="f">8</span><span class="lv"><i class="w4" style="--h:6"></i></span><span class="by">41 00</span><span class="is">pulse<br>the bass</span></li>
+<li class="turn"><span class="f">9</span><span class="lv"><i class="w4" style="--h:7"></i></span><span class="by">41 00</span><span class="is">pulse<br>the bass</span></li>
+<li class="turn"><span class="f">10</span><span class="lv"><i class="w4" style="--h:7"></i></span><span class="by">41 00</span><span class="is">pulse<br>the bass</span></li>
+<li class="turn"><span class="f">11</span><span class="lv"><i class="w4" style="--h:7"></i></span><span class="by">41 00</span><span class="is">pulse<br>the bass</span></li>
+<li class="turn"><span class="f">12</span><span class="lv"><i class="w4" style="--h:7"></i></span><span class="by">41 00</span><span class="is">pulse<br>the bass</span></li>
+</ol>
+      </div>
+
+      <div class="side3">
+        <div>
+          <h3>HOW</h3>
+          <p>A voice can do one thing at a time, so a snare usually tears a hole into the bass. Not this one. Its wavetable is a click, a thump of two frames and three frames of falling noise with the <em>gate shut</em>. Then the last row opens the gate again, <em>on the note itself</em>.</p>
+          <p>So you write the snare on the bass's note. For six frames it is the drum, from the seventh on it is the bass, and nobody misses it.</p>
+        </div>
+        <div>
+          <h3>TYPE IT</h3>
+          <p>Give the snare the bass's envelope, <code>00F9</code>, with HR 0 and the 1st frame off. End its wavetable with <code>41 00 00</code>: pulse, gate on, the note as written. Write it in the same octave as the bass.</p>
+          <p>From row 02 on, its pulse table is the bass's own sweep. It starts on the very frame on which the bass comes back.</p>
+        </div>
+        <div>
+          <h3>WHERE TO HEAR IT</h3>
+          <p>In LukHash's <a href="https://lukhash.bandcamp.com/album/raster-bar">raster_bar</a> (in the <a href="https://www.hvsc.c64.org/">HVSC</a>'s .sid from 0:08), and in seven more of the twelve LukHash tunes we looked at. In eight of them a kick ends on the note, too.</p>
+          <p>It fooled our analysis for a long time: it took every such snare for two notes. The instruments and the notes in this example are our own.</p>
+        </div>
+      </div>
+
+      <div class="sw">
+        <div class="cap"><span>13 DRUM BECOMES BASS · <span data-f="ver">B WITH</span></span><a href="#bytes" data-over class="nb">? BYTES</a></div>
+        <div class="scr c">
+<pre class="ptn"><span class="hd">P.01 SIZE:40   </span><span class="rows" tabindex="0" role="region" aria-label="The pattern"><span class="r q" data-r="0"><b>00</b> E-3 <s>01</s> <i>....</i></span><span class="r" data-r="1"><b>01</b> <i>...</i> <i>..</i> <i>....</i></span><span class="r" data-r="2"><b>02</b> E-3 <s>02</s> <i>....</i></span><span class="r" data-r="3"><b>03</b> E-3 <s>02</s> <i>....</i></span><span class="r q" data-r="4"><b>04</b> E-3 <s>03</s> <i>....</i></span><span class="r" data-r="5"><b>05</b> <i>...</i> <i>..</i> <i>....</i></span><span class="r" data-r="6"><b>06</b> E-4 <s>02</s> <i>....</i></span><span class="r" data-r="7"><b>07</b> D-4 <s>02</s> <i>....</i></span><span class="r q" data-r="8"><b>08</b> E-3 <s>01</s> <i>....</i></span><span class="r" data-r="9"><b>09</b> <i>...</i> <i>..</i> <i>....</i></span><span class="r" data-r="10"><b>0A</b> E-3 <s>02</s> <i>....</i></span><span class="r" data-r="11"><b>0B</b> E-3 <s>01</s> <i>....</i></span><span class="r q" data-r="12"><b>0C</b> G-3 <s>03</s> <i>....</i></span><span class="r" data-r="13"><b>0D</b> <i>...</i> <i>..</i> <i>....</i></span><span class="r" data-r="14"><b>0E</b> B-3 <s>02</s> <i>....</i></span><span class="r" data-r="15"><b>0F</b> D-4 <s>02</s> <i>....</i></span><span class="r q" data-r="16"><b>10</b> E-3 <s>01</s> <i>....</i></span><span class="r" data-r="17"><b>11</b> <i>...</i> <i>..</i> <i>....</i></span><span class="r" data-r="18"><b>12</b> E-3 <s>02</s> <i>....</i></span><span class="r" data-r="19"><b>13</b> E-3 <s>02</s> <i>....</i></span><span class="r q" data-r="20"><b>14</b> E-3 <s>03</s> <i>....</i></span><span class="r" data-r="21"><b>15</b> <i>...</i> <i>..</i> <i>....</i></span><span class="r" data-r="22"><b>16</b> E-4 <s>02</s> <i>....</i></span><span class="r" data-r="23"><b>17</b> D-4 <s>02</s> <i>....</i></span><span class="r q" data-r="24"><b>18</b> E-3 <s>01</s> <i>....</i></span><span class="r" data-r="25"><b>19</b> <i>...</i> <i>..</i> <i>....</i></span><span class="r" data-r="26"><b>1A</b> E-3 <s>02</s> <i>....</i></span><span class="r" data-r="27"><b>1B</b> E-3 <s>01</s> <i>....</i></span><span class="r q" data-r="28"><b>1C</b> B-3 <s>03</s> <i>....</i></span><span class="r" data-r="29"><b>1D</b> <i>...</i> <i>..</i> <i>....</i></span><span class="r" data-r="30"><b>1E</b> A-3 <s>02</s> <i>....</i></span><span class="r" data-r="31"><b>1F</b> G-3 <s>02</s> <i>....</i></span><span class="r q" data-r="32"><b>20</b> C-3 <s>01</s> <i>....</i></span><span class="r" data-r="33"><b>21</b> <i>...</i> <i>..</i> <i>....</i></span><span class="r" data-r="34"><b>22</b> C-3 <s>02</s> <i>....</i></span><span class="r" data-r="35"><b>23</b> C-3 <s>02</s> <i>....</i></span><span class="r q" data-r="36"><b>24</b> C-3 <s>03</s> <i>....</i></span><span class="r" data-r="37"><b>25</b> <i>...</i> <i>..</i> <i>....</i></span><span class="r" data-r="38"><b>26</b> C-4 <s>02</s> <i>....</i></span><span class="r" data-r="39"><b>27</b> B-3 <s>02</s> <i>....</i></span><span class="r q" data-r="40"><b>28</b> C-3 <s>01</s> <i>....</i></span><span class="r" data-r="41"><b>29</b> <i>...</i> <i>..</i> <i>....</i></span><span class="r" data-r="42"><b>2A</b> C-3 <s>02</s> <i>....</i></span><span class="r" data-r="43"><b>2B</b> C-3 <s>01</s> <i>....</i></span><span class="r q" data-r="44"><b>2C</b> E-3 <s>03</s> <i>....</i></span><span class="r" data-r="45"><b>2D</b> <i>...</i> <i>..</i> <i>....</i></span><span class="r" data-r="46"><b>2E</b> G-3 <s>02</s> <i>....</i></span><span class="r" data-r="47"><b>2F</b> B-3 <s>02</s> <i>....</i></span><span class="r q" data-r="48"><b>30</b> D-3 <s>01</s> <i>....</i></span><span class="r" data-r="49"><b>31</b> <i>...</i> <i>..</i> <i>....</i></span><span class="r" data-r="50"><b>32</b> D-3 <s>02</s> <i>....</i></span><span class="r" data-r="51"><b>33</b> D-3 <s>02</s> <i>....</i></span><span class="r q" data-r="52"><b>34</b> D-3 <s>03</s> <i>....</i></span><span class="r" data-r="53"><b>35</b> <i>...</i> <i>..</i> <i>....</i></span><span class="r" data-r="54"><b>36</b> D-4 <s>02</s> <i>....</i></span><span class="r" data-r="55"><b>37</b> C-4 <s>02</s> <i>....</i></span><span class="r q" data-r="56"><b>38</b> D-3 <s>01</s> <i>....</i></span><span class="r" data-r="57"><b>39</b> <i>...</i> <i>..</i> <i>....</i></span><span class="r" data-r="58"><b>3A</b> D-3 <s>02</s> <i>....</i></span><span class="r" data-r="59"><b>3B</b> D-3 <s>01</s> <i>....</i></span><span class="r q" data-r="60"><b>3C</b> F#3 <s>03</s> <i>....</i></span><span class="r" data-r="61"><b>3D</b> <i>...</i> <i>..</i> <i>....</i></span><span class="r" data-r="62"><b>3E</b> A-3 <s>03</s> <i>....</i></span><span class="r" data-r="63"><b>3F</b> B-3 <s>02</s> <i>....</i></span></span></pre>
+<pre class="ins" data-i="1"><span class="hd nm"><u>01</u>KICK</span><span class="par"><b>ADSR</b> 00F9 <b>FRM1</b> --</span><span class="par"><b>HRTY</b> 0    <b>OCTA</b> 0</span><span class="gap"></span><span class="wf"><span class="hd">   WF ARP<u>DT</u></span><span class="r q" data-r="0"><b>00</b> <s>81</s> <s>CC</s> <i>00</i><q>click</q></span><span class="r" data-r="1"><b>01</b> <s>41</s> <s>AC</s> <i>00</i><q>thump</q></span><span class="r" data-r="2"><b>02</b> <s>41</s> <s>A4</s> <i>00</i></span><span class="r" data-r="3"><b>03</b> <s>41</s> <s>9C</s> <i>00</i></span><span class="r q" data-r="4"><b>04</b> <s>41</s> <s>96</s> <i>00</i></span><span class="r" data-r="5"><b>05</b> <s>40</s> <s>91</s> <i>00</i></span><span class="r" data-r="6"><b>06</b> <s>40</s> <s>8D</s> <i>00</i></span></span><span class="gap"></span><span class="pt"><span class="hd">PULSE    <u class="kp">KT</u></span><span class="r q" data-r="0"><b>00</b> <s>88</s> <i>00</i> <i>00</i></span></span></pre>
+<pre class="ins" data-i="2"><span class="hd nm"><u>02</u>BASS</span><span class="par"><b>ADSR</b> 00F9 <b>FRM1</b> --</span><span class="par"><b>HRTY</b> 0    <b>OCTA</b> 0</span><span class="gap"></span><span class="wf"><span class="hd">   WF ARP<u>DT</u></span><span class="r q" data-r="0"><b>00</b> <s>21</s> <s>0C</s> <i>00</i><q>a pick</q></span><span class="r" data-r="1"><b>01</b> <s>41</s> <i>00</i> <i>00</i><q>the note</q></span></span><span class="gap"></span><span class="pt"><span class="hd">PULSE    <u class="kp">KT</u></span><span class="r q" data-r="0"><b>00</b> <s>84</s> <i>00</i> <i>00</i></span><span class="r" data-r="1"><b>01</b> <s>20</s> <s>28</s> <i>00</i></span><span class="r" data-r="2"><b>02</b> <s>20</s> <s>D8</s> <i>00</i></span><span class="r" data-r="3"><b>03</b> <em>FE 01</em> <i>00</i></span></span></pre>
+<pre class="ins" data-i="3"><span class="hd nm"><u>03</u>SNARE</span><span class="par"><b>ADSR</b> 00F9 <b>FRM1</b> --</span><span class="par"><b>HRTY</b> 0    <b>OCTA</b> 0</span><span class="gap"></span><span class="wf"><span class="hd">   WF ARP<u>DT</u></span><span class="r q" data-r="0"><b>00</b> <s>81</s> <s>D2</s> <i>00</i><q>click</q></span><span class="r" data-r="1"><b>01</b> <s>41</s> <s>AB</s> <i>00</i><q>thump</q></span><span class="r" data-r="2"><b>02</b> <s>41</s> <s>A5</s> <i>00</i><q>thump</q></span><span class="r" data-r="3"><b>03</b> <s>80</s> <s>CB</s> <i>00</i><q>rattle</q></span><span class="r q" data-r="4"><b>04</b> <s>80</s> <s>C7</s> <i>00</i><q>rattle</q></span><span class="r" data-r="5"><b>05</b> <s>80</s> <s>C2</s> <i>00</i><q>rattle</q></span><span class="r diff" data-r="6" data-a=' <s>80</s> <s>C2</s> <i>00</i><q>still noise</q>' data-b=' <s>41</s> <i>00</i> <i>00</i><q>the bass</q>'><b>06</b> <s>41</s> <i>00</i> <i>00</i><q>the bass</q></span></span><span class="gap"></span><span class="pt"><span class="hd">PULSE    <u class="kp">KT</u></span><span class="r q" data-r="0"><b>00</b> <s>88</s> <i>00</i> <i>00</i><q>50 %</q></span><span class="r" data-r="1"><b>01</b> <s>04</s> <i>00</i> <i>00</i><q>wait</q></span><span class="r" data-r="2"><b>02</b> <s>84</s> <i>00</i> <i>00</i><q>the bass</q></span><span class="r" data-r="3"><b>03</b> <s>20</s> <s>28</s> <i>00</i></span><span class="r q" data-r="4"><b>04</b> <s>20</s> <s>D8</s> <i>00</i></span><span class="r" data-r="5"><b>05</b> <em>FE 03</em> <i>00</i></span></span></pre>
+</div>
+      </div>
+    </article>
+
+
+    <section class="stack">
+      <h2 class="c"><span class="addr">$E0</span> OPEN IT YOURSELF</h2>
+      <p>The examples are normal SID-Wizard modules. Here is the snare of secret 13 twice: in SID-Wizard itself, whose window shows four rows of the pulse table at a time, and in DUET, m64's own tracker, with every table in full.</p>
+      <div class="pics">
+        <figure><img src="img/sid-wizard-snare.png" width="960" height="696" loading="lazy" alt="SID-Wizard 1.9 with the module of secret 13: the pattern on the left, the tables of the snare on the right"><figcaption>SID-Wizard 1.9 by Hermit, the C64 editor. <a href="https://csdb.dk/release/?id=262561" class="nb">CSDb ↗</a></figcaption></figure>
+        <figure><img src="img/duet-snare.png" width="1080" height="368" loading="lazy" alt="DUET's instrument page with the same snare: wavetable, pulse table and filter table side by side"><figcaption>DUET plays the same file: SID-Wizard and Impulse Tracker on one grid. <a href="../duet/">What is DUET?</a></figcaption></figure>
+      </div>
+    </section>
+
+    <section class="stack guide" id="bytes">
+      <h2 class="c"><span class="addr">$F0</span> HOW TO READ THE BYTES</h2>
+      <p>One table row is one frame, 1/50 second, unless the instrument's arp speed says otherwise.</p>
+      <div class="cols">
+        <div>
+          <table><caption>WAVETABLE: WF ARP DT</caption>
+            <tr><td>41 0C 05</td><td>waveform, pitch, detune</td></tr>
+            <tr><td>1x 2x 4x 8x</td><td>triangle, saw, pulse, noise; added up they mix (<code>61</code> = pulse + saw)</td></tr>
+            <tr><td>x1 / x0</td><td>gate on / gate off</td></tr>
+            <tr><td>00 .. ..</td><td>the waveform stays as it is</td></tr>
+            <tr><td>.. 00-5F ..</td><td>semitones above the note</td></tr>
+            <tr><td>.. 81-DF ..</td><td>a fixed note, whatever you play (drums)</td></tr>
+            <tr><td>.. E0-FF ..</td><td>semitones below (<code>FB</code> = 5 down)</td></tr>
+            <tr><td>.. 80 ..</td><td>leave the pitch alone</td></tr>
+            <tr><td>.. 7F ..</td><td>play the chord</td></tr>
+            <tr><td>.. .. 00-FE</td><td>added to the frequency, always upwards</td></tr>
+          </table>
+        </div>
+        <div>
+          <table><caption>PULSE TABLE</caption>
+            <tr><td>88 00 00</td><td>set the width to <code>$800</code> (50 %)</td></tr>
+            <tr><td>10 40 00</td><td>for 16 frames add <code>$40</code> each (<code>C0</code> = minus <code>$40</code>)</td></tr>
+          </table>
+          <table><caption>FILTER TABLE</caption>
+            <tr><td>9F 20 00</td><td>low-pass (<code>A</code> band, <code>C</code> high), resonance F, cutoff <code>$20</code></td></tr>
+            <tr><td>10 08 00</td><td>for 16 frames add 8 each; 8 is one step of the cutoff</td></tr>
+          </table>
+          <table><caption>EVERYWHERE</caption>
+            <tr><td>FE 01 00</td><td>jump to row 1; in the wavetable <code>FE 41 00</code> stops</td></tr>
+            <tr><td>HR</td><td>the hard restart: what happens in the 0, 1 or 2 frames before a note</td></tr>
+            <tr><td>1ST, FRM1</td><td>the waveform of the note's first frame</td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="bar bottom">
+    <span><button type="button" data-k="play"><span class="key wide-only">SPACE</span> <span>PLAY</span></button><button type="button" data-k="a"><span class="key">A</span><span class="wide-only"> WITHOUT</span></button><button type="button" data-k="b"><span class="key">B</span><span class="wide-only"> WITH</span></button><button type="button" data-k="slow"><span class="key">8</span> <span class="wide-only">SLOW</span></button><button type="button" data-k="bytes"><span class="key">?</span> <span class="wide-only">BYTES</span></button></span>
+    <span class="ready">READY.<span class="cursor"></span></span>
+  </div>
+  <script src="../diskmag.js"></script>
+  <script src="secrets.js"></script>
+</body>
+</html>
